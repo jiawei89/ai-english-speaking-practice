@@ -372,9 +372,22 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             </span></div>
           </div>
           <div className="typed-pane">
-            <label className="ss-field-label" htmlFor="turn">
-              {strings.tool.turnLabel}
-            </label>
+            <div className="typed-head">
+              <label className="ss-field-label" htmlFor="turn">
+                {strings.tool.turnLabel}
+              </label>
+              <button
+                type="button"
+                className="quiet-link type-instead"
+                data-session-toggle="typed"
+                onClick={() => {
+                  setTypedOpen(true);
+                  document.getElementById("turn")?.focus();
+                }}
+              >
+                {strings.tool.typeInstead}
+              </button>
+            </div>
             <textarea
               id="turn"
               data-tool-input="turn"

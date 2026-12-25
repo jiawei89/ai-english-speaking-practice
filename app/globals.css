@@ -840,6 +840,8 @@ main {
 .ss-pair{display:inline-flex;align-items:center;gap:9px}
 .ss-field-label{font-size:15px;color:#4A4033}
 .typed-pane{display:flex;flex-direction:column;gap:9px}
+.typed-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.type-instead{padding:0}
 .ss-tool textarea{width:100%;resize:vertical}
 .send-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .controls-row{display:flex}
