@@ -21,6 +21,7 @@ binding = "CF_VERSION_METADATA"
 [vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-09e0b35a-6cf-ai-english-spea.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_09e0b35a-6cf"
 
 [env.preview]
 name = "ai-english-speaking-practice-preview"
@@ -41,6 +42,12 @@ binding = "CF_VERSION_METADATA"
 [env.preview.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-09e0b35a-6cf-ai-english-spea.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "preview"
+SHIPSITE_PROJECT_ID = "prj_09e0b35a-6cf"
+
+[[env.preview.d1_databases]]
+binding = "DB"
+database_name = "ai-english-speaking-practice-preview"
+database_id = "04613179-4cff-4c56-b286-2b2ab423efb4"
 
 [env.production]
 name = "ai-english-speaking-practice"
@@ -61,3 +68,9 @@ binding = "CF_VERSION_METADATA"
 [env.production.vars]
 NEXT_PUBLIC_SITE_URL = "https://prj-09e0b35a-6cf-ai-english-spea.shipsite-preview.dev"
 SHIPSITE_ENVIRONMENT = "production"
+SHIPSITE_PROJECT_ID = "prj_09e0b35a-6cf"
+
+[[env.production.d1_databases]]
+binding = "DB"
+database_name = "ai-english-speaking-practice-production"
+database_id = "c00f948f-e806-49c2-b07e-727d6b9b67a6"

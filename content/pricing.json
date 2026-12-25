@@ -65,6 +65,7 @@
       "table": {
         "caption": "Free vs Pro vs credit pack",
         "columns": [
+          "What changes",
           "Free",
           "Pro",
           "Pro yearly",
@@ -76,7 +77,8 @@
               "Price",
               "$0",
               "$7/month",
-              "$70/year"
+              "$70/year",
+              "$3.99 once"
             ]
           },
           {
@@ -84,12 +86,14 @@
               "Cloud generations",
               "None",
               "530 a month",
-              "530 a month"
+              "530 a month",
+              "130, no expiry"
             ]
           },
           {
             "cells": [
               "Device practice",
+              "Included",
               "Included",
               "Included",
               "Included"
@@ -100,6 +104,7 @@
               "Cloud replies and feedback",
               "—",
               "Stronger cloud model",
+              "Stronger cloud model",
               "Stronger cloud model"
             ]
           },
@@ -108,7 +113,8 @@
               "Credits expire",
               "—",
               "End of each month",
-              "End of each month"
+              "End of each month",
+              "Never"
             ]
           }
         ],

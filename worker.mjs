@@ -1,4 +1,6 @@
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
+import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
+import { handleShipsiteApi } from "./backend/api.mjs";
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
 //                            object-src, frame-src, frame-ancestors and
@@ -202,6 +204,14 @@ export default {
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
     if (canonical) return Response.redirect(canonical, 308);
+    // The platform auth bridge owns /api/auth/* whenever the owner's Google
+    // broker pair is bound; before that it returns null and the site's own
+    // handlers answer. The site's API (backend/api.mjs) serves the metered
+    // route, plan lookups, contact inbox and event collection.
+    const bridged = await handleShipsiteAuth(request, env);
+    if (bridged) return bridged;
+    const api = await handleShipsiteApi(request, env, ctx);
+    if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
     const headers = new Headers(response.headers);
     const cacheControl = cacheControlFor(new URL(request.url).pathname, response.status);

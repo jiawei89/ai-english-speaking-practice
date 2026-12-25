@@ -57,6 +57,30 @@ export const TOPICS: Topic[] = [
     greeting: "Cold this morning, isn't it? What's the weather like where you are?",
     chips: ["It's been raining all week.", "I love hot summer days.", "The forecast says snow tomorrow."],
   },
+  {
+    id: "travel-and-holidays",
+    label: "Travel and holidays",
+    greeting: "You've just landed in a new city — where are you off to first?",
+    chips: ["I want to visit the old town.", "How much is a ticket to the museum?", "I booked my flights last night."],
+  },
+  {
+    id: "exams-and-tests",
+    label: "Exams and tests",
+    greeting: "Welcome to your speaking exam. Part one: introduce yourself to the examiner.",
+    chips: ["I have been studying English for five years.", "My favourite subject is history.", "I would like to work abroad after graduating."],
+  },
+  {
+    id: "presentations-and-meetings",
+    label: "Presentations and meetings",
+    greeting: "Everyone is here — shall we start with your update?",
+    chips: ["Let me share my screen.", "Sales went up by ten percent this quarter.", "Could we schedule a follow-up meeting?"],
+  },
+  {
+    id: "shopping-and-money",
+    label: "Shopping and money",
+    greeting: "Hello! Are you looking for anything in particular today?",
+    chips: ["Do you have this in a medium?", "How much does this cost?", "I would like to return this jumper, please."],
+  },
 ];
 
 export function topicById(id: string | undefined): Topic {
@@ -130,7 +154,7 @@ function baseVerb(past: string): string {
   };
   if (known[lower]) return known[lower];
   if (lower.endsWith("ied")) return `${lower.slice(0, -3)}y`;
-  if (/[bdgmnprt]\1ed$/.test(lower)) return lower.slice(0, -3);
+  if (/([bdgmnprt])\1ed$/.test(lower)) return lower.slice(0, -4);
   if (lower.length > 4 && lower.endsWith("ed")) return lower.slice(0, -2);
   return lower.replace(/e?d$/, "");
 }
@@ -302,8 +326,9 @@ function analyzeSentence(sentence: string): SentenceNote {
     while ((m = re.exec(trimmed)) !== null) {
       const out = rule.fix(m);
       if (!out) break;
-      if (out.replace.toLowerCase() !== m[0].toLowerCase() && !fixes.some((f) => f.start === m.index)) {
-        fixes.push({ find: m[0], replace: out.replace, why: out.why, start: m.index });
+      const at = m.index;
+      if (out.replace.toLowerCase() !== m[0].toLowerCase() && !fixes.some((f) => f.start === at)) {
+        fixes.push({ find: m[0], replace: out.replace, why: out.why, start: at });
       }
       if (fixes.length >= 3) break;
     }

@@ -47,7 +47,7 @@ function MicIcon() {
 export default function SpeakingPractice({ strings }: { strings: Strings }) {
   const [topic, setTopic] = useState<TopicId>("ordering-food");
   const [voice, setVoice] = useState<"on" | "off">("on");
-  const [typed, setTyped] = useState("I would like a coffee with milk, please");
+  const [typed, setTyped] = useState("");
   const [typedOpen, setTypedOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [phase, setPhase] = useState<Phase>("arrival");
@@ -313,7 +313,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
       id="tool"
       className="ss-tool speaking"
       data-capability="speaking-practice"
-      data-operation="speaking-practice"
+      data-operation="tool-spec"
       data-state={toolState}
       data-session={session}
       data-audio-started={audioStarted ? "true" : undefined}
@@ -358,7 +358,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
         </div>
         <div className="settings">
           <div className="settings-row">
-            <label className="ss-field-label" htmlFor="topic">
+            <div className="ss-pair"><label className="ss-field-label" htmlFor="topic">
               {strings.tool.topicLabel}
             </label>
             <span className="ss-field-select">
@@ -369,8 +369,8 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                   </option>
                 ))}
               </select>
-            </span>
-            <label className="ss-field-label" htmlFor="voice-replies">
+            </span></div>
+            <div className="ss-pair"><label className="ss-field-label" htmlFor="voice-replies">
               {strings.tool.repliesLabel}
             </label>
             <span className="ss-field-select">
@@ -383,7 +383,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 <option value="on">{strings.tool.repliesOn}</option>
                 <option value="off">{strings.tool.repliesOff}</option>
               </select>
-            </span>
+            </span></div>
           </div>
           <div className="typed-pane">
             <label className="ss-field-label" htmlFor="turn">
@@ -415,7 +415,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
               <TurnRow key={index} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} />
             ))}
           </div>
-          <div className="suggest" aria-label={strings.tool.suggestAria}>
+          <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>
             {topicById(topic).chips.map((chip) => (
               <button key={chip} type="button" onClick={() => submitTurn(chip)}>
                 {chip}
