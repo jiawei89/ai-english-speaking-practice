@@ -224,16 +224,18 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           ) : null}
         </div>
 
-        {sections.map((section) => (
-          <Section
-            key={section.id}
-            id={section.id}
-            title={section.title}
-            lead={renderCopy(section.body, section.id)}
-          >
-            {sectionBody(section, strings)}
-          </Section>
-        ))}
+        {sections
+          .filter((section) => section.id !== "start-practicing")
+          .map((section) => (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={renderCopy(section.body, section.id)}
+            >
+              {sectionBody(section, strings)}
+            </Section>
+          ))}
 
         {faq.length ? (
           <Section id="faq" title={strings.faqTitle}>
@@ -246,6 +248,20 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
             />
           </Section>
         ) : null}
+
+        {/* The page ends on its own job: one line and the way back to the tool. */}
+        {sections
+          .filter((section) => section.id === "start-practicing")
+          .map((section) => (
+            <Section
+              key={section.id}
+              id={section.id}
+              title={section.title}
+              lead={renderCopy(section.body, section.id)}
+            >
+              {sectionBody(section, strings)}
+            </Section>
+          ))}
       </main>
       <SiteFooter config={config as unknown as SiteConfig} />
     </>

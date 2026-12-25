@@ -2,7 +2,7 @@
   "title": "AI English Speaking Practice – Free, No Sign-Up",
   "description": "Practice speaking English with an AI conversation partner, free in your browser. Speak out loud, get pronunciation and grammar feedback, no sign-up or download needed.",
   "h1": "AI English Speaking Practice",
-  "heroText": "Speak English out loud with an AI conversation partner and get feedback on every turn. Pick a topic, press the microphone and talk: your browser's speech recognition transcribes what you say, the partner replies and keeps the conversation going, and you get grammar correction, vocabulary suggestions and pronunciation notes on each turn. The free practice runs entirely on your own device — no account, no download, and nothing you say is uploaded. When you want replies and feedback from a stronger cloud model, Pro starts at $7 a month.",
+  "heroText": "Speak English out loud with an AI conversation partner. Your browser transcribes you, the partner replies, and every turn gets grammar, vocabulary and pronunciation notes — free, on your own device, with nothing uploaded.",
   "ctas": [
     {
       "label": "Start speaking now",
@@ -19,58 +19,58 @@
     {
       "id": "how-it-works",
       "title": "How a session works",
-      "body": "A session is a real conversation, not a quiz. The recognition of your speech happens in your browser [with open-source speech recognition that runs on your own device](https://huggingface.co/docs/transformers.js/index), so your audio never leaves it during the free practice.",
+      "body": "A session is a real conversation, not a quiz. The speech recognition runs in your browser [on open-source models](https://huggingface.co/docs/transformers.js/index), so your audio never leaves it.",
       "steps": [
         {
           "title": "Choose a topic",
-          "body": "Pick one of the daily conversation topics below, or type your own scenario: a job interview, an exam warm-up, a call with a client."
+          "body": "Pick one of the topics below, or type your own scenario: an interview, an exam, a client call."
         },
         {
           "title": "Press the microphone and speak",
-          "body": "Talk in full sentences at your own pace. Your words are transcribed on your device, right where you are."
+          "body": "Talk in full sentences at your own pace; your words are transcribed on your device."
         },
         {
           "title": "Hear the reply, answer again",
-          "body": "The partner responds and keeps the exchange going, so you can practice speaking alone without booking a tutor or finding a partner."
+          "body": "The partner responds and keeps the exchange going — no tutor to book, no partner to find."
         },
         {
           "title": "Read your feedback after each turn",
-          "body": "Every turn comes with grammar correction, vocabulary suggestions and notes on the words it heard differently from what you meant to say."
+          "body": "Every turn comes with grammar correction, vocabulary suggestions and notes on the words it heard differently."
         }
       ]
     },
     {
       "id": "practice-topics",
       "title": "What you can practice",
-      "body": "The scenarios cover the moments where learners most often freeze. Start with one, repeat it until it feels routine, then switch.",
+      "body": "The scenarios cover the moments learners freeze most. Repeat one until it feels routine, then switch.",
       "items": [
         {
           "title": "Small talk and daily life",
-          "body": "Ordering coffee, chatting with a neighbour, telling a colleague about your weekend — the everyday exchanges that never appear in a textbook."
+          "body": "Ordering coffee, chatting with a neighbour — the everyday exchanges a textbook skips."
         },
         {
           "title": "IELTS speaking practice",
-          "body": "Run through Part 1 and Part 2 style questions, hear a follow-up answer of the kind examiners expect, and see where your sentences trail off."
+          "body": "Part 1 and Part 2 style questions, with follow-ups of the kind examiners expect."
         },
         {
           "title": "Job interview practice",
-          "body": "Rehearse answers to common interview questions until they come out cleanly, including the awkward follow-up a real interviewer would ask."
+          "body": "Rehearse common interview questions, including the awkward follow-up a real interviewer asks."
         },
         {
           "title": "Work and meetings",
-          "body": "Give a status update, disagree politely, ask for clarification — the meeting English that decides whether you speak at all."
+          "body": "Status updates, polite disagreement, asking for clarification."
         },
         {
           "title": "Travel English",
-          "body": "Check in at a hotel, ask for directions, explain a problem at the airport, and hear what a helpful local would actually say back."
+          "body": "Check in at a hotel, ask for directions, explain a problem at the airport."
         },
         {
           "title": "Phone and video calls",
-          "body": "Practice without lip reading or gestures, which is exactly what makes calls harder than face-to-face conversation."
+          "body": "Practice without lip reading or gestures — what makes calls harder in the first place."
         },
         {
           "title": "Public speaking warm-ups",
-          "body": "Say the opening minute of a presentation out loud and get notes on repetition and filler before the real room hears it."
+          "body": "Say a presentation's opening minute and get notes on fillers before the real room hears it."
         },
         {
           "title": "Your own scenario",
@@ -81,40 +81,30 @@
     {
       "id": "feedback",
       "title": "Feedback you can act on",
-      "body": "Every turn ends with notes on what you said, not a score out of ten. The point is that you can reread a sentence, fix one thing and say it again straight away.",
+      "body": "Every turn ends with notes on what you said, not a score. Reread a sentence, fix one thing, say it again straight away.",
       "items": [
         {
           "title": "Pronunciation correction",
-          "body": "When a word you said does not match what the recognition heard, it is flagged, because that mismatch is exactly what a listener would trip over."
+          "body": "A word the recognition heard differently is flagged — the mismatch a listener would trip over."
         },
         {
           "title": "Grammar correction",
-          "body": "Tense slips and missing articles are shown side by side with your original sentence, so the fix is visible instead of being described abstractly."
+          "body": "Tense slips and missing articles sit beside your original sentence, so the fix is visible."
         },
         {
           "title": "Vocabulary suggestions",
-          "body": "Where a plainer or more precise word fits, the suggestion sits next to the word you used, in the sentence you actually produced."
+          "body": "A plainer or more precise word sits next to the word you used, in your own sentence."
         },
         {
           "title": "Fluency notes",
-          "body": "Repeated fillers, very short sentences and unfinished thoughts are named, which is what speaking fluency is made of in practice."
-        },
-        {
-          "title": "A worked example",
-          "body": "You say: \"Yesterday I go to the interview and they ask me why I leave my old job.\" The notes show \"I went... they asked... why I left\", and you can say the corrected sentence out loud again straight away."
+          "body": "Repeated fillers, very short sentences and unfinished thoughts are named. Say the corrected sentence out loud again straight away."
         }
       ]
     },
     {
       "id": "plans",
       "title": "Free practice, and what Pro adds",
-      "body": "Free practice runs on your device and costs nothing, so you can use it as often as you like. Pro is for when you want the conversation and the feedback to come from a stronger cloud model instead.",
-      "items": [
-        {
-          "title": "What free includes",
-          "body": "You never need Pro to speak: the microphone, the partner and the per-turn feedback all work free on this page. If a question about the plans is not answered [on the pricing page](/pricing/), [write to us](/contact/) and we will answer it."
-        }
-      ],
+      "body": "Free practice runs on your device and costs nothing, as often as you like. Pro moves the conversation and the feedback to a stronger cloud model. [The pricing page](/pricing/) has the full details, or [write to us](/contact/).",
       "table": {
         "caption": "Plans at a glance",
         "columns": [
@@ -169,7 +159,7 @@
     {
       "id": "who-this-is-for",
       "title": "Who this is for",
-      "body": "This site is built for adults who study English on their own and lack someone to talk to. That need shows up again and again in learner communities: [one learner asked outright for an AI to practice speaking with, saying the paid version was fine as long as it genuinely helped](https://www.reddit.com/r/languagelearning/comments/1p35wxu/i_built_an_ai_tutor_that_practices_speaking_with/), and [another thread asked the same question and filled with people suggesting each other practice partners](https://www.reddit.com/r/EnglishLearning/comments/1oqwk7a/is_there_any_ai_that_can_talk_with_me_in_english/). If that is your situation — preparing for an exam, a job hunt or simply losing the habit of speaking — the tool above exists so the answer is always within one click, and [the privacy policy](/privacy/) explains what happens to what you say."
+      "body": "Built for adults who practice English on their own and lack someone to talk to: [one learner asked outright for an AI to practice speaking with](https://www.reddit.com/r/languagelearning/comments/1p35wxu/i_built_an_ai_tutor_that_practices_speaking_with/), and [another thread asked the same](https://www.reddit.com/r/EnglishLearning/comments/1oqwk7a/is_there_any_ai_that_can_talk_with_me_in_english/). If an exam, a job hunt or a rusty speaking habit is yours, the tool above is one click away — and [the privacy policy](/privacy/) explains what happens to what you say."
     },
     {
       "id": "start-practicing",

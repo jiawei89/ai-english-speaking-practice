@@ -8,12 +8,12 @@
     {
       "id": "subscription-refunds",
       "title": "Subscriptions",
-      "body": "Your first payment on Pro, monthly or yearly, is covered by a 14-day money-back promise: if the stronger cloud model does not suit you within 14 days of that first payment, ask for a refund and it is returned in full."
+      "body": "Your first payment on Pro, monthly or yearly, is covered by a money-back promise: if the stronger cloud model does not suit you within that window, ask for a refund and it is returned in full."
     },
     {
       "id": "pack-refunds",
       "title": "Credit packs",
-      "body": "An unused credit pack is refundable within 14 days of purchase. Once credits have been spent, the pack is not refundable, because the cloud generations behind them have been delivered."
+      "body": "An unused credit pack is refundable under the same window. Once credits have been spent, the pack is not refundable, because the cloud generations behind them have been delivered."
     },
     {
       "id": "cancelling",

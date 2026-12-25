@@ -172,7 +172,7 @@ main {
   display: block;
 }
 .ss-section {
-  padding-block: 52px;
+  padding-block: 36px;
 }
 .ss-section > h2,
 .ss-section-head h2 {
@@ -873,4 +873,54 @@ main .ss-sample .turn{background:transparent;padding-left:0;padding-right:0}
   .ss-pair{flex-direction:column;align-items:stretch;gap:6px;width:100%}
   .ss-field-select{width:100%}
   .ss-field-select select{width:100%}
+}
+
+/* Post-launch repairs (1440px batch): one prose measure across the frame kit
+   (the kit default of 80ch ran about 80 characters a line), the tool's
+   second-line settings behind one "More options" disclosure, and page media
+   on the figure measure. */
+:root {
+  --ss-measure: 56ch;
+}
+.ss-more {
+  margin: 0;
+}
+.ss-more summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--secondary);
+  font-weight: 600;
+  cursor: pointer;
+  list-style: none;
+}
+.ss-more summary::-webkit-details-marker {
+  display: none;
+}
+.ss-more summary::after {
+  content: "+";
+}
+.ss-more[open] summary::after {
+  content: "−";
+}
+.ss-more-body {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+  margin-top: 4px;
+}
+.ss-more .suggest {
+  justify-content: flex-start;
+}
+.ss-media {
+  max-width: 560px;
+}
+:root {
+  --ss-measure: 56ch;
+  --ss-lead: min(880px, 68ch);
+}
+.ss-doc-head .ss-lede {
+  max-inline-size: min(720px, var(--ss-measure));
 }
