@@ -1,0 +1,46 @@
+{
+  "title": "Contact & Support – AI English Speaking Practice",
+  "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing or privacy question.",
+  "h1": "Contact & Support",
+  "heroText": "This site is run independently by its owner, and the message form below is the direct way in. Every message is read by a person, usually within a few days.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-to-write",
+      "title": "What to write about",
+      "body": "Whatever your message is about, include the details that let it be acted on. Most messages fall into one of these kinds.",
+      "items": [
+        {
+          "title": "A result that looks wrong",
+          "body": "Say what you spoke about, what the transcription or feedback showed, and what you expected instead. A specific example lets the problem be reproduced and fixed."
+        },
+        {
+          "title": "A missing feature or scenario",
+          "body": "Request a conversation scenario, a feedback style or a topic the tool does not cover yet, for example public speaking rehearsal or job interview practice. Requests shape what gets built next."
+        },
+        {
+          "title": "Billing and plans",
+          "body": "Questions about a payment, a plan or a credit pack, including refund requests under the [refund policy](/refund/). Include roughly when you paid."
+        },
+        {
+          "title": "Privacy and deletion",
+          "body": "Ask what is stored about you or ask for your data to be deleted, as described in the [privacy policy](/privacy/)."
+        }
+      ]
+    },
+    {
+      "id": "not-covered",
+      "title": "What this site cannot help with",
+      "body": "The form reaches the person who runs the site, not an English teacher. It cannot grade your recordings by hand, tutor you personally, or settle disputes that belong to your payment provider. Whether you practice speaking alone or with partners, the tool's own feedback is the teaching here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Contact & Support",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI English Speaking Practice"
+    }
+  }
+}

@@ -1,0 +1,53 @@
+{
+  "title": "Privacy Policy – AI English Speaking Practice",
+  "description": "What this site stores: free practice never leaves your device; cloud generations send your input to the server to produce the reply.",
+  "h1": "Privacy Policy",
+  "heroText": "This policy explains what happens to what you say and type on AI English Speaking Practice. The short version: free practice stays on your device, and only paid cloud turns send your input anywhere.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "what-we-collect",
+      "title": "What the site handles",
+      "body": "The two ways of practicing handle your speech differently.",
+      "items": [
+        {
+          "title": "Free practice on your device",
+          "body": "When you practice on the free path, the microphone, transcription, AI reply and feedback all run in your browser. That audio and text are never uploaded to this site's server."
+        },
+        {
+          "title": "Cloud generations",
+          "body": "Each paid cloud generation sends your input to the site's server so a stronger cloud model can produce the reply and feedback. Only the input of that turn is sent for that turn."
+        }
+      ]
+    },
+    {
+      "id": "accounts-and-payments",
+      "title": "Accounts and payments",
+      "body": "There is no account for free use. Signing in comes with buying a plan or a credit pack, and the account holds only what it needs to track your plan: your sign-in identity and your plan's remaining allowance. Payments are processed by Stripe; the site does not receive or store your card details."
+    },
+    {
+      "id": "analytics",
+      "title": "Analytics",
+      "body": "The site measures anonymous page visits to know which pages are useful. Analytics does not record your practice audio, transcripts or feedback."
+    },
+    {
+      "id": "your-choices",
+      "title": "Your choices",
+      "body": "You can ask what is stored about your account or ask for it to be deleted at any time through the form on the [contact page](/contact/). Questions about this policy are welcome there too."
+    },
+    {
+      "id": "your-files",
+      "title": "Your Files",
+      "body": "Only paid cloud turns send anything to the server: the text of that one turn, so the cloud model can produce the reply and feedback. That text is not used for advertising, is shared with no one else, and is not kept beyond 7 days. Free practice uploads nothing at all — the microphone, the transcription, the partner's reply and the feedback all run in your browser. The site records only an anonymous summary of each cloud turn (such as its length and whether it succeeded), never its content."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI English Speaking Practice"
+    }
+  }
+}

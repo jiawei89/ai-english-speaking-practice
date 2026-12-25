@@ -1,0 +1,52 @@
+{
+ "collection": "scenarios",
+ "observedAt": "2026-12-25T09:17:38.109Z",
+ "recordCount": 5,
+ "records": [
+  {
+   "name": "Speaking practice",
+   "fields": {
+    "yofluent": "✓ Every day, out loud, as much as you like",
+    "human-tutor": "An hour or two a week",
+    "vocabulary-apps": "Very little"
+   },
+   "sourceUrl": "https://yofluent.com/"
+  },
+  {
+   "name": "When",
+   "fields": {
+    "yofluent": "✓ Any time, instantly",
+    "human-tutor": "Booked in advance",
+    "vocabulary-apps": "Any time"
+   },
+   "sourceUrl": "https://yofluent.com/"
+  },
+  {
+   "name": "Feedback",
+   "fields": {
+    "yofluent": "✓ Every sound and sentence",
+    "human-tutor": "What the tutor notices",
+    "vocabulary-apps": "Right or wrong answers"
+   },
+   "sourceUrl": "https://yofluent.com/"
+  },
+  {
+   "name": "Feeling judged",
+   "fields": {
+    "yofluent": "✓ Never",
+    "human-tutor": "Often, at first",
+    "vocabulary-apps": "Never"
+   },
+   "sourceUrl": "https://yofluent.com/"
+  },
+  {
+   "name": "Price",
+   "fields": {
+    "yofluent": "✓ 3 days for $0.99, then $59.99/year",
+    "human-tutor": "Paid by the hour",
+    "vocabulary-apps": "Free to subscription"
+   },
+   "sourceUrl": "https://yofluent.com/"
+  }
+ ]
+}

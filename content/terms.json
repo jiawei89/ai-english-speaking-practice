@@ -1,0 +1,38 @@
+{
+  "title": "Terms of Service – AI English Speaking Practice",
+  "description": "The terms of using AI English Speaking Practice: what the service is, plans and payments, acceptable use and liability.",
+  "h1": "Terms of Service",
+  "heroText": "These terms govern your use of AI English Speaking Practice, an independent practice tool run by its owner. By using the site you agree to them.",
+  "ctas": [],
+  "sections": [
+    {
+      "id": "the-service",
+      "title": "What the service is",
+      "body": "The site offers a browser-based English conversation practice tool: it transcribes what you say, produces an AI partner reply, and returns per-turn feedback. Free use runs on your own device; paid cloud generations run on the site's server. Feedback is generated assistance with language learning, not a certified assessment or a guarantee of exam or interview outcomes."
+    },
+    {
+      "id": "plans-and-payment",
+      "title": "Plans and payment",
+      "body": "Plans, prices and allowances are as shown on the [pricing page](/pricing/) at the time you buy. Subscriptions renew each period until cancelled, and cancelling stops the next renewal, as described on the [refund policy](/refund/) page. Credit packs are one-time purchases whose credits never expire."
+    },
+    {
+      "id": "acceptable-use",
+      "title": "Acceptable use",
+      "body": "Do not use the tool to generate abusive, unlawful or harassing content, and do not attempt to disrupt, scrape or resell the service. Feedback is for your own learning; you may use what you write with the tool freely."
+    },
+    {
+      "id": "liability-and-changes",
+      "title": "Liability and changes",
+      "body": "The service is provided as it is, without warranty. To the fullest extent the law allows, the site's owner is not liable for indirect losses arising from its use. These terms may change; the date of the current version appears on this page, and continued use after a change means acceptance."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI English Speaking Practice"
+    }
+  }
+}

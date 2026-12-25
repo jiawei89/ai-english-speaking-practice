@@ -1,0 +1,14 @@
+{
+  "available": [
+    "/images/entities/plan-free.svg",
+    "/images/entities/plan-pro.svg",
+    "/images/entities/plan-pro-annual.svg",
+    "/images/entities/plan-pack.svg",
+    "/images/entities/price.svg",
+    "/images/entities/cloud-generations.svg",
+    "/images/entities/device-practice.svg",
+    "/images/entities/cloud-replies-and-feedback.svg",
+    "/images/entities/credits-expire.svg"
+  ],
+  "missing": []
+}
