@@ -56,6 +56,7 @@ const en = {
     suggestAria: "Sentences you could say",
     you: "You",
     partner: "Partner",
+    partnerTurnAria: "the partner's reply turn",
     clear: "Clear conversation",
     onDevice: "Everything runs on your device — nothing is uploaded.",
     working: "The partner is replying…",

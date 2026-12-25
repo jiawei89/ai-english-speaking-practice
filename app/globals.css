@@ -849,6 +849,15 @@ main .ss-sample .turn{background:transparent;padding-left:0;padding-right:0}
 .ss-closing{display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin-top:8px}
 .ss-closing p{max-width:64ch;margin:0}
 @media (max-width:420px){
+.ss-steps{margin:26px 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.ss-steps-step{background:var(--surface);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.ss-steps-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700}
+.ss-steps-title{font-size:16px;line-height:1.3}
+.ss-media{margin:26px 0 0;padding:0;border:0}
+.ss-media img{display:block;width:100%;height:auto;border-radius:16px}
+.ss-media figcaption{padding:10px 4px 0;font-size:14px;color:var(--text-muted)}
+@media (max-width:900px){.ss-steps{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.ss-steps{grid-template-columns:1fr}}
   .settings-row{flex-direction:column;align-items:stretch}
   .ss-pair{flex-direction:column;align-items:stretch;gap:6px;width:100%}
   .ss-field-select{width:100%}

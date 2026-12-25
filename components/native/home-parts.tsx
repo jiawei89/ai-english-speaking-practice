@@ -55,7 +55,7 @@ export function ExampleSheet({
       </figcaption>
       <div className="turns" role="log" aria-label={strings.tool.turnsAria}>
         {turns.map((turn, index) => (
-          <TurnRow key={`${key}-turn-${index}`} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} />
+          <TurnRow key={`${key}-turn-${index}`} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} partnerTurnLabel={strings.tool.partnerTurnAria} />
         ))}
       </div>
     </figure>

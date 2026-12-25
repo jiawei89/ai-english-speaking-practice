@@ -412,7 +412,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
           <div className="turns" role="log" aria-live="polite" data-tool-output aria-label={strings.tool.turnsAria}>
             {turns.length === 0 ? <p className="instruction">{strings.tool.instruction}</p> : null}
             {turns.map((turn, index) => (
-              <TurnRow key={index} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} />
+              <TurnRow key={index} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} partnerTurnLabel={strings.tool.partnerTurnAria} />
             ))}
           </div>
           <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>

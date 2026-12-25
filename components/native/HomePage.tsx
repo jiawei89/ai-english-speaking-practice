@@ -101,15 +101,20 @@ function PlansTable({ table, strings }: { table: SectionTable; strings: Strings 
 function sectionBody(section: HomeSection, strings: Strings): ReactNode {
   switch (section.id) {
     case "how-it-works":
+      // The session loop as a diagram drawn in code: one numbered card per
+      // step, so the section has something to land on between headings.
       return (
-        <Points
-          ordered
-          items={(section.steps ?? []).map((step, index) => ({
-            key: `step-${index}`,
-            title: step.title,
-            text: renderCopy(step.body),
-          }))}
-        />
+        <figure className="ss-steps">
+          {(section.steps ?? []).map((step, index) => (
+            <div className="ss-steps-step" key={`step-${index}`}>
+              <span className="ss-steps-num" aria-hidden="true">
+                {index + 1}
+              </span>
+              <strong className="ss-steps-title">{step.title}</strong>
+              <p>{renderCopy(step.body)}</p>
+            </div>
+          ))}
+        </figure>
       );
     case "practice-topics":
       return (
@@ -150,6 +155,21 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
           />
           {section.table ? <PlansTable table={section.table} strings={strings} /> : null}
         </>
+      );
+    case "who-this-is-for":
+      // The planned page media: two overlapping turns drawn flat, with the
+      // three waveform bars between them.
+      return (
+        <figure className="ss-media">
+          <img
+            src="/images/practice-turns.png"
+            alt="Editorial drawing of two overlapping speech turns — the learner's line in front, the partner's reply behind — with three small waveform bars between them"
+            width={1600}
+            height={900}
+            loading="lazy"
+          />
+          <figcaption>Your line, the partner&rsquo;s answer, and a note on how to say it better.</figcaption>
+        </figure>
       );
     case "start-practicing":
       return (

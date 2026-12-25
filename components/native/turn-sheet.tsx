@@ -55,14 +55,23 @@ export function TurnRow({
   turn,
   youLabel,
   partnerLabel,
+  partnerTurnLabel,
 }: {
   turn: Turn;
   youLabel: string;
   partnerLabel: string;
+  partnerTurnLabel?: string;
 }) {
   if (turn.who === "partner") {
     return (
-      <div className="turn turn--ai">
+      // tabIndex=-1 turns the partner's reply into a focus target so someone
+      // following the conversation by keyboard or screen reader can jump to it.
+      <div
+        className="turn turn--ai"
+        role="group"
+        aria-label={partnerTurnLabel ?? "the partner's reply turn"}
+        tabIndex={-1}
+      >
         <strong className="who">{partnerLabel}</strong>
         <p className="turn-text">{turn.text}</p>
       </div>

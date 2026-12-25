@@ -6,682 +6,307 @@
   "language": "en",
   "locales": [],
   "routes": [
-  {
-    "path": "/",
-    "contentKey": "home",
-    "title": "AI English Speaking Practice – Free, No Sign-Up",
-    "description": "Practice speaking English with an AI conversation partner, free in your browser. Speak out loud, get pronunciation and grammar feedback, no sign-up or download needed.",
-    "index": true,
-    "canonical": "/",
-    "navLabel": "Practice",
-    "role": "tool",
-    "routeArchetype": "home_tool",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "79215a7a7eeabe87bd02ad96b29483dc5dd0624dc41a220a6d672119df15d2db",
-    "requiredStates": [
-      "empty",
-      "selected_or_uploaded",
-      "processing",
-      "success",
-      "validation_error",
-      "runtime_error",
-      "reset"
-    ],
-    "requiredActions": [
-      "select_or_upload",
-      "preview_source",
-      "start_or_confirm_processing",
-      "preview_result",
-      "download",
-      "replace_or_reset"
-    ],
-    "copyContractRef": "copy:bf129caf699ee5e20b0c26850e6d03001d307bd45c3cb05fa7d0308b0617b29b",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/pricing/",
-    "contentKey": "pricing",
-    "title": "Pricing – AI English Speaking Practice",
-    "description": "Practice free on your device forever, or add a stronger cloud model from $7 a month. Compare Free, Pro, yearly and credit packs.",
-    "index": true,
-    "canonical": "/pricing/",
-    "navLabel": "Pricing",
-    "role": "pricing",
-    "routeArchetype": "pricing",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/pricing/",
-    "coverageMode": "direct_screen",
-    "representativeScreenId": null,
-    "designIrHash": "cf9be798c17628d9ca63b81bbe6956b28ecae7f07109e3bc0ed9d71fea000cd0",
-    "requiredStates": [
-      "plans_ready",
-      "checkout_unavailable_or_removed"
-    ],
-    "requiredActions": [
-      "inspect_plan_limits",
-      "select_plan_or_contact"
-    ],
-    "copyContractRef": "copy:953ee7370b3c41be10f3921f8dad6c3dee591e8904d8af5749af8cd1f52cca44",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/contact/",
-    "contentKey": "contact",
-    "title": "Contact & Support – AI English Speaking Practice",
-    "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing or privacy question.",
-    "index": true,
-    "canonical": "/contact/",
-    "navLabel": "Contact",
-    "role": "contact",
-    "routeArchetype": "article_guide",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/contact/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "17681d67bac41403b38810ab27305ab1bbd5e2a649c6715eb765b36c4821e953",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_context",
-      "follow_contextual_cta"
-    ],
-    "copyContractRef": "copy:4ff1841c8b4b467e2487946b1e4c5c1eda0ad99dee863cd8c302dd59a5e1400a",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/privacy/",
-    "contentKey": "privacy",
-    "title": "Privacy Policy – AI English Speaking Practice",
-    "description": "What this site stores: free practice never leaves your device; cloud generations send your input to the server to produce the reply.",
-    "index": true,
-    "canonical": "/privacy/",
-    "navLabel": "Privacy",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/privacy/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "2ea9d34764f8963772a9fd7dca0bc2ee882f3a2ee5279de72b5f76d69545ecf9",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2703f6b215992808fa2b7808c2952c4359ef1deec36fc6618bbf16a45f1daedf",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/terms/",
-    "contentKey": "terms",
-    "title": "Terms of Service – AI English Speaking Practice",
-    "description": "The terms of using AI English Speaking Practice: what the service is, plans and payments, acceptable use and liability.",
-    "index": true,
-    "canonical": "/terms/",
-    "navLabel": "Terms",
-    "role": "legal",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/terms/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "a06a44e83b00ed95fbe43733cc79f782f4a4c1e8ac49cb4aff24a681be830b0c",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:617bcd2b4211fd7d08ea99f5a8d94f3bf490975d5fda55cf536a18197510d3ba",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/cookies/",
-    "contentKey": "cookies",
-    "title": "Cookie Policy – AI English Speaking Practice",
-    "description": "This site uses only the storage it needs to run and anonymous analytics. No advertising or cross-site tracking cookies.",
-    "index": true,
-    "canonical": "/cookies/",
-    "navLabel": "Cookie Policy – AI English Speaking Practice",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/cookies/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "e9e7753b0623b5f2a19ddc7d280117aed3e62b4df9886242bb5b198e3cd68716",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:5a9763105d8b55d9396fb565dae69eeeb0b3975cd963082ddc6352e4fd7eb9d5",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  },
-  {
-    "path": "/refund/",
-    "contentKey": "refund",
-    "title": "Refund Policy – AI English Speaking Practice",
-    "description": "14-day money-back on your first subscription payment; unused credit packs refundable within 14 days. Cancel anytime.",
-    "index": true,
-    "canonical": "/refund/",
-    "navLabel": "Refund Policy – AI English Speaking Practice",
-    "routeArchetype": "legal",
-    "indexPolicy": "index",
-    "publicExposure": true,
-    "routeCompositionRequired": true,
-    "compositionIdOrTemplateFamily": "route:/refund/",
-    "coverageMode": "inherited_template",
-    "representativeScreenId": null,
-    "designIrHash": "d7faf6d49dfb0d1f86fa2d6f66472cf0dd217d69fb27d7f22a12ba28322ca0df",
-    "requiredStates": [
-      "ready"
-    ],
-    "requiredActions": [
-      "navigate_document",
-      "return_to_product"
-    ],
-    "copyContractRef": "copy:2e9c482b2554eb3803506fac613040838a62219316de193ef53886436f7a62e8",
-    "verdict": "not_applicable",
-    "lastModified": "2026-12-25"
-  }
-],
+    {
+      "path": "/",
+      "contentKey": "home",
+      "title": "AI English Speaking Practice – Free, No Sign-Up",
+      "description": "Practice speaking English with an AI conversation partner, free in your browser. Speak out loud, get pronunciation and grammar feedback, no sign-up or download needed.",
+      "index": true,
+      "canonical": "/",
+      "navLabel": "Practice",
+      "role": "tool",
+      "routeArchetype": "home_tool",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "79215a7a7eeabe87bd02ad96b29483dc5dd0624dc41a220a6d672119df15d2db",
+      "requiredStates": [
+        "empty",
+        "selected_or_uploaded",
+        "processing",
+        "success",
+        "validation_error",
+        "runtime_error",
+        "reset"
+      ],
+      "requiredActions": [
+        "select_or_upload",
+        "preview_source",
+        "start_or_confirm_processing",
+        "preview_result",
+        "download",
+        "replace_or_reset"
+      ],
+      "copyContractRef": "copy:bf129caf699ee5e20b0c26850e6d03001d307bd45c3cb05fa7d0308b0617b29b",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/pricing/",
+      "contentKey": "pricing",
+      "title": "Pricing – AI English Speaking Practice",
+      "description": "Practice free on your device forever, or add a stronger cloud model from $7 a month. Compare Free, Pro, yearly and credit packs.",
+      "index": true,
+      "canonical": "/pricing/",
+      "navLabel": "Pricing",
+      "role": "pricing",
+      "routeArchetype": "pricing",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/pricing/",
+      "coverageMode": "direct_screen",
+      "representativeScreenId": null,
+      "designIrHash": "cf9be798c17628d9ca63b81bbe6956b28ecae7f07109e3bc0ed9d71fea000cd0",
+      "requiredStates": [
+        "plans_ready",
+        "checkout_unavailable_or_removed"
+      ],
+      "requiredActions": [
+        "inspect_plan_limits",
+        "select_plan_or_contact"
+      ],
+      "copyContractRef": "copy:953ee7370b3c41be10f3921f8dad6c3dee591e8904d8af5749af8cd1f52cca44",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/contact/",
+      "contentKey": "contact",
+      "title": "Contact & Support – AI English Speaking Practice",
+      "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing or privacy question.",
+      "index": true,
+      "canonical": "/contact/",
+      "navLabel": "Contact",
+      "role": "contact",
+      "routeArchetype": "article_guide",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/contact/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "17681d67bac41403b38810ab27305ab1bbd5e2a649c6715eb765b36c4821e953",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_context",
+        "follow_contextual_cta"
+      ],
+      "copyContractRef": "copy:4ff1841c8b4b467e2487946b1e4c5c1eda0ad99dee863cd8c302dd59a5e1400a",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/privacy/",
+      "contentKey": "privacy",
+      "title": "Privacy Policy – AI English Speaking Practice",
+      "description": "What this site stores: free practice never leaves your device; cloud generations send your input to the server to produce the reply.",
+      "index": true,
+      "canonical": "/privacy/",
+      "navLabel": "Privacy",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/privacy/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "2ea9d34764f8963772a9fd7dca0bc2ee882f3a2ee5279de72b5f76d69545ecf9",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2703f6b215992808fa2b7808c2952c4359ef1deec36fc6618bbf16a45f1daedf",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/terms/",
+      "contentKey": "terms",
+      "title": "Terms of Service – AI English Speaking Practice",
+      "description": "The terms of using AI English Speaking Practice: what the service is, plans and payments, acceptable use and liability.",
+      "index": true,
+      "canonical": "/terms/",
+      "navLabel": "Terms",
+      "role": "legal",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/terms/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "a06a44e83b00ed95fbe43733cc79f782f4a4c1e8ac49cb4aff24a681be830b0c",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:617bcd2b4211fd7d08ea99f5a8d94f3bf490975d5fda55cf536a18197510d3ba",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/cookies/",
+      "contentKey": "cookies",
+      "title": "Cookie Policy – AI English Speaking Practice",
+      "description": "This site uses only the storage it needs to run and anonymous analytics. No advertising or cross-site tracking cookies.",
+      "index": true,
+      "canonical": "/cookies/",
+      "navLabel": "Cookie Policy – AI English Speaking Practice",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/cookies/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "e9e7753b0623b5f2a19ddc7d280117aed3e62b4df9886242bb5b198e3cd68716",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:5a9763105d8b55d9396fb565dae69eeeb0b3975cd963082ddc6352e4fd7eb9d5",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    },
+    {
+      "path": "/refund/",
+      "contentKey": "refund",
+      "title": "Refund Policy – AI English Speaking Practice",
+      "description": "14-day money-back on your first subscription payment; unused credit packs refundable within 14 days. Cancel anytime.",
+      "index": true,
+      "canonical": "/refund/",
+      "navLabel": "Refund Policy – AI English Speaking Practice",
+      "routeArchetype": "legal",
+      "indexPolicy": "index",
+      "publicExposure": true,
+      "routeCompositionRequired": true,
+      "compositionIdOrTemplateFamily": "route:/refund/",
+      "coverageMode": "inherited_template",
+      "representativeScreenId": null,
+      "designIrHash": "d7faf6d49dfb0d1f86fa2d6f66472cf0dd217d69fb27d7f22a12ba28322ca0df",
+      "requiredStates": [
+        "ready"
+      ],
+      "requiredActions": [
+        "navigate_document",
+        "return_to_product"
+      ],
+      "copyContractRef": "copy:2e9c482b2554eb3803506fac613040838a62219316de193ef53886436f7a62e8",
+      "verdict": "not_applicable",
+      "lastModified": "2026-12-25"
+    }
+  ],
   "nav": [
-  {
-    "label": "Practice",
-    "href": "/"
-  },
-  {
-    "label": "Pricing",
-    "href": "/pricing/"
-  }
-],
+    {
+      "label": "Practice",
+      "href": "/"
+    },
+    {
+      "label": "Pricing",
+      "href": "/pricing/"
+    }
+  ],
   "navGroups": [],
   "navMore": [],
   "design": {
-  "background": "#f5f1e8",
-  "surface": "#ffffff",
-  "text": "#2a2118",
-  "accent": "#c13a5b",
-  "font": "system-ui, sans-serif"
-},
-  "visual": {
-  "layoutArchetype": "One bounded practice card carries the whole loop on every to",
-  "navigationModel": "The header names the three visitor jobs — Practice, Pricing,",
-  "heroComposition": "One compact title line with a crimson highlighter stroke beh",
-  "radiusFamily": "One family: 16px panels, 10px controls, nested corners one s",
-  "buttonGeometry": "Solid flat fills, 48px tall, 10px radius; crimson filled pri",
-  "surfaceTreatment": "Panels are white or one tone step from the ivory ground, fil",
-  "backgroundTexture": "none — the flat warm ivory ground; the turn-sheet script and",
-  "dataDisplay": "Conversation as a turn sheet: the visitor's lines on the ivo",
-  "iconLanguage": "Simple filled geometric glyphs in the palette, one stroke we",
-  "sectionSequence": [
-    "tool",
-    "how-it-works",
-    "practice-topics",
-    "feedback",
-    "plans",
-    "who-this-is-for",
-    "start-practicing"
-  ],
-  "density": "comfortable",
-  "motion": "subtle",
-  "motionMotifs": [
-    "mic recording: five white bars scale in place about their ow",
-    "turn arrival: each new turn slides up 8px and fades in once,",
-    "press answers everywhere: buttons deepen their fill on :acti"
-  ],
-  "typeScale": 1.4,
-  "headingWeight": 700,
-  "headingCase": "none",
-  "contentMeasure": 68,
-  "maxWidth": 1180,
-  "colors": {
     "background": "#f5f1e8",
     "surface": "#ffffff",
     "text": "#2a2118",
     "accent": "#c13a5b",
-    "secondary": "#274c43",
-    "gradient": {
-      "angle": 195,
-      "from": "#efdbd7",
-      "to": "#e5babe"
+    "font": "system-ui, sans-serif"
+  },
+  "visual": {
+    "layoutArchetype": "One bounded practice card carries the whole loop on every to",
+    "navigationModel": "The header names the three visitor jobs — Practice, Pricing,",
+    "heroComposition": "One compact title line with a crimson highlighter stroke beh",
+    "radiusFamily": "One family: 16px panels, 10px controls, nested corners one s",
+    "buttonGeometry": "Solid flat fills, 48px tall, 10px radius; crimson filled pri",
+    "surfaceTreatment": "Panels are white or one tone step from the ivory ground, fil",
+    "backgroundTexture": "none — the flat warm ivory ground; the turn-sheet script and",
+    "dataDisplay": "Conversation as a turn sheet: the visitor's lines on the ivo",
+    "iconLanguage": "Simple filled geometric glyphs in the palette, one stroke we",
+    "sectionSequence": [
+      "tool",
+      "how-it-works",
+      "practice-topics",
+      "feedback",
+      "plans",
+      "who-this-is-for",
+      "start-practicing"
+    ],
+    "density": "comfortable",
+    "motion": "subtle",
+    "motionMotifs": [
+      "mic recording: five white bars scale in place about their ow",
+      "turn arrival: each new turn slides up 8px and fades in once,",
+      "press answers everywhere: buttons deepen their fill on :acti"
+    ],
+    "typeScale": 1.4,
+    "headingWeight": 700,
+    "headingCase": "none",
+    "contentMeasure": 68,
+    "maxWidth": 1180,
+    "colors": {
+      "background": "#f5f1e8",
+      "surface": "#ffffff",
+      "text": "#2a2118",
+      "accent": "#c13a5b",
+      "secondary": "#274c43",
+      "gradient": {
+        "angle": 195,
+        "from": "#efdbd7",
+        "to": "#e5babe"
+      },
+      "font": "'Sora','Segoe UI',sans-serif",
+      "headingFont": "'Sora','Segoe UI',sans-serif"
     },
-    "font": "'Sora','Segoe UI',sans-serif",
-    "headingFont": "'Sora','Segoe UI',sans-serif"
-  },
-  "variantDefaults": {
-    "hero": "one compact h1 line with the crimson highlighter on one word",
-    "cards": "flat surface fill, no outline, no icon tiles; topic tiles lo",
-    "tool": "the practice stage: one white panel, mic cluster left, setti",
-    "primaryButton": "solid crimson fill, white label, 48px tall, 10px radius; hov"
-  },
-  "aestheticDirection": "",
-  "customDialect": {
-    "space": {
-      "related": 1,
-      "group": 1.15,
-      "section": 1.3
+    "variantDefaults": {
+      "hero": "one compact h1 line with the crimson highlighter on one word",
+      "cards": "flat surface fill, no outline, no icon tiles; topic tiles lo",
+      "tool": "the practice stage: one white panel, mic cluster left, setti",
+      "primaryButton": "solid crimson fill, white label, 48px tall, 10px radius; hov"
     },
-    "headingTracking": "-0.01em",
-    "displayFloorBoost": 1.1,
-    "textureOpacity": 0,
-    "motion": {
-      "duration": 0.9,
-      "distance": 1,
-      "ease": "cubic-bezier(0.3,0,0.2,1)"
-    }
-  },
-  "firstScreenBrief": "",
-  "brandVoice": {
-    "headline": "Your turn to talk.",
-    "lede": "Speak English with an AI partner in your browser — free, no sign-up, with a note on every sentence you say."
-  },
-  "signatureObject": "",
-  "subjectInventory": []
-},
-  "composition": {
-  "root": {
-    "type": "shell",
-    "children": [
-      {
-        "type": "nav"
+    "aestheticDirection": "",
+    "customDialect": {
+      "space": {
+        "related": 1,
+        "group": 1.15,
+        "section": 1.3
       },
-      {
-        "type": "hero",
-        "variant": "one compact line: 'Practice speaking English' with a crimson",
-        "emphasis": "lead"
-      },
-      {
-        "type": "tool",
-        "variant": "practice stage: one white turn-sheet card — oversized crimso",
-        "label": "Practice speaking",
-        "capability": "speaking-practice"
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 12,
-            "children": [
-              {
-                "type": "steps",
-                "variant": "three turns of the conversation, plainly numbered at text si",
-                "source": "how-it-works"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "practice-topics"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "six topic tiles that preset the tool, no icons, one tone ste",
-                "source": "practice-topics"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 7,
-            "children": [
-              {
-                "type": "prose",
-                "source": "feedback"
-              },
-              {
-                "type": "timeline",
-                "variant": "a sample turn sheet: spoken turn lines with crimson margin n",
-                "source": "feedback"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 5,
-            "children": [
-              {
-                "type": "cards",
-                "variant": "one quiet Free line and one Pro card with a single crimson c",
-                "source": "plans"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "row",
-        "children": [
-          {
-            "type": "group",
-            "span": 8,
-            "children": [
-              {
-                "type": "prose",
-                "source": "who-this-is-for"
-              },
-              {
-                "type": "media",
-                "variant": "column-width original drawing with a short caption",
-                "source": "who-this-is-for"
-              }
-            ]
-          },
-          {
-            "type": "group",
-            "span": 4,
-            "children": [
-              {
-                "type": "faq",
-                "variant": "two quiet questions",
-                "source": "who-this-is-for"
-              }
-            ]
-          }
-        ]
-      },
-      {
-        "type": "actions",
-        "variant": "one crimson button saying the tool's own verb, scrolling bac",
-        "source": "start-practicing",
-        "label": "Start practicing"
-      },
-      {
-        "type": "footer"
+      "headingTracking": "-0.01em",
+      "displayFloorBoost": 1.1,
+      "textureOpacity": 0,
+      "motion": {
+        "duration": 0.9,
+        "distance": 1,
+        "ease": "cubic-bezier(0.3,0,0.2,1)"
       }
-    ]
-  }
-},
-  "routeCompositions": {
-  "/pricing/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "hero",
-                  "variant": "one line naming the decision: free forever on your device, P",
-                  "source": "plans",
-                  "emphasis": "lead"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 6,
-              "children": [
-                {
-                  "type": "cards",
-                  "variant": "Free and Pro plan cards side by side, Pro highlighted with t",
-                  "source": "plans"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "table",
-                  "variant": "one comparison table, Free / Pro / packs as columns, recomme",
-                  "source": "comparison"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 12,
-              "children": [
-                {
-                  "type": "faq",
-                  "variant": "collapsed billing, cancelling and refund questions with a di",
-                  "source": "faq"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
+    },
+    "firstScreenBrief": "",
+    "brandVoice": {
+      "headline": "Your turn to talk.",
+      "lede": "Speak English with an AI partner in your browser — free, no sign-up, with a note on every sentence you say."
+    },
+    "signatureObject": "",
+    "subjectInventory": []
   },
-  "/contact/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "variant": "one short lead, then the form",
-                  "source": "what-to-write"
-                },
-                {
-                  "type": "prose",
-                  "source": "not-covered"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/privacy/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-collect"
-            },
-            {
-              "type": "prose",
-              "source": "accounts-and-payments"
-            },
-            {
-              "type": "prose",
-              "source": "analytics"
-            },
-            {
-              "type": "prose",
-              "source": "your-choices"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/terms/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "the-service"
-            },
-            {
-              "type": "prose",
-              "source": "plans-and-payment"
-            },
-            {
-              "type": "prose",
-              "source": "acceptable-use"
-            },
-            {
-              "type": "prose",
-              "source": "liability-and-changes"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/cookies/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "what-we-store"
-            },
-            {
-              "type": "prose",
-              "variant": "the cookie table set as the copy's table",
-              "source": "cookies-used"
-            },
-            {
-              "type": "prose",
-              "source": "your-control"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/refund/": {
-    "root": {
-      "type": "shell",
-      "children": [
-        {
-          "type": "nav"
-        },
-        {
-          "type": "stack",
-          "children": [
-            {
-              "type": "prose",
-              "source": "subscription-refunds"
-            },
-            {
-              "type": "prose",
-              "source": "pack-refunds"
-            },
-            {
-              "type": "prose",
-              "source": "cancelling"
-            }
-          ]
-        },
-        {
-          "type": "footer"
-        }
-      ]
-    }
-  },
-  "/": {
+  "composition": {
     "root": {
       "type": "shell",
       "children": [
@@ -814,365 +439,759 @@
         }
       ]
     }
-  }
-},
+  },
+  "routeCompositions": {
+    "/pricing/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "hero",
+                    "variant": "one line naming the decision: free forever on your device, P",
+                    "source": "plans",
+                    "emphasis": "lead"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 6,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "Free and Pro plan cards side by side, Pro highlighted with t",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "table",
+                    "variant": "one comparison table, Free / Pro / packs as columns, recomme",
+                    "source": "comparison"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "collapsed billing, cancelling and refund questions with a di",
+                    "source": "faq"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/contact/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "variant": "one short lead, then the form",
+                    "source": "what-to-write"
+                  },
+                  {
+                    "type": "prose",
+                    "source": "not-covered"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/privacy/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-collect"
+              },
+              {
+                "type": "prose",
+                "source": "accounts-and-payments"
+              },
+              {
+                "type": "prose",
+                "source": "analytics"
+              },
+              {
+                "type": "prose",
+                "source": "your-choices"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/terms/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "the-service"
+              },
+              {
+                "type": "prose",
+                "source": "plans-and-payment"
+              },
+              {
+                "type": "prose",
+                "source": "acceptable-use"
+              },
+              {
+                "type": "prose",
+                "source": "liability-and-changes"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/cookies/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "what-we-store"
+              },
+              {
+                "type": "prose",
+                "variant": "the cookie table set as the copy's table",
+                "source": "cookies-used"
+              },
+              {
+                "type": "prose",
+                "source": "your-control"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/refund/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "stack",
+            "children": [
+              {
+                "type": "prose",
+                "source": "subscription-refunds"
+              },
+              {
+                "type": "prose",
+                "source": "pack-refunds"
+              },
+              {
+                "type": "prose",
+                "source": "cancelling"
+              }
+            ]
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    },
+    "/": {
+      "root": {
+        "type": "shell",
+        "children": [
+          {
+            "type": "nav"
+          },
+          {
+            "type": "hero",
+            "variant": "one compact line: 'Practice speaking English' with a crimson",
+            "emphasis": "lead"
+          },
+          {
+            "type": "tool",
+            "variant": "practice stage: one white turn-sheet card — oversized crimso",
+            "label": "Practice speaking",
+            "capability": "speaking-practice"
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 12,
+                "children": [
+                  {
+                    "type": "steps",
+                    "variant": "three turns of the conversation, plainly numbered at text si",
+                    "source": "how-it-works"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "practice-topics"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "six topic tiles that preset the tool, no icons, one tone ste",
+                    "source": "practice-topics"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 7,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "feedback"
+                  },
+                  {
+                    "type": "timeline",
+                    "variant": "a sample turn sheet: spoken turn lines with crimson margin n",
+                    "source": "feedback"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 5,
+                "children": [
+                  {
+                    "type": "cards",
+                    "variant": "one quiet Free line and one Pro card with a single crimson c",
+                    "source": "plans"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "row",
+            "children": [
+              {
+                "type": "group",
+                "span": 8,
+                "children": [
+                  {
+                    "type": "prose",
+                    "source": "who-this-is-for"
+                  },
+                  {
+                    "type": "media",
+                    "variant": "column-width original drawing with a short caption",
+                    "source": "who-this-is-for"
+                  }
+                ]
+              },
+              {
+                "type": "group",
+                "span": 4,
+                "children": [
+                  {
+                    "type": "faq",
+                    "variant": "two quiet questions",
+                    "source": "who-this-is-for"
+                  }
+                ]
+              }
+            ]
+          },
+          {
+            "type": "actions",
+            "variant": "one crimson button saying the tool's own verb, scrolling bac",
+            "source": "start-practicing",
+            "label": "Start practicing"
+          },
+          {
+            "type": "footer"
+          }
+        ]
+      }
+    }
+  },
   "capabilities": [],
   "toolSpecs": [
-  {
-    "id": "speaking-practice",
-    "title": "English speaking practice",
-    "jtbd": "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback.",
-    "inputs": [
-      {
-        "id": "topic",
-        "kind": "select",
-        "label": "Practice topic",
-        "required": true,
-        "options": [
-          {
-            "value": "introduce-yourself",
-            "label": "Introduce yourself"
-          },
-          {
-            "value": "ordering-food",
-            "label": "Ordering food"
-          },
-          {
-            "value": "job-interview",
-            "label": "Job interview"
-          },
-          {
-            "value": "weather",
-            "label": "Small talk about weather"
-          }
-        ]
-      },
-      {
-        "id": "voice-replies",
-        "kind": "select",
-        "label": "Replies",
-        "options": [
-          {
-            "value": "on",
-            "label": "On"
-          },
-          {
-            "value": "off",
-            "label": "Off"
-          }
-        ]
-      },
-      {
-        "id": "turn",
-        "kind": "text",
-        "label": "Type what you would say",
-        "placeholder": "Type what you would say...",
-        "multiline": true
-      }
-    ],
-    "output": {
-      "label": "AI partner reply with per-turn feedback",
-      "description": "The partner's spoken (or on-screen) reply plus the visitor's turn transcribed with problem words marked and one grammar, vocabulary or pronunciation note per sentence"
-    },
-    "acceptance": [
-      {
-        "id": "typed-fallback",
-        "given": {
-          "topic": "ordering-food",
-          "turn": "I would like a coffee with milk, please"
+    {
+      "id": "speaking-practice",
+      "title": "English speaking practice",
+      "jtbd": "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback.",
+      "inputs": [
+        {
+          "id": "topic",
+          "kind": "select",
+          "label": "Practice topic",
+          "required": true,
+          "options": [
+            {
+              "value": "introduce-yourself",
+              "label": "Introduce yourself"
+            },
+            {
+              "value": "ordering-food",
+              "label": "Ordering food"
+            },
+            {
+              "value": "job-interview",
+              "label": "Job interview"
+            },
+            {
+              "value": "weather",
+              "label": "Small talk about weather"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "contains",
-            "value": "coffee"
-          },
-          {
-            "kind": "contains",
-            "value": "would like"
-          },
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Type instead"
-          },
-          {
-            "do": "type",
-            "target": "textarea[placeholder*='Type what you would say']",
-            "text": "I would like a coffee with milk, please"
-          },
-          {
-            "do": "click",
-            "target": "Send"
-          },
-          {
-            "do": "wait-for",
-            "target": "the partner's reply turn",
-            "timeoutMs": 8000
-          }
-        ],
-        "expectedState": "success"
-      },
-      {
-        "id": "guest-complete-turn",
-        "given": {
-          "topic": "introduce-yourself"
+        {
+          "id": "voice-replies",
+          "kind": "select",
+          "label": "Replies",
+          "options": [
+            {
+              "value": "on",
+              "label": "On"
+            },
+            {
+              "value": "off",
+              "label": "Off"
+            }
+          ]
         },
-        "expect": [
-          {
-            "kind": "non-empty"
-          }
-        ],
-        "actions": [
-          {
-            "do": "click",
-            "target": "Start speaking"
+        {
+          "id": "turn",
+          "kind": "text",
+          "label": "Type what you would say",
+          "placeholder": "Type what you would say...",
+          "multiline": true
+        }
+      ],
+      "output": {
+        "label": "AI partner reply with per-turn feedback",
+        "description": "The partner's spoken (or on-screen) reply plus the visitor's turn transcribed with problem words marked and one grammar, vocabulary or pronunciation note per sentence"
+      },
+      "acceptance": [
+        {
+          "id": "typed-fallback",
+          "given": {
+            "topic": "ordering-food",
+            "turn": "I would like a coffee with milk, please"
           },
-          {
-            "do": "wait",
-            "ms": 8000
+          "expect": [
+            {
+              "kind": "contains",
+              "value": "coffee"
+            },
+            {
+              "kind": "contains",
+              "value": "would like"
+            },
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Type instead"
+            },
+            {
+              "do": "type",
+              "target": "textarea[placeholder*='Type what you would say']",
+              "text": "I would like a coffee with milk, please"
+            },
+            {
+              "do": "click",
+              "target": "Send"
+            },
+            {
+              "do": "wait-for",
+              "target": "the partner's reply turn",
+              "timeoutMs": 8000
+            }
+          ],
+          "expectedState": "success"
+        },
+        {
+          "id": "guest-complete-turn",
+          "given": {
+            "topic": "introduce-yourself"
           },
-          {
-            "do": "expect-audio"
-          }
-        ],
-        "expectedState": "success"
-      }
+          "expect": [
+            {
+              "kind": "non-empty"
+            }
+          ],
+          "actions": [
+            {
+              "do": "click",
+              "target": "Start speaking"
+            },
+            {
+              "do": "wait",
+              "ms": 8000
+            },
+            {
+              "do": "expect-audio"
+            }
+          ],
+          "expectedState": "success"
+        }
+      ],
+      "execution": "client",
+      "privacy": "in-browser",
+      "privacyNote": "Stated in one line on the tool: free practice never leaves your device."
+    }
+  ],
+  "runtimeRequirements": {
+    "requiresCapability": true,
+    "requiredCapabilityOperations": [],
+    "toolPromises": [
+      "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback."
     ],
-    "execution": "client",
-    "privacy": "in-browser",
-    "privacyNote": "Stated in one line on the tool: free practice never leaves your device."
-  }
-],
-  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback."],"requiresAuth":true,"requiresBilling":false},
+    "requiresAuth": true,
+    "requiresBilling": false
+  },
   "publicSalesAllowed": false,
-  "freeFirstLaunch": {"reason":"no_domain","deferred":["own_domain","google_sign_in"]},
-  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "runtimePrivacy": {
+    "analytics": "aggregate",
+    "requiresConsent": false
+  },
   "demandSelectionHash": "cd9997f22229f9e512f1016dbdf71ea2a30bd87d84a239266afbbbef1efbfb89",
   "assetPlan": [
-  {
-    "path": "/images/entities/plan-free.svg",
-    "subject": "Free",
-    "purpose": "",
-    "alt": "Free",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-free",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-pro.svg",
-    "subject": "Pro",
-    "purpose": "",
-    "alt": "Pro",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-pro",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-pro-annual.svg",
-    "subject": "Pro yearly",
-    "purpose": "",
-    "alt": "Pro yearly",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-pro-annual",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/plan-pack.svg",
-    "subject": "Credit pack",
-    "purpose": "",
-    "alt": "Credit pack",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "plan-pack",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/price.svg",
-    "subject": "Price",
-    "purpose": "",
-    "alt": "Price",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Price",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-generations.svg",
-    "subject": "Cloud generations",
-    "purpose": "",
-    "alt": "Cloud generations",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud generations",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/device-practice.svg",
-    "subject": "Device practice",
-    "purpose": "",
-    "alt": "Device practice",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Device practice",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/cloud-replies-and-feedback.svg",
-    "subject": "Cloud replies and feedback",
-    "purpose": "",
-    "alt": "Cloud replies and feedback",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Cloud replies and feedback",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  },
-  {
-    "path": "/images/entities/credits-expire.svg",
-    "subject": "Credits expire",
-    "purpose": "",
-    "alt": "Credits expire",
-    "source": "ai-generated-original",
-    "sourcePage": null,
-    "license": "ai-generated-original",
-    "attribution": "",
-    "kind": "decorative",
-    "role": "entity-icon",
-    "route": null,
-    "sectionId": null,
-    "recordKey": "Credits expire",
-    "generatedSvg": null,
-    "generationPrompt": null,
-    "fallbackQuery": null
-  }
-],
+    {
+      "path": "/images/entities/plan-free.svg",
+      "subject": "Free",
+      "purpose": "",
+      "alt": "Free",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-free",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro.svg",
+      "subject": "Pro",
+      "purpose": "",
+      "alt": "Pro",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pro-annual.svg",
+      "subject": "Pro yearly",
+      "purpose": "",
+      "alt": "Pro yearly",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pro-annual",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/plan-pack.svg",
+      "subject": "Credit pack",
+      "purpose": "",
+      "alt": "Credit pack",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "plan-pack",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/price.svg",
+      "subject": "Price",
+      "purpose": "",
+      "alt": "Price",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Price",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-generations.svg",
+      "subject": "Cloud generations",
+      "purpose": "",
+      "alt": "Cloud generations",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud generations",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/device-practice.svg",
+      "subject": "Device practice",
+      "purpose": "",
+      "alt": "Device practice",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Device practice",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/cloud-replies-and-feedback.svg",
+      "subject": "Cloud replies and feedback",
+      "purpose": "",
+      "alt": "Cloud replies and feedback",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Cloud replies and feedback",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    },
+    {
+      "path": "/images/entities/credits-expire.svg",
+      "subject": "Credits expire",
+      "purpose": "",
+      "alt": "Credits expire",
+      "source": "ai-generated-original",
+      "sourcePage": null,
+      "license": "ai-generated-original",
+      "attribution": "",
+      "kind": "decorative",
+      "role": "entity-icon",
+      "route": null,
+      "sectionId": null,
+      "recordKey": "Credits expire",
+      "generatedSvg": null,
+      "generationPrompt": null,
+      "fallbackQuery": null
+    }
+  ],
   "recipeCss": ":root{--background:#F5F1E8;--surface:#FFFFFF;--text:#2A2118;--accent:#C13A5B;--accent-deep:#A82C4C;--secondary:#274C43;--line:#847A68;--radius:10px;--radius-panel:16px;--font-body:'Sora','Segoe UI',sans-serif;--font-heading:'Sora','Segoe UI',sans-serif}html{background:var(--background);color:var(--text);font-family:var(--font-body);line-height:1.6;font-size:16px}body{margin:0}h1,h2,h3{font-family:var(--font-heading);font-weight:700;letter-spacing:-0.01em;text-wrap:balance}h1{font-weight:800}.hl{background:linear-gradient(transparent 62%,rgba(193,58,91,.28) 62%)}.ss-primary{background:var(--accent);color:#fff;border:0;border-radius:var(--radius);min-height:48px;padding:12px 22px;font-weight:600;cursor:pointer;transition:background .2s ease-out}.ss-primary:hover{background:var(--accent-deep)}.ss-primary:active{background:#8f2340}.ss-primary[aria-disabled='true']{background:var(--accent);opacity:.45;cursor:not-allowed}.ss-primary:focus-visible,.ss-tool :focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.ss-secondary{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);min-height:48px;color:var(--text);cursor:pointer}.ss-secondary:hover{border-color:var(--text)}.ss-secondary:active{background:#EFEAE0}.ss-tool{background:var(--surface);border-radius:var(--radius-panel);padding:28px;box-shadow:none}.ss-tool input[type=text],.ss-tool textarea,.ss-tool select{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);min-height:44px;padding:10px 12px;font:inherit;color:var(--text)}.ss-tool select:hover,.ss-tool textarea:hover,.ss-tool input[type=text]:hover{border-color:var(--text)}.ss-field-select{position:relative;display:inline-flex}.ss-field-select::after{content:'';position:absolute;right:14px;top:50%;width:9px;height:9px;border-right:2px solid var(--secondary);border-bottom:2px solid var(--secondary);transform:translateY(-70%) rotate(45deg);pointer-events:none}.ss-tool select{appearance:none;padding-right:36px}.ss-slider{appearance:none;height:4px;border-radius:2px;background:var(--line)}.ss-slider::-webkit-slider-thumb{appearance:none;width:22px;height:22px;border-radius:50%;background:var(--secondary);border:2px solid var(--surface)}.ss-dropzone{background:var(--surface);border:1.5px solid var(--line);border-radius:var(--radius);padding:20px;min-height:96px;display:flex;align-items:center;justify-content:center;gap:12px}.ss-dropzone:hover{border-color:var(--text)}.mic{width:auto;min-width:128px;height:112px;border-radius:999px;background:var(--accent);color:#fff;border:0;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;cursor:pointer;padding:0 24px}.mic:hover{background:var(--accent-deep)}.mic:active{background:#8f2340}.mic[data-recording='true']{background:var(--secondary)}.mic .bars{display:none;gap:5px;align-items:center;height:34px}.mic .bars i{width:5px;height:10px;background:#fff;border-radius:3px}.mic[data-recording='true'] .bars{display:flex}.mic[data-recording='true'] .bars i{animation:pulse 1s ease-in-out infinite}.mic .bars i:nth-child(2){animation-delay:.15s}.mic .bars i:nth-child(3){animation-delay:.3s}.mic .bars i:nth-child(4){animation-delay:.45s}.mic .bars i:nth-child(5){animation-delay:.6s}@keyframes pulse{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(2.4)}}@media (prefers-reduced-motion:reduce){.mic .bars i{animation:none;transform:scaleY(1.6)}}.turn{padding:12px 16px;border-radius:var(--radius);margin-bottom:10px}.turn--me{background:transparent;border-left:3px solid var(--accent)}.turn--ai{background:#EAF0ED;border-left:3px solid var(--secondary)}.turn .note{color:var(--accent-deep);font-size:14px;margin-top:6px}.quiet-link{color:var(--secondary);text-decoration:underline;text-underline-offset:3px}.quiet-link:hover{color:var(--accent-deep)}.quiet-link:active{color:#8f2340}.quiet-link:focus-visible{outline:2px solid var(--secondary);outline-offset:2px}.suggest button{background:var(--background);border:1.5px solid var(--line);border-radius:999px;min-height:40px;padding:8px 16px;cursor:pointer}.suggest button:hover{border-color:var(--secondary)}.suggest button:active{background:#EFEAE0}.error-line{color:var(--accent-deep);font-size:15px}.tool-error{background:#F9E9EE;border-left:3px solid var(--accent);border-radius:var(--radius);padding:10px 14px;font-size:15px}",
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-  "executableCapabilityIds": [
-    "speaking-practice"
+    "executableCapabilityIds": [
+      "speaking-practice"
+    ],
+    "authE2E": false,
+    "billingE2E": false,
+    "backendMode": "WORKER_REQUIRED"
+  },
+  "fontLinks": [
+    "https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"
   ],
-  "authE2E": false,
-  "billingE2E": false,
-  "backendMode": "WORKER_REQUIRED"
-},
-  "fontLinks": ["https://fonts.googleapis.com/css2?family=Sora:wght@400;700&display=swap"],
   "ogImage": null,
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-  {
-    "title": "Product",
-    "links": [
-      {
-        "label": "Practice",
-        "href": "/"
-      },
-      {
-        "label": "Pricing",
-        "href": "/pricing/"
-      }
-    ]
-  },
-  {
-    "title": "Help",
-    "links": [
-      {
-        "label": "Contact",
-        "href": "/contact/"
-      },
-      {
-        "label": "Refund policy",
-        "href": "/refund/"
-      }
-    ]
-  },
-  {
-    "title": "Legal",
-    "links": [
-      {
-        "label": "Privacy policy",
-        "href": "/privacy/"
-      },
-      {
-        "label": "Terms of service",
-        "href": "/terms/"
-      },
-      {
-        "label": "Cookie policy",
-        "href": "/cookies/"
-      }
+    {
+      "title": "Product",
+      "links": [
+        {
+          "label": "Practice",
+          "href": "/"
+        },
+        {
+          "label": "Pricing",
+          "href": "/pricing/"
+        }
+      ]
+    },
+    {
+      "title": "Help",
+      "links": [
+        {
+          "label": "Contact",
+          "href": "/contact/"
+        },
+        {
+          "label": "Refund policy",
+          "href": "/refund/"
+        }
+      ]
+    },
+    {
+      "title": "Legal",
+      "links": [
+        {
+          "label": "Privacy policy",
+          "href": "/privacy/"
+        },
+        {
+          "label": "Terms of service",
+          "href": "/terms/"
+        },
+        {
+          "label": "Cookie policy",
+          "href": "/cookies/"
+        }
+      ]
+    }
+  ],
+  "footerNote": "AI English Speaking Practice is an independent site run by its owner, not affiliated with Speak, ELSA or Gliglish. Free practice runs entirely on your own device; feedback is practice help, not an official test score.",
+  "freeFirstLaunch": {
+    "reason": "no_domain",
+    "deferred": [
+      "own_domain",
+      "google_sign_in"
     ]
   }
-],
-  "footerNote": "AI English Speaking Practice is an independent site run by its owner, not affiliated with Speak, ELSA or Gliglish. Free practice runs entirely on your own device; feedback is practice help, not an official test score."
 }
