@@ -11,27 +11,15 @@
     },
     {
       "label": "Get Pro – $7/month",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro",
-      "provider": "stripe"
+      "href": "/pricing/"
     },
     {
       "label": "Get Pro yearly – $70/year",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "pro_yearly",
-      "provider": "stripe"
+      "href": "/pricing/"
     },
     {
       "label": "Buy 130-credit pack – $3.99",
-      "href": "/pricing/",
-      "primary": false,
-      "action": "checkout",
-      "product": "credit_pack",
-      "provider": "stripe"
+      "href": "/pricing/"
     }
   ],
   "sections": [

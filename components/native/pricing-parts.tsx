@@ -1,8 +1,8 @@
 "use client";
 
-// The Pro card with its monthly/yearly billing switch. Both price blocks and
-// both checkout links stay in the page's HTML; the switch only toggles which
-// one shows, so a buyer who clicks either button reaches that exact checkout.
+// The Pro card with its monthly/yearly billing switch. Both price blocks stay
+// in the page's HTML; the switch only toggles which one shows. Free-first
+// launch: the paid action renders as a disabled "Coming soon" state.
 import { useState } from "react";
 import { renderCopy } from "@/lib/render-inline";
 import type { Strings } from "@/lib/ui-strings";

@@ -4,7 +4,15 @@
 // its real output for the worked example on the server, and the tool in the
 // visitor's browser runs this same code — free practice never leaves the device.
 
-export type TopicId = "introduce-yourself" | "ordering-food" | "job-interview" | "weather";
+export type TopicId =
+  | "introduce-yourself"
+  | "ordering-food"
+  | "job-interview"
+  | "weather"
+  | "travel-and-holidays"
+  | "exams-and-tests"
+  | "presentations-and-meetings"
+  | "shopping-and-money";
 
 export type WordMark = { find: string; replace: string };
 
@@ -375,7 +383,7 @@ function hash(text: string): number {
   return h;
 }
 
-const OPENERS: Record<TopicId, string[]> = {
+const OPENERS: Record<string, string[]> = {
   "introduce-yourself": [
     "Nice to meet you!",
     "Great to hear that.",
@@ -397,7 +405,7 @@ const OPENERS: Record<TopicId, string[]> = {
   ],
 };
 
-const FOLLOWUPS: Record<TopicId, string[]> = {
+const FOLLOWUPS: Record<string, string[]> = {
   "introduce-yourself": [
     "What do you enjoy doing in your free time?",
     "How long have you done that?",
@@ -427,7 +435,8 @@ const FOLLOWUPS: Record<TopicId, string[]> = {
 /** The partner's next line: an opener that picks up what was said, then a follow-up question. */
 export function partnerReply(topic: TopicId, turn: string, turnIndex: number): string {
   const clean = turn.trim().toLowerCase();
-  let opener = OPENERS[topic][hash(clean) % OPENERS[topic].length];
+  const openers = OPENERS[topic] ?? OPENERS.weather;
+  let opener = openers[hash(clean) % openers.length];
   if (topic === "ordering-food") {
     const item = /\b(coffee|tea|juice|water|latte|sandwich|salad|cake)\b/i.exec(turn);
     if (item) opener = `One ${item[1].toLowerCase()} coming right up.`;
@@ -435,7 +444,8 @@ export function partnerReply(topic: TopicId, turn: string, turnIndex: number): s
     else if (/\bmenu|recommend\b/i.test(turn)) opener = "Today's special is the grilled fish — very popular.";
   }
   if (topic === "introduce-yourself" && /\bnice to meet you\b/i.test(clean)) opener = "Nice to meet you too!";
-  const followup = FOLLOWUPS[topic][turnIndex % FOLLOWUPS[topic].length];
+  const followups = FOLLOWUPS[topic] ?? FOLLOWUPS.weather;
+  const followup = followups[turnIndex % followups.length];
   return `${opener} ${followup}`;
 }
 

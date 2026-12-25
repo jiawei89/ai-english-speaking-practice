@@ -7,6 +7,8 @@ const en = {
   skip: "Skip to content",
   menu: "Menu",
   menuClose: "Close menu",
+  contact: "Contact",
+  rights: "All rights reserved.",
   heroHint: "Free, no sign-up — press the microphone and talk.",
   faqTitle: "Frequently asked questions",
   backToTool: "Back to the tool",

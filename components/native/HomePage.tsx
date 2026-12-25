@@ -10,6 +10,7 @@ import { SiteFooter, SiteHeader, type FooterGroup, type NavLink } from "@/compon
 import { uiStringsFor, type Strings } from "@/lib/ui-strings";
 import { renderCopy } from "@/lib/render-inline";
 import type { NativeRouteProps } from "./registry";
+import type { SiteConfig } from "@/lib/site-config";
 import { ExampleSheet, TopicTiles } from "./home-parts";
 import SpeakingPractice from "./SpeakingPractice";
 import type { Turn } from "./turn-sheet";
@@ -181,7 +182,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const brand = { brandName: cfg.brandName, brandLogo: cfg.brandLogo };
   return (
     <>
-      <SiteHeader route={route.path} brand={brand} nav={cfg.nav} language={language} />
+      <SiteHeader config={config as unknown as SiteConfig} language={language} />
       <main id="main">
         {/* First screen: one compact headline line, then the tool itself. */}
         <div className="ss-wrap ss-hero" id="practice">
@@ -233,7 +234,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           </Section>
         ) : null}
       </main>
-      <SiteFooter brand={brand} footerGroups={cfg.footerGroups} footerNote={cfg.footerNote} />
+      <SiteFooter config={config as unknown as SiteConfig} />
     </>
   );
 }

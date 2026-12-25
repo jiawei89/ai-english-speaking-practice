@@ -21,9 +21,7 @@ export function LegalDoc({ route, content, config }: NativeRouteProps) {
   return (
     <>
       <SiteHeader
-        route={route.path}
-        brand={{ brandName: config.brandName, brandLogo: config.brandLogo }}
-        nav={config.nav}
+        config={config}
         language={language}
       />
       <main id="main">
@@ -59,9 +57,7 @@ export function LegalDoc({ route, content, config }: NativeRouteProps) {
         </article>
       </main>
       <SiteFooter
-        brand={{ brandName: config.brandName, brandLogo: config.brandLogo }}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
+        config={config}
       />
     </>
   );

@@ -134,9 +134,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   return (
     <>
       <SiteHeader
-        route={route.path}
-        brand={{ brandName: config.brandName, brandLogo: config.brandLogo }}
-        nav={config.nav}
+        config={config}
         language={language}
       />
       <main id="main">
@@ -158,9 +156,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         </div>
       </main>
       <SiteFooter
-        brand={{ brandName: config.brandName, brandLogo: config.brandLogo }}
-        footerGroups={config.footerGroups}
-        footerNote={config.footerNote}
+        config={config}
       />
     </>
   );

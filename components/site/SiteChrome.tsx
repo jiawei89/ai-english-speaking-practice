@@ -1,36 +1,44 @@
 "use client";
 
-// The site's shared chrome. The header carries the brand, one short nav row
-// (config.nav plus Contact) and a phone menu; the footer
+// The site's shared chrome, driven entirely by the site config. The header
+// carries the brand, config.nav (plus Contact) and a phone menu; the footer
 // carries config.footerGroups and the config.footerNote smallprint. Every word
 // the chrome writes comes from lib/ui-strings.ts by key.
 
 import { useState } from "react";
+import { usePathname } from "next/navigation";
 import { SiteEvents } from "@/components/SiteEvents";
+import type { SiteConfig } from "@/lib/site-config";
 import { uiStringsFor } from "@/lib/ui-strings";
 
 export type NavLink = { label: string; href: string };
 export type FooterGroup = { title: string; links: NavLink[] };
-export type Brand = { brandName: string; brandLogo: string };
+
+/** Route paths are compared with the trailing slash normalized away. */
+function samePath(a: string, b: string): boolean {
+  const strip = (p: string) => (p.length > 1 && p.endsWith("/") ? p.slice(0, -1) : p);
+  return strip(a) === strip(b);
+}
 
 export function SiteHeader({
-  route,
-  brand,
-  nav,
-  language = "en",
+  config,
+  currentPath,
+  language,
 }: {
-  route: string;
-  brand?: Brand | { brandName?: string | null; brandLogo?: string | null } | null;
-  nav?: NavLink[] | null;
+  config: SiteConfig;
+  /** Optional explicit path; without it the header reads the pathname itself. */
+  currentPath?: string;
   language?: string | null;
 }) {
-  const strings = uiStringsFor(language ?? "en");
+  const strings = uiStringsFor(language ?? config.language ?? "en");
+  const pathname = usePathname();
+  const route = currentPath ?? pathname ?? "/";
   const [open, setOpen] = useState(false);
-  const links: NavLink[] = [...(nav ?? [])];
-  const brandName = brand?.brandName ?? "";
-  const brandLogo = brand?.brandLogo ?? "/brand/logo.svg";
+  const links: NavLink[] = [...(config.nav ?? [])];
+  const brandName = config.brandName ?? "";
+  const brandLogo = config.brandLogo ?? "";
   if (!links.some((link) => link.href === "/contact/")) {
-    links.push({ label: "Contact", href: "/contact/" });
+    links.push({ label: strings.contact, href: "/contact/" });
   }
   return (
     <header className="ss-header">
@@ -40,8 +48,10 @@ export function SiteHeader({
       </a>
       <div className="ss-wrap ss-header-row">
         <a className="ss-brand" href="/" aria-label={brandName}>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={brandLogo} alt="" width={28} height={28} />
+          {brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={brandLogo} alt="" className="brand-logo" width={28} height={28} />
+          ) : null}
           <span>{brandName}</span>
         </a>
         <nav className="ss-nav" aria-label="Primary">
@@ -49,7 +59,7 @@ export function SiteHeader({
             <a
               key={link.href}
               href={link.href}
-              aria-current={route === link.href ? "page" : undefined}
+              aria-current={samePath(route, link.href) ? "page" : undefined}
             >
               {link.label}
             </a>
@@ -81,7 +91,7 @@ export function SiteHeader({
               <a
                 key={link.href}
                 href={link.href}
-                aria-current={route === link.href ? "page" : undefined}
+                aria-current={samePath(route, link.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
               >
                 {link.label}
@@ -95,24 +105,27 @@ export function SiteHeader({
 }
 
 export function SiteFooter({
-  brand,
-  footerGroups,
+  config,
   footerNote,
+  language,
 }: {
-  brand?: Brand | { brandName?: string | null; brandLogo?: string | null } | null;
-  footerGroups?: FooterGroup[] | null;
+  config: SiteConfig;
   footerNote?: string | null;
+  language?: string | null;
 }) {
-  const brandName = brand?.brandName ?? "";
-  const brandLogo = brand?.brandLogo ?? "/brand/logo.svg";
-  const groups = footerGroups ?? [];
-  const note = footerNote ?? "";
+  const strings = uiStringsFor(language ?? config.language ?? "en");
+  const brandName = config.brandName ?? "";
+  const brandLogo = config.brandLogo ?? "";
+  const groups = config.footerGroups ?? [];
+  const note = footerNote ?? config.footerNote ?? "";
   return (
     <footer className="ss-footer">
       <div className="ss-wrap ss-footer-grid">
         <div className="ss-footer-brand">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img src={brandLogo} alt="" width={28} height={28} />
+          {brandLogo ? (
+            // eslint-disable-next-line @next/next/no-img-element
+            <img src={brandLogo} alt="" className="brand-logo" width={28} height={28} />
+          ) : null}
           <strong>{brandName}</strong>
         </div>
         {groups.map((group) => (
@@ -127,7 +140,7 @@ export function SiteFooter({
         ))}
       </div>
       <div className="ss-wrap ss-footer-note">
-        <p>{note}</p>
+        <p>{note || strings.rights}</p>
       </div>
     </footer>
   );
