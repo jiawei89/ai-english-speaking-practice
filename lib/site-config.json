@@ -1187,6 +1187,7 @@
     }
   ],
   "footerNote": "AI English Speaking Practice is an independent site run by its owner, not affiliated with Speak, ELSA or Gliglish. Free practice runs entirely on your own device; feedback is practice help, not an official test score.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "no_domain",
     "deferred": [
@@ -1194,7 +1195,6 @@
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-CZG0B27YT2"
   },
