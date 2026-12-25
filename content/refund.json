@@ -2,18 +2,18 @@
   "title": "Refund Policy – AI English Speaking Practice",
   "description": "14-day money-back on your first subscription payment; unused credit packs refundable within 14 days. Cancel anytime.",
   "h1": "Refund Policy",
-  "heroText": "Simple refund terms, so you can try a paid plan without risk: a money-back window on your first payment, and unused pack credits refundable within 14 days.",
+  "heroText": "Simple refund terms, so you can try a paid plan without risk: your first payment is covered by a money-back window, and the details for subscriptions and credit packs are below.",
   "ctas": [],
   "sections": [
     {
       "id": "subscription-refunds",
       "title": "Subscriptions",
-      "body": "Your first payment on Pro, monthly or yearly, is covered by a 14-day money-back promise: if the stronger cloud model does not suit you within 14 days of that first payment, ask for a refund and it is returned in full."
+      "body": "Your first payment on Pro, monthly or yearly, is covered by a 14-day money-back promise: if the stronger cloud model does not suit you within that window, ask for a refund and it is returned in full."
     },
     {
       "id": "pack-refunds",
       "title": "Credit packs",
-      "body": "An unused credit pack is refundable within 14 days of purchase. Once credits have been spent, the pack is not refundable, because the cloud generations behind them have been delivered."
+      "body": "An unused credit pack is refundable within that same window. Once credits have been spent, the pack is not refundable, because the cloud generations behind them have been delivered."
     },
     {
       "id": "cancelling",

@@ -370,21 +370,35 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 ))}
               </select>
             </span></div>
-            <div className="ss-pair"><label className="ss-field-label" htmlFor="voice-replies">
-              {strings.tool.repliesLabel}
-            </label>
-            <span className="ss-field-select">
-              <select
-                id="voice-replies"
-                data-tool-input="voice-replies"
-                value={voice}
-                onChange={(event) => setVoice(event.target.value as "on" | "off")}
-              >
-                <option value="on">{strings.tool.repliesOn}</option>
-                <option value="off">{strings.tool.repliesOff}</option>
-              </select>
-            </span></div>
           </div>
+          {/* Advanced settings and the suggestion chips fold behind one
+              disclosure, so the first screen asks for few decisions. */}
+          <details className="ss-more">
+            <summary>{strings.tool.moreOptions}</summary>
+            <div className="ss-more-body">
+              <div className="ss-pair"><label className="ss-field-label" htmlFor="voice-replies">
+                {strings.tool.repliesLabel}
+              </label>
+              <span className="ss-field-select">
+                <select
+                  id="voice-replies"
+                  data-tool-input="voice-replies"
+                  value={voice}
+                  onChange={(event) => setVoice(event.target.value as "on" | "off")}
+                >
+                  <option value="on">{strings.tool.repliesOn}</option>
+                  <option value="off">{strings.tool.repliesOff}</option>
+                </select>
+              </span></div>
+              <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>
+                {topicById(topic).chips.map((chip) => (
+                  <button key={chip} type="button" onClick={() => submitTurn(chip)}>
+                    {chip}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </details>
           <div className="typed-pane">
             <label className="ss-field-label" htmlFor="turn">
               {strings.tool.turnLabel}
@@ -413,13 +427,6 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             {turns.length === 0 ? <p className="instruction">{strings.tool.instruction}</p> : null}
             {turns.map((turn, index) => (
               <TurnRow key={index} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} partnerTurnLabel={strings.tool.partnerTurnAria} />
-            ))}
-          </div>
-          <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>
-            {topicById(topic).chips.map((chip) => (
-              <button key={chip} type="button" onClick={() => submitTurn(chip)}>
-                {chip}
-              </button>
             ))}
           </div>
           {turns.length > 0 ? (

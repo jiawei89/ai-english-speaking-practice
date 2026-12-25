@@ -2,7 +2,7 @@
   "title": "AI English Speaking Practice – Free, No Sign-Up",
   "description": "Practice speaking English with an AI conversation partner, free in your browser. Speak out loud, get pronunciation and grammar feedback, no sign-up or download needed.",
   "h1": "AI English Speaking Practice",
-  "heroText": "Speak English out loud with an AI conversation partner and get feedback on every turn. Pick a topic, press the microphone and talk: your browser's speech recognition transcribes what you say, the partner replies and keeps the conversation going, and you get grammar correction, vocabulary suggestions and pronunciation notes on each turn. The free practice runs entirely on your own device — no account, no download, and nothing you say is uploaded. When you want replies and feedback from a stronger cloud model, Pro starts at $7 a month.",
+  "heroText": "Speak English out loud with an AI conversation partner and get feedback on every turn. Pick a topic, press the microphone and talk: your browser transcribes what you say, the partner replies, and you get grammar correction, vocabulary suggestions and pronunciation notes on each turn. Free, entirely on your own device — no account, no download, nothing uploaded. When you want replies and feedback from a stronger cloud model, Pro adds them.",
   "ctas": [
     {
       "label": "Start speaking now",
@@ -46,35 +46,35 @@
       "items": [
         {
           "title": "Small talk and daily life",
-          "body": "Ordering coffee, chatting with a neighbour, telling a colleague about your weekend — the everyday exchanges that never appear in a textbook."
+          "body": "Ordering coffee, chatting with a neighbour, telling a colleague about your weekend — the everyday exchanges no textbook rehearses."
         },
         {
           "title": "IELTS speaking practice",
-          "body": "Run through Part 1 and Part 2 style questions, hear a follow-up answer of the kind examiners expect, and see where your sentences trail off."
+          "body": "Part 1 and Part 2 style questions, with a follow-up answer of the kind examiners expect."
         },
         {
           "title": "Job interview practice",
-          "body": "Rehearse answers to common interview questions until they come out cleanly, including the awkward follow-up a real interviewer would ask."
+          "body": "Rehearse answers to common questions, including the awkward follow-up a real interviewer would ask."
         },
         {
           "title": "Work and meetings",
-          "body": "Give a status update, disagree politely, ask for clarification — the meeting English that decides whether you speak at all."
+          "body": "Status updates, polite disagreement, asking for clarification — the meeting English that decides whether you speak at all."
         },
         {
           "title": "Travel English",
-          "body": "Check in at a hotel, ask for directions, explain a problem at the airport, and hear what a helpful local would actually say back."
+          "body": "Hotel check-ins, directions, a problem at the airport — and what a helpful local would say back."
         },
         {
           "title": "Phone and video calls",
-          "body": "Practice without lip reading or gestures, which is exactly what makes calls harder than face-to-face conversation."
+          "body": "Practice without lip reading or gestures, which is what makes calls harder."
         },
         {
           "title": "Public speaking warm-ups",
-          "body": "Say the opening minute of a presentation out loud and get notes on repetition and filler before the real room hears it."
+          "body": "Say the opening minute of a presentation and get notes on repetition and filler first."
         },
         {
           "title": "Your own scenario",
-          "body": "Type any situation you are preparing for — the partner plays its side of it and corrects yours."
+          "body": "Type any situation you are preparing for — the partner plays its side and corrects yours."
         }
       ]
     },
@@ -85,23 +85,19 @@
       "items": [
         {
           "title": "Pronunciation correction",
-          "body": "When a word you said does not match what the recognition heard, it is flagged, because that mismatch is exactly what a listener would trip over."
+          "body": "A word the recognition heard differently is flagged — that mismatch is what a listener would trip over."
         },
         {
           "title": "Grammar correction",
-          "body": "Tense slips and missing articles are shown side by side with your original sentence, so the fix is visible instead of being described abstractly."
+          "body": "Tense slips and missing articles sit side by side with your original sentence, so the fix is visible."
         },
         {
           "title": "Vocabulary suggestions",
-          "body": "Where a plainer or more precise word fits, the suggestion sits next to the word you used, in the sentence you actually produced."
+          "body": "A plainer or more precise word is suggested inside the sentence you actually produced."
         },
         {
           "title": "Fluency notes",
-          "body": "Repeated fillers, very short sentences and unfinished thoughts are named, which is what speaking fluency is made of in practice."
-        },
-        {
-          "title": "A worked example",
-          "body": "You say: \"Yesterday I go to the interview and they ask me why I leave my old job.\" The notes show \"I went... they asked... why I left\", and you can say the corrected sentence out loud again straight away."
+          "body": "Repeated fillers, very short sentences and unfinished thoughts are named."
         }
       ]
     },
@@ -170,7 +166,17 @@
     {
       "id": "who-this-is-for",
       "title": "Who this is for",
-      "body": "This site is built for adults who study English on their own and lack someone to talk to. That need shows up again and again in learner communities: [one learner asked outright for an AI to practice speaking with, saying the paid version was fine as long as it genuinely helped](https://www.reddit.com/r/languagelearning/comments/1p35wxu/i_built_an_ai_tutor_that_practices_speaking_with/), and [another thread asked the same question and filled with people suggesting each other practice partners](https://www.reddit.com/r/EnglishLearning/comments/1oqwk7a/is_there_any_ai_that_can_talk_with_me_in_english/). If that is your situation — preparing for an exam, a job hunt or simply losing the habit of speaking — the tool above exists so the answer is always within one click, and [the privacy policy](/privacy/) explains what happens to what you say."
+      "body": "This site is built for adults who study English on their own and lack someone to talk to — preparing for an exam, a job hunt, or simply keeping the habit alive.",
+      "items": [
+        {
+          "title": "The need learner communities name",
+          "body": "People keep [asking for an AI to practice speaking with](https://www.reddit.com/r/languagelearning/comments/1p35wxu/i_built_an_ai_tutor_that_practices_speaking_with/) and [looking for partners to talk to](https://www.reddit.com/r/EnglishLearning/comments/1oqwk7a/is_there_any_ai_that_can_talk_with_me_in_english/) — exactly the gap the tool above fills."
+        },
+        {
+          "title": "Private by default",
+          "body": "Free practice runs on your own device; the [privacy policy](/privacy/) explains what happens to what you say."
+        }
+      ]
     },
     {
       "id": "start-practicing",
@@ -193,7 +199,7 @@
     },
     {
       "question": "What does the paid plan add?",
-      "answer": "It moves the reply and the feedback to a stronger cloud model, which handles longer, more demanding conversations and finer-grained notes. Pro is $7 a month for 530 cloud generations, and a $3.99 pack buys 130 generations that never expire. The numbers are in the plans table above."
+      "answer": "It moves the reply and the feedback to a stronger cloud model, which handles longer, more demanding conversations and finer-grained notes. Prices and allowances are in the plans table above, with the full detail on [the pricing page](/pricing/)."
     },
     {
       "question": "What happens to my audio?",
@@ -290,7 +296,7 @@
             "name": "What does the paid plan add?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "It moves the reply and the feedback to a stronger cloud model, which handles longer, more demanding conversations and finer-grained notes. Pro is $7 a month for 530 cloud generations, and a $3.99 pack buys 130 generations that never expire."
+              "text": "It moves the reply and the feedback to a stronger cloud model, which handles longer, more demanding conversations and finer-grained notes. Prices and allowances are in the plans table above, with the full detail on the pricing page."
             }
           },
           {

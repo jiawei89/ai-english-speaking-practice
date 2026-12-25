@@ -30,15 +30,15 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The full tool on your own device: microphone practice, transcription, AI partner replies and per-turn grammar correction and vocabulary notes. No sign-up, no count, nothing leaves your device."
+          "body": "The full tool on your own device: microphone practice, transcription, AI partner replies and per-turn grammar correction and vocabulary notes. No sign-up, no count, nothing leaves your device."
         },
         {
           "title": "Pro",
-          "body": "$7 a month for 530 cloud generations a month. A stronger cloud model writes the replies and the feedback, useful for demanding turns like job interview practice. Cancels anytime."
+          "body": "530 cloud generations a month. A stronger cloud model writes the replies and the feedback, useful for demanding turns like job interview practice. Cancels anytime."
         },
         {
           "title": "Pro yearly",
-          "body": "$5.83/mo, save 17%. Billed $70 yearly for 530 cloud generations a month. The same plan as monthly Pro at two months free, for a year of steady practice."
+          "body": "$5.83/mo, save 17%. Billed $70 once a year for the same monthly allowance as monthly Pro: two months free, for a year of steady practice."
         },
         {
           "title": "Credit pack",
@@ -118,7 +118,7 @@
   "faq": [
     {
       "question": "What counts as one cloud generation?",
-      "answer": "One AI partner turn: the model reads what you said, writes its reply, and returns the grammar, vocabulary and pronunciation feedback for that turn. A whole conversation is one generation per turn, so 530 monthly generations cover hundreds of spoken exchanges."
+      "answer": "One AI partner turn: the model reads what you said, writes its reply, and returns the grammar, vocabulary and pronunciation feedback for that turn. A whole conversation is one generation per turn, so a month's allowance covers hundreds of spoken exchanges."
     },
     {
       "question": "What happens when I use up my monthly generations?",

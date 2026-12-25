@@ -351,6 +351,9 @@ main {
 .ss-quiet-link:hover {
   color: var(--accent);
 }
+.quiet-link {
+  cursor: pointer;
+}
 
 /* ---- steps, tiles, plans --------------------------------------------- */
 
@@ -806,7 +809,7 @@ main {
 .ss-table-note{margin:10px 0 0;font-size:14px;color:#6E6355}
 .ss-doc-head{padding-top:clamp(28px,5vw,56px)}
 .ss-doc-head h1{font-size:clamp(2.1rem,4.5vw,3.2rem);margin:0 0 14px}
-.ss-doc-head .ss-lede{max-width:720px}
+.ss-doc-head .ss-lede{max-width:60ch}
 .ss-badge{display:inline-block;background:var(--secondary);color:#fff;font-size:12.5px;font-weight:600;letter-spacing:.04em;padding:3px 10px;border-radius:999px;margin:0 0 10px}
 .ss-card{background:var(--surface);border-radius:var(--radius-panel);padding:24px;display:flex;flex-direction:column;gap:14px}
 .ss-card--featured{background:#FBEFF2;border:2px solid var(--accent)}
@@ -821,11 +824,11 @@ main {
 .ss-primary.ss-primary--quiet:active{background:#EFEAE0;color:var(--text)}
 .ss-primary:disabled{opacity:.45;cursor:not-allowed}
 .ss-cards .ss-primary,.ss-cards .ss-primary--quiet{margin-top:auto}
-.mic-cluster{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px}
+.mic-cluster{display:flex;flex-direction:column;align-items:flex-start;text-align:left;gap:8px}
 .mic-label{font-weight:700;font-size:16.5px}
 .mic-hint{margin:2px 0 0}
 .settings{display:flex;flex-direction:column;gap:14px}
-.settings-row{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;justify-content:center}
+.settings-row{display:flex;gap:10px 26px;flex-wrap:wrap;align-items:center;justify-content:flex-start}
 .ss-pair{display:inline-flex;align-items:center;gap:9px}
 .ss-field-label{font-size:15px;color:#4A4033}
 .typed-pane{display:flex;flex-direction:column;gap:9px}
@@ -833,10 +836,17 @@ main {
 .send-row{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
 .controls-row{display:flex}
 .turns{display:flex;flex-direction:column}
-.instruction{color:#6E6355;margin:0;text-align:center}
+.instruction{color:#6E6355;margin:0}
 .interim{font-style:italic;color:#4A4033;margin:4px 0 0}
-.suggest{display:flex;gap:9px;flex-wrap:wrap;justify-content:center}
+.suggest{display:flex;gap:9px;flex-wrap:wrap;justify-content:flex-start}
 .turns-foot{display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.ss-more{margin-top:2px}
+.ss-more>summary{cursor:pointer;color:var(--secondary);font-weight:600;font-size:15px;min-height:44px;display:inline-flex;align-items:center;list-style:none}
+.ss-more>summary::-webkit-details-marker{display:none}
+.ss-more>summary::before{content:"▸";margin-right:8px;font-size:12px;transition:transform .15s ease}
+.ss-more[open]>summary::before{transform:rotate(90deg)}
+.ss-more>summary:hover{color:var(--accent)}
+.ss-more-body{display:flex;flex-direction:column;gap:14px;align-items:flex-start;padding-top:6px}
 @media (max-width:640px){.ss-tool{padding:20px}.settings-row{justify-content:flex-start}}
 
 /* ---- Release-check fixes: FAQ tone steps (no hairlines), chat turns without side tabs, phone field rows ---- */
@@ -846,6 +856,7 @@ main details:not([class], .ss-tool details){border-block-end:0}
 main .turn--me{border-left:0;background:transparent;padding-left:0;padding-right:0}
 main .turn--ai{border-left:0}
 main .ss-sample .turn{background:transparent;padding-left:0;padding-right:0}
+main .turn .note{margin-top:12px}
 .ss-closing{display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin-top:8px}
 .ss-closing p{max-width:64ch;margin:0}
 @media (max-width:420px){

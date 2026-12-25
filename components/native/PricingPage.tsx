@@ -7,6 +7,7 @@
 import { Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-inline";
+import type { CSSProperties } from "react";
 import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { ProCard, type ProOffer } from "./pricing-parts";
@@ -137,7 +138,7 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         config={config}
         language={language}
       />
-      <main id="main">
+      <main id="main" style={{ "--ss-lead": "56ch" } as CSSProperties}>
         <div className="ss-wrap ss-doc-head">
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>

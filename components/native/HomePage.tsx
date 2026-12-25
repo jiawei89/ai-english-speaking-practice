@@ -160,22 +160,21 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
       // The planned page media: two overlapping turns drawn flat, with the
       // three waveform bars between them.
       return (
-        <figure className="ss-media">
-          <img
-            src="/images/practice-turns.png"
-            alt="Editorial drawing of two overlapping speech turns — the learner's line in front, the partner's reply behind — with three small waveform bars between them"
-            width={1600}
-            height={900}
-            loading="lazy"
+        <>
+          <Points
+            items={(section.items ?? []).map((item, index) => ({
+              key: `who-${index}`,
+              title: item.title,
+              text: renderCopy(item.body, `who-${index}`),
+            }))}
           />
-          <figcaption>Your line, the partner&rsquo;s answer, and a note on how to say it better.</figcaption>
-        </figure>
+        </>
       );
     case "start-practicing":
       return (
         <p className="ss-back">
-          <a className="ss-btn ss-btn--quiet" href="#tool">
-            {strings.backToTool}
+          <a className="ss-btn" href="#tool">
+            {strings.tool.micStart}
           </a>
         </p>
       );
@@ -197,6 +196,10 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const language = cfg.language || "en";
   const strings = uiStringsFor(language);
   const sections = ((content.sections ?? []) as unknown) as HomeSection[];
+  // The start-practicing section is the page's closing section: it renders
+  // after the FAQ so the page ends with a way back to the tool.
+  const closing = sections.find((section) => section.id === "start-practicing");
+  const shown = sections.filter((section) => section.id !== "start-practicing");
   const ctas = ((content.ctas ?? []) as unknown) as Cta[];
   const faq = ((content.faq ?? []) as unknown) as { question: string; answer: string }[];
   const brand = { brandName: cfg.brandName, brandLogo: cfg.brandLogo };
@@ -231,7 +234,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
           ) : null}
         </div>
 
-        {sections.map((section) => (
+        {shown.map((section) => (
           <Section
             key={section.id}
             id={section.id}
@@ -251,6 +254,12 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
                 answer: renderCopy(entry.answer),
               }))}
             />
+          </Section>
+        ) : null}
+
+        {closing ? (
+          <Section id={closing.id} title={closing.title} lead={renderCopy(closing.body, closing.id)}>
+            {sectionBody(closing, strings)}
           </Section>
         ) : null}
       </main>

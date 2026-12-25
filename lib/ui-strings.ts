@@ -49,6 +49,7 @@ const en = {
     turnLabel: "Type what you would say",
     turnPlaceholder: "Type what you would say...",
     typeInstead: "Type instead",
+    moreOptions: "More options",
     send: "Send",
     turnHint: "You'll hear the reply read aloud.",
     instruction: "Press Start speaking, or type your first sentence — the partner replies and notes every line.",
