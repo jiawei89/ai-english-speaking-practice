@@ -417,7 +417,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
           </div>
           <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>
             {topicById(topic).chips.map((chip) => (
-              <button key={chip} type="button" onClick={() => submitTurn(chip)}>
+              <button key={chip} type="button" className="quiet-link" onClick={() => submitTurn(chip)}>
                 {chip}
               </button>
             ))}

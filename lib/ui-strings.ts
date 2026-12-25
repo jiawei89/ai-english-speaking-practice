@@ -12,7 +12,7 @@ const en = {
   heroHint: "Free, no sign-up — press the microphone and talk.",
   faqTitle: "Frequently asked questions",
   backToTool: "Back to the tool",
-  tableChecked: "Plans and quotas checked",
+  lastUpdated: "Last updated",
   tocAria: "On this page",
   contactTitle: "Message the owner",
   contactEmail: "Your email (for the reply)",

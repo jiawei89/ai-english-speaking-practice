@@ -19,6 +19,7 @@ type PriceDoc = {
   title: string;
   h1: string;
   heroText: string;
+  lastUpdated?: string;
   ctas?: PriceCta[];
   sections?: PriceSection[];
   faq?: { question: string; answer: string }[];
@@ -89,7 +90,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <button type="button" className="ss-primary" disabled aria-disabled="true">
                 {packCta.label}
               </button>
-              <p className="ss-soon-note">{strings.comingSoon}</p>
             </article>
           ) : null}
         </div>
@@ -141,6 +141,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <div className="ss-wrap ss-doc-head">
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>
+          {doc.lastUpdated ? (
+            <p className="ss-updated">
+              {strings.lastUpdated}{" "}
+              <time dateTime={doc.lastUpdated}>
+                {new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(doc.lastUpdated))}
+              </time>
+            </p>
+          ) : null}
         </div>
         <div className="ss-wrap">
           {renderPlans()}

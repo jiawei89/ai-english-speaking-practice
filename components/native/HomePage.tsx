@@ -37,7 +37,6 @@ type SectionTable = {
   caption?: string;
   columns: string[];
   rows: TableRow[];
-  lastCheckedAt?: string;
 };
 type HomeSection = {
   id: string;
@@ -56,7 +55,7 @@ type ConfigShape = {
   footerNote: string;
 };
 
-function PlansTable({ table, strings }: { table: SectionTable; strings: Strings }) {
+function PlansTable({ table }: { table: SectionTable }) {
   return (
     <>
       <div className="ss-scroll">
@@ -88,12 +87,6 @@ function PlansTable({ table, strings }: { table: SectionTable; strings: Strings 
           </tbody>
         </table>
       </div>
-      {table.lastCheckedAt ? (
-        <p className="ss-table-note">
-          {strings.tableChecked}{" "}
-          <time dateTime={table.lastCheckedAt}>{table.lastCheckedAt}</time>
-        </p>
-      ) : null}
     </>
   );
 }
@@ -153,7 +146,7 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
               text: renderCopy(item.body),
             }))}
           />
-          {section.table ? <PlansTable table={section.table} strings={strings} /> : null}
+          {section.table ? <PlansTable table={section.table} /> : null}
         </>
       );
     case "who-this-is-for":

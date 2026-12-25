@@ -1,8 +1,9 @@
 {
-  "title": "Pricing – AI English Speaking Practice",
+  "title": "Pricing – AI English Speaking Practice Cost",
   "description": "Practice free on your device forever, or add a stronger cloud model from $7 a month. Compare Free, Pro, yearly and credit packs.",
   "h1": "Pricing",
   "heroText": "Plans for everyone who wants regular English conversation practice. The free tool runs entirely on your device; the paid plans add a stronger cloud model for replies and feedback. Pick the way you practice and upgrade only when you need it.",
+  "lastUpdated": "2026-12-25",
   "ctas": [
     {
       "label": "Start free practice",
@@ -105,8 +106,7 @@
               "Never"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-25"
+        ]
       }
     },
     {
@@ -130,7 +130,7 @@
     },
     {
       "question": "What is the refund policy?",
-      "answer": "Your first payment on a subscription is covered by a 14-day money-back promise, and an unused credit pack is refundable within 14 days of purchase. Request it through the form on the [contact page](/contact/) and read the full terms on the [refund policy](/refund/) page."
+      "answer": "Request a refund through the form on the [contact page](/contact/) and read the full terms on the [refund policy](/refund/) page."
     },
     {
       "question": "Do pack credits expire?",
@@ -162,6 +162,7 @@
         "name": "AI English Speaking Practice",
         "applicationCategory": "EducationalApplication",
         "operatingSystem": "Web",
+        "dateModified": "2026-12-25",
         "offers": [
           {
             "@type": "Offer",
@@ -220,7 +221,7 @@
             "name": "What is the refund policy?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Your first payment on a subscription is covered by a 14-day money-back promise, and an unused credit pack is refundable within 14 days of purchase."
+              "text": "Request a refund through the form on the contact page, and read the full terms on the refund policy page."
             }
           }
         ]
