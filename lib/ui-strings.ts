@@ -31,7 +31,6 @@ const en = {
   comingSoon: "Coming soon — sign-in launches with the paid plans.",
   priceNoteMonthly: "billed monthly, cancel anytime",
   priceNoteYearly: "$5.83 per month, billed once a year",
-  priceNotePack: "one-time purchase, credits never expire",
   cancelTitle: "Cancelling and refunds",
   cancelBody:
     "Cancel any time from your account: the next renewal stops and your access runs to the end of the period you paid for. The first payment on Pro carries a 14-day money-back promise, and an unused credit pack is refundable within 14 days. The rules in full are on the [refund policy](/refund/) page; to ask for a refund, write through the [contact form](/contact/).",

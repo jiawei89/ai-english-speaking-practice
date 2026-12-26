@@ -84,7 +84,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
               <h3>{pack.title}</h3>
               <p className="ss-price">
                 <span className="ss-price-now">$3.99</span>
-                <span className="ss-price-note">{strings.priceNotePack}</span>
               </p>
               <div className="ss-card-body">{renderCopy(pack.body, "pack")}</div>
               <button type="button" className="ss-primary" disabled aria-disabled="true">
