@@ -34,6 +34,24 @@ type Phase = "arrival" | "ready" | "listening" | "thinking" | "answered";
 
 const THINKING_MS = 380;
 
+// The plain-text transcript a visitor can download: one line per turn, the
+// note under each corrected sentence. Clicking the download link is reported
+// to the site's own Worker as an export event by SiteEvents.
+function conversationText(turns: Turn[], youLabel: string, partnerLabel: string): string {
+  const lines: string[] = [];
+  for (const turn of turns) {
+    if (turn.who === "partner") {
+      lines.push(`${partnerLabel}: ${turn.text}`);
+    } else {
+      for (const sentence of turn.sentences) {
+        lines.push(`${youLabel}: ${sentence.sentence}`);
+        if (sentence.note) lines.push(`  ${sentence.note}`);
+      }
+    }
+  }
+  return lines.join("\n");
+}
+
 function MicIcon() {
   return (
     <svg className="mic-icon" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">
@@ -439,6 +457,14 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
           </div>
           {turns.length > 0 ? (
             <div className="turns-foot">
+              <a
+                className="quiet-link"
+                download="speaking-practice-conversation.txt"
+                href={`data:text/plain;charset=utf-8,${encodeURIComponent(conversationText(turns, strings.tool.you, strings.tool.partner))}`}
+                data-shipsite-export="txt"
+              >
+                {strings.tool.download}
+              </a>
               <button type="button" className="quiet-link" onClick={resetSession}>
                 {strings.tool.clear}
               </button>

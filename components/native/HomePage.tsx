@@ -37,6 +37,7 @@ type SectionTable = {
   caption?: string;
   columns: string[];
   rows: TableRow[];
+  lastCheckedAt?: string;
 };
 type HomeSection = {
   id: string;
@@ -193,6 +194,13 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
   const ctas = ((content.ctas ?? []) as unknown) as Cta[];
   const faq = ((content.faq ?? []) as unknown) as { question: string; answer: string }[];
   const brand = { brandName: cfg.brandName, brandLogo: cfg.brandLogo };
+  // The strategy commits to a visible last-updated marker: the freshest
+  // lastCheckedAt any section's table records in content/home.json.
+  const lastUpdated = sections
+    .map((section) => section.table?.lastCheckedAt)
+    .filter((value): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value))
+    .sort()
+    .at(-1) ?? null;
   return (
     <>
       <SiteHeader config={config as unknown as SiteConfig} language={language} />
@@ -262,6 +270,22 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
               {sectionBody(section, strings)}
             </Section>
           ))}
+
+        {lastUpdated ? (
+          <div className="ss-wrap">
+            <p className="ss-meta">
+              {strings.lastUpdated}{" "}
+              <time dateTime={lastUpdated.slice(0, 10)}>
+                {new Date(`${lastUpdated.slice(0, 10)}T00:00:00Z`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </p>
+          </div>
+        ) : null}
       </main>
       <SiteFooter config={config as unknown as SiteConfig} />
     </>

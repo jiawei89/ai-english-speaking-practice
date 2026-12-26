@@ -50,51 +50,48 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
         language={language}
       />
       <main id="main">
-      <article>
         <div className="ss-wrap ss-doc-head">
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>
         </div>
-        <div className="ss-wrap">
-          <Section id="message-form" title={strings.contactTitle}>
-            <form className="ss-form" data-shipsite-contact onSubmit={submit}>
-              <div className="ss-field">
-                <label htmlFor="contact-email">{strings.contactEmail}</label>
-                <input id="contact-email" name="email" type="email" required autoComplete="email" />
-              </div>
-              <div className="ss-field">
-                <label htmlFor="contact-message">{strings.contactMessage}</label>
-                <textarea id="contact-message" name="message" rows={6} required />
-              </div>
-              <button className="ss-primary" type="submit" disabled={busy} aria-busy={busy || undefined}>
-                {strings.contactSend}
-              </button>
-              <p className="ss-form-status" data-shipsite-status role="status" aria-live="polite">
-                {status}
-              </p>
-            </form>
+        <Section id="message-form" title={strings.contactTitle}>
+          <form className="ss-form" data-shipsite-contact onSubmit={submit}>
+            <div className="ss-field">
+              <label htmlFor="contact-email">{strings.contactEmail}</label>
+              <input id="contact-email" name="email" type="email" required autoComplete="email" />
+            </div>
+            <div className="ss-field">
+              <label htmlFor="contact-message">{strings.contactMessage}</label>
+              <textarea id="contact-message" name="message" rows={6} required />
+            </div>
+            <button className="ss-primary" type="submit" disabled={busy} aria-busy={busy || undefined}>
+              {strings.contactSend}
+            </button>
+            <p className="ss-form-status" data-shipsite-status role="status" aria-live="polite">
+              {status}
+            </p>
+          </form>
+        </Section>
+        {sections.map((section) => (
+          <Section key={section.id} id={section.id} title={section.title} lead={renderCopy(section.body, section.id)}>
+            {section.items?.length ? (
+              <Points
+                items={section.items.map((item, i) => ({
+                  key: `wi-${i}`,
+                  title: item.title,
+                  text: renderCopy(item.body, `${section.id}-${i}`),
+                }))}
+              />
+            ) : null}
           </Section>
-          {sections.map((section) => (
-            <Section key={section.id} id={section.id} title={section.title} lead={renderCopy(section.body, section.id)}>
-              {section.items?.length ? (
-                <Points
-                  items={section.items.map((item, i) => ({
-                    key: `wi-${i}`,
-                    title: item.title,
-                    text: renderCopy(item.body, `${section.id}-${i}`),
-                  }))}
-                />
-              ) : null}
-            </Section>
-          ))}
-        </div>
+        ))}
+
         <div className="ss-wrap">
           <div className="ss-closing">
             <p>{strings.readyLine}</p>
             <a className="ss-primary" href="/">{strings.startFree}</a>
           </div>
         </div>
-      </article>
       </main>
       <SiteFooter
         config={config}

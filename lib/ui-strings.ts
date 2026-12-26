@@ -60,6 +60,7 @@ const en = {
     partnerTurnAria: "the partner's reply turn",
     examplePartnerTurnAria: "Worked example — the partner's sample reply",
     clear: "Clear conversation",
+    download: "Download this conversation",
     onDevice: "Everything runs on your device — nothing is uploaded.",
     working: "The partner is replying…",
     errors: {
