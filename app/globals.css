@@ -169,9 +169,12 @@ body {
 /* ---- page shell ------------------------------------------------------ */
 
 .ss-wrap {
-  max-width: 1180px;
+  /* One content edge with the kit's lines: the feature width inside the page
+     gutter, so header, hero and footer start where the sections start
+     (frame.css already puts main's blocks on that same line). */
+  max-width: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
   margin-inline: auto;
-  padding-inline: clamp(16px, 4vw, 28px);
+  padding-inline: 0;
 }
 main {
   display: block;
@@ -830,7 +833,7 @@ main {
 .ss-tool-main{display:flex;flex-direction:column;gap:14px}
 .ss-script{display:flex;flex-direction:column;min-width:0}
 @media (max-width:760px){.ss-tool-body{grid-template-columns:1fr}}
-.ss-intro{max-width:640px;margin:0 auto 16px;text-align:center;color:var(--text-soft)}
+.ss-intro{max-width:min(40rem,100% - 2 * var(--ss-gutter));margin:0 auto 16px;text-align:center;color:var(--text-soft)}
 .ss-cta-row{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
 .ss-back{margin:18px 0 0}
 .ss-table-note{margin:10px 0 0;font-size:14px;color:var(--text-soft)}
@@ -928,8 +931,9 @@ main .turn--ai{border-left:0}
 main .ss-sample .turn{background:transparent;padding-left:0;padding-right:0}
 .ss-closing{display:flex;flex-direction:column;gap:16px;align-items:flex-start;margin-top:8px}
 .ss-closing p{max-width:64ch;margin:0}
-@media (max-width:420px){
-.ss-steps{margin:26px 0 0;padding:0;border:0;display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+/* Steps draw as numbered cards at every width (these rules sat inside a stray
+   max-width:420px query, which left the number and title glued on one line
+   above 420px); the phone-only field stacking stays in its own query. */
 .ss-steps-step{background:var(--surface);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
 .ss-steps-num{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--accent);color:var(--on-accent);font-size:14px;font-weight:700}
 .ss-steps-title{font-size:16px;line-height:1.3}
@@ -937,8 +941,7 @@ main .ss-sample .turn{background:transparent;padding-left:0;padding-right:0}
 .ss-media img{display:block;width:100%;height:auto;border-radius:16px}
 .ss-media figcaption{padding:10px 4px 0;font-size:14px;color:var(--text-muted)}
 .ss-meta{margin:0;padding:0;font-size:14px;color:var(--text-muted)}
-@media (max-width:900px){.ss-steps{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.ss-steps{grid-template-columns:1fr}}
+@media (max-width:560px){
   .settings-row{flex-direction:column;align-items:stretch}
   .ss-pair{flex-direction:column;align-items:stretch;gap:6px;width:100%}
   .ss-field-select{width:100%}

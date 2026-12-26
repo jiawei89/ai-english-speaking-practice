@@ -111,15 +111,15 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>
         </div>
-        <div className="ss-wrap">
-          {renderPlans()}
-          {renderComparison()}
-          {faq.length ? (
-            <Section id="faq" title={strings.faqTitle}>
-              <Faq items={faq.map((entry, i) => ({ key: `faq-${i}`, question: entry.question, answer: renderCopy(entry.answer, `faq-${i}`) }))} />
-            </Section>
-          ) : null}
-        </div>
+        {/* The sections sit as direct main children, so the kit's lines put
+            them on the same content edge as the header and footer. */}
+        {renderPlans()}
+        {renderComparison()}
+        {faq.length ? (
+          <Section id="faq" title={strings.faqTitle}>
+            <Faq items={faq.map((entry, i) => ({ key: `faq-${i}`, question: entry.question, answer: renderCopy(entry.answer, `faq-${i}`) }))} />
+          </Section>
+        ) : null}
       </main>
       <SiteFooter
         config={config}
