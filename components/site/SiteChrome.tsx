@@ -66,6 +66,9 @@ export function SiteHeader({
           ))}
         </nav>
         <div className="ss-header-end">
+          <a className="ss-primary ss-btn ss-header-cta" href="/#practice">
+            {strings.startFree}
+          </a>
           <button
             type="button"
             className="ss-menu-btn"

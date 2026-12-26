@@ -2,7 +2,7 @@
   "title": "AI English Speaking Practice | Free, No Sign-Up, In Your Browser",
   "description": "Practice English speaking with AI in your browser. Free to start, no sign up, no download required — talk with an AI partner and get sentence-level feedback.",
   "h1": "AI English Speaking Practice",
-  "heroText": "Speak with an AI conversation partner right on this page. It listens to your spoken English, replies out loud, and points out your grammar, vocabulary and pronunciation mistakes after each turn. It is free to start, needs no sign up and no download required — your voice is processed on your own device, and you can begin your first conversation practice session right now.",
+  "heroText": "Speak with an AI conversation partner right on this page. It listens to your spoken English, replies out loud, and points out your grammar, vocabulary and pronunciation mistakes after each turn. It is free to start, needs no sign up and no download required — your browser transcribes your voice and this site never receives your audio, so you can begin your first conversation practice session right now.",
   "ctas": [
     {
       "label": "Start speaking now",
@@ -64,7 +64,7 @@
         },
         {
           "title": "Speak into your microphone",
-          "body": "Press talk and answer out loud, in full sentences. Your speech is transcribed on your own device, so what you say stays local during the free practice."
+          "body": "Press talk and answer out loud, in full sentences. Your browser's speech recognition turns what you say into text — the audio never reaches this site — and the whole free practice runs in the page itself."
         },
         {
           "title": "Read the corrections",
@@ -114,7 +114,7 @@
       "items": [
         {
           "title": "What is free",
-          "body": "Full conversation practice on your own device, with per-turn corrections and a session report. No account, no sign-up screen, no daily counter watching you."
+          "body": "Full conversation practice right in your browser, with per-turn corrections and a session report. No account, no sign-up screen, no daily counter watching you."
         },
         {
           "title": "What the paid plan adds",
@@ -126,22 +126,22 @@
         },
         {
           "title": "Pay only some days",
-          "body": "The credit pack on the pricing page works that way: pay once, use the cloud model when you want it, and fall back to the free device practice the rest of the time."
+          "body": "The credit pack on the pricing page works that way: pay once, use the cloud model when you want it, and fall back to the free browser practice the rest of the time."
         }
       ]
     },
     {
       "id": "your-voice-and-your-data",
       "title": "Your voice and your data",
-      "body": "The free practice runs in your browser and your recordings are never uploaded to a server.",
+      "body": "The free practice runs in your browser, and your audio is never uploaded to this site — your browser's speech recognition handles your voice.",
       "items": [
         {
-          "title": "Nothing leaves your device",
-          "body": "During free practice, the transcription of your voice happens on your own machine. The site has nothing to keep, because it never receives the audio."
+          "title": "Your audio never reaches this site",
+          "body": "During free practice your voice is transcribed by your browser's speech recognition — in Chrome that is a service run by Google — and the audio is never sent to this site. The transcript lives only in the page and disappears when you close it."
         },
         {
           "title": "Cloud practice is the exception",
-          "body": "A paid cloud session sends your spoken input to the site's server to be processed by the stronger model. That is the only case where anything is sent, and the [privacy policy](/privacy/) spells out what happens to it."
+          "body": "A paid cloud session sends the text of your turn — never the audio — to the site's server, where the stronger model writes the reply. That is the only case where anything is sent, and the [privacy policy](/privacy/) spells out what happens to it."
         },
         {
           "title": "No tracking cookies",
@@ -162,7 +162,7 @@
   "faq": [
     {
       "question": "Is this English speaking practice really free?",
-      "answer": "Yes. The conversation practice itself runs on your own device and is free with no sign up and no usage counter. Only the paid plan, which adds a stronger cloud model for replies and feedback, costs money — its prices and monthly allowance are listed on the [pricing page](/pricing/)."
+      "answer": "Yes. The conversation practice itself runs right in your browser and is free with no sign up and no usage counter. Only the paid plan, which adds a stronger cloud model for replies and feedback, costs money — its prices and monthly allowance are listed on the [pricing page](/pricing/)."
     },
     {
       "question": "Do I need to install an app?",
@@ -230,7 +230,7 @@
             "name": "Is this English speaking practice really free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. The conversation practice itself runs on your own device and is free with no sign up and no usage counter. Only the paid plan, which adds a stronger cloud model for replies and feedback, costs money."
+              "text": "Yes. The conversation practice itself runs right in your browser and is free with no sign up and no usage counter. Only the paid plan, which adds a stronger cloud model for replies and feedback, costs money."
             }
           },
           {

@@ -11,7 +11,7 @@ An owner decision that relays your words reads `- date · intent — owner's wor
 _(none yet)_
 
 ## Never do
-_(none yet)_
+- 2026-12-26 · This site launches free-first: no Sign in or checkout control anywhere — the pricing page's paid CTAs render as honest muted disabled buttons with a "coming soon" note, and backend /api/pay/* stays unwired from the UI. — why: done-criteria.md:174 and owner-accounts.md:28 freeze it: "the build check (free_first_entry_points) refuses a Sign in or checkout control"; lib/site-config.json has publicSalesAllowed:false. Sign-in/checkout turn on later with the platform's change that binds  (from run_54e9add6-f10)
 
 ## Product decisions
 _(none yet)_

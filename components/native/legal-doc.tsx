@@ -10,7 +10,8 @@ import type { NativeRouteProps } from "./registry";
 
 type Item = { title: string; body: string };
 type DocSection = { id: string; title: string; body: string; items?: Item[] };
-type Doc = { title: string; h1: string; heroText: string; sections?: DocSection[] };
+type DocCta = { label: string; href: string; primary?: boolean };
+type Doc = { title: string; h1: string; heroText: string; ctas?: DocCta[]; sections?: DocSection[] };
 
 export function LegalDoc({ route, content, config }: NativeRouteProps) {
   const language = config.language || "en";
@@ -28,6 +29,15 @@ export function LegalDoc({ route, content, config }: NativeRouteProps) {
         <div className="ss-wrap ss-doc-head">
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>
+          {doc.ctas?.length ? (
+            <p className="ss-doc-ctas">
+              {doc.ctas.map((c) => (
+                <a key={c.href} className={c.primary ? "ss-primary" : "ss-primary ss-primary--quiet"} href={c.href}>
+                  {c.label}
+                </a>
+              ))}
+            </p>
+          ) : null}
         </div>
         <article className="ss-wrap ss-doc-body">
           {withToc ? (

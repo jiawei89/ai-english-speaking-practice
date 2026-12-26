@@ -5,9 +5,10 @@
 // visitor's browser runs this same code — free practice never leaves the device.
 
 export type TopicId =
+  | "cafe"
+  | "interview"
+  | "doctor"
   | "introduce-yourself"
-  | "ordering-food"
-  | "job-interview"
   | "weather"
   | "travel-and-holidays"
   | "exams-and-tests"
@@ -37,20 +38,13 @@ export type Topic = {
 
 export const TOPICS: Topic[] = [
   {
-    id: "introduce-yourself",
-    label: "Introduce yourself",
-    greeting:
-      "Hi! I'm your practice partner. Say one sentence about yourself and I'll reply with a note on each line.",
-    chips: ["Nice to meet you too!", "I work as a designer.", "Where are you from?"],
-  },
-  {
-    id: "ordering-food",
-    label: "Ordering food",
+    id: "cafe",
+    label: "Ordering at a cafe",
     greeting: "Welcome in! I'll take your order today — what can I get started for you?",
     chips: ["A table for two, please.", "What do you recommend?", "Could I see the menu?"],
   },
   {
-    id: "job-interview",
+    id: "interview",
     label: "Job interview",
     greeting: "Thanks for coming in. To start, tell me a little about your background.",
     chips: [
@@ -58,6 +52,19 @@ export const TOPICS: Topic[] = [
       "Let me tell you about a project I led.",
       "I'm looking for a new challenge.",
     ],
+  },
+  {
+    id: "doctor",
+    label: "Visit to the doctor",
+    greeting: "Good morning — come in and take a seat. What brings you in today?",
+    chips: ["I've had a sore throat since Monday.", "I need to book a check-up.", "It hurts when I swallow."],
+  },
+  {
+    id: "introduce-yourself",
+    label: "Introduce yourself",
+    greeting:
+      "Hi! I'm your practice partner. Say one sentence about yourself and I'll reply with a note on each line.",
+    chips: ["Nice to meet you too!", "I work as a designer.", "Where are you from?"],
   },
   {
     id: "weather",
@@ -390,8 +397,9 @@ const OPENERS: Record<string, string[]> = {
     "Thanks for telling me.",
     "Good to know.",
   ],
-  "ordering-food": ["Certainly.", "Good choice.", "Of course — one moment.", "Coming right up."],
-  "job-interview": [
+  cafe: ["Certainly.", "Good choice.", "Of course — one moment.", "Coming right up."],
+  doctor: ["Let me make a note of that.", "I see — thanks for telling me.", "Right, let's have a look.", "That sounds uncomfortable."],
+  interview: [
     "That's a solid answer.",
     "Thank you for sharing that.",
     "I appreciate the detail.",
@@ -412,13 +420,19 @@ const FOLLOWUPS: Record<string, string[]> = {
     "What brought you here today?",
     "Could you tell me a little more about it?",
   ],
-  "ordering-food": [
+  cafe: [
     "Will you have anything to eat with that?",
     "Is that for here or to go?",
     "Can I get you anything else?",
     "Would you like to hear today's specials?",
   ],
-  "job-interview": [
+  doctor: [
+    "How long has this been going on?",
+    "Are you taking any medication at the moment?",
+    "Any other symptoms I should know about?",
+    "Shall I book a follow-up appointment?",
+  ],
+  interview: [
     "Can you describe a challenge you solved at work?",
     "What would your colleagues say about you?",
     "Where do you see yourself in two years?",
@@ -437,7 +451,7 @@ export function partnerReply(topic: TopicId, turn: string, turnIndex: number): s
   const clean = turn.trim().toLowerCase();
   const openers = OPENERS[topic] ?? OPENERS.weather;
   let opener = openers[hash(clean) % openers.length];
-  if (topic === "ordering-food") {
+  if (topic === "cafe") {
     const item = /\b(coffee|tea|juice|water|latte|sandwich|salad|cake)\b/i.exec(turn);
     if (item) opener = `One ${item[1].toLowerCase()} coming right up.`;
     else if (/\btable\b/i.test(turn)) opener = "A table for two — of course, right this way.";

@@ -1,6 +1,6 @@
 {
   "title": "Privacy Policy — AI English Speaking Practice",
-  "description": "How AI English Speaking Practice handles your voice and data: the free tool runs on your device with nothing uploaded; cloud generations send your input to our server.",
+  "description": "How AI English Speaking Practice handles your voice and data: the free tool transcribes your voice with your browser's own speech recognition and never receives your audio; paid cloud generations send the text of a turn to our server.",
   "h1": "Privacy Policy",
   "heroText": "How this site handles what you say and send, in plain terms. Last updated 26 December 2026.",
   "ctas": [
@@ -14,12 +14,12 @@
     {
       "id": "free-lane",
       "title": "The free tool",
-      "body": "When you practice speaking English with the free tool, your voice is transcribed on your own device and nothing is uploaded. Your audio and transcript stay in your browser."
+      "body": "When you practice speaking English with the free tool, your voice is transcribed by your browser's speech recognition — in Chrome that is a service run by Google — and your audio never reaches this site. The transcript stays in the page and is gone when you close it."
     },
     {
       "id": "cloud-lane",
       "title": "Paid cloud generations",
-      "body": "Each cloud generation sends the spoken input of that turn to this site's server so a stronger cloud model can produce the reply and the feedback. Only the text needed for that turn is processed; it is not used to advertise to you."
+      "body": "Each cloud generation sends the text of that turn — never the audio — to this site's server so a stronger cloud model can produce the reply and the feedback. The text is processed for that one turn and is not kept afterwards; it is not used to advertise to you."
     },
     {
       "id": "messages",
@@ -34,7 +34,7 @@
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "body": "This site takes no file uploads. The free practice sends no audio anywhere; a paid cloud generation sends only the text of one turn, and it is not kept after the turn is answered — the site stores no audio, transcript or reply. It records only an anonymous summary of each job (such as whether it succeeded and how long it took), never the content of what you said."
     }
   ],
   "schema": {

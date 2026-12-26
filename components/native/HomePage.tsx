@@ -20,7 +20,7 @@ import { analyzeTurn } from "@/lib/speaking-engine";
 // copy quotes ("The notes show I went... they asked... why I left"), rendered
 // through the same TurnRow the live tool uses, so the page shows exactly what
 // a visitor will get.
-const SAMPLE_TOPIC = "job-interview";
+const SAMPLE_TOPIC = "interview";
 const SAMPLE_SENTENCE =
   "Yesterday I go to the interview and they ask me why I leave my old job.";
 const sampleResult = analyzeTurn(SAMPLE_TOPIC, SAMPLE_SENTENCE, 0);
@@ -56,42 +56,6 @@ type ConfigShape = {
   footerNote: string;
 };
 
-function PlansTable({ table }: { table: SectionTable }) {
-  return (
-    <>
-      <div className="ss-scroll">
-        <table className="ss-table">
-          {table.caption ? <caption>{table.caption}</caption> : null}
-          <thead>
-            <tr>
-              {table.columns.map((column) => (
-                <th key={column} scope="col">
-                  {column}
-                </th>
-              ))}
-            </tr>
-          </thead>
-          <tbody>
-            {table.rows.map((row, index) => (
-              <tr key={row.cells[0] ?? index}>
-                {row.cells.map((cell, cellIndex) =>
-                  cellIndex === 0 ? (
-                    <th key={cellIndex} scope="row">
-                      {cell}
-                    </th>
-                  ) : (
-                    <td key={cellIndex}>{cell}</td>
-                  ),
-                )}
-              </tr>
-            ))}
-          </tbody>
-        </table>
-      </div>
-    </>
-  );
-}
-
 function sectionBody(section: HomeSection, strings: Strings): ReactNode {
   switch (section.id) {
     case "how-it-works":
@@ -110,7 +74,7 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
           ))}
         </figure>
       );
-    case "practice-topics":
+    case "scenarios":
       return (
         <TopicTiles
           items={(section.items ?? []).map((item) => ({
@@ -119,7 +83,7 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
           }))}
         />
       );
-    case "feedback":
+    case "tool":
       return (
         <>
           <Points
@@ -137,35 +101,7 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
           />
         </>
       );
-    case "plans":
-      return (
-        <>
-          <Points
-            items={(section.items ?? []).map((item, index) => ({
-              key: `plan-${index}`,
-              title: item.title,
-              text: renderCopy(item.body),
-            }))}
-          />
-          {section.table ? <PlansTable table={section.table} /> : null}
-        </>
-      );
-    case "who-this-is-for":
-      // The planned page media: two overlapping turns drawn flat, with the
-      // three waveform bars between them.
-      return (
-        <figure className="ss-media">
-          <img
-            src="/images/practice-turns.png"
-            alt="Editorial drawing of two overlapping speech turns — the learner's line in front, the partner's reply behind — with three small waveform bars between them"
-            width={1600}
-            height={900}
-            loading="lazy"
-          />
-          <figcaption>Your line, the partner&rsquo;s answer, and a note on how to say it better.</figcaption>
-        </figure>
-      );
-    case "start-practicing":
+    case "start-today":
       return (
         <p className="ss-back">
           <a className="ss-btn ss-btn--quiet" href="#tool">
@@ -207,10 +143,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
       <main id="main">
         {/* First screen: one compact headline line, then the tool itself. */}
         <div className="ss-wrap ss-hero" id="practice">
-          <h1 className="ss-display">
-            AI English <span className="ss-hl">Speaking</span> Practice
-          </h1>
-          <p className="ss-hero-hint">{strings.heroHint}</p>
+          <h1 className="ss-display">{content.h1}</h1>
           <SpeakingPractice strings={strings} />
         </div>
 
@@ -233,11 +166,11 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
         </div>
 
         {sections
-          .filter((section) => section.id !== "start-practicing")
+          .filter((section) => section.id !== "start-today")
           .map((section) => (
             <Section
               key={section.id}
-              id={section.id}
+              id={section.id === "tool" ? undefined : section.id}
               title={section.title}
               lead={renderCopy(section.body, section.id)}
             >
@@ -259,7 +192,7 @@ export default function HomePage({ route, content, config }: NativeRouteProps) {
 
         {/* The page ends on its own job: one line and the way back to the tool. */}
         {sections
-          .filter((section) => section.id === "start-practicing")
+          .filter((section) => section.id === "start-today")
           .map((section) => (
             <Section
               key={section.id}

@@ -2,7 +2,7 @@
   "title": "AI English Speaking Practice Pricing — Plans & Credits",
   "description": "Pro plans from $7 a month with 530 cloud generations, or a $3.99 credit pack. Free to start in your browser, no sign-up needed to practice speaking English.",
   "h1": "Pricing for AI English Speaking Practice",
-  "heroText": "Practice speaking English free on your own device, with no sign-up and no daily count. Paid plans add a stronger cloud model for the reply and the feedback, and every price below is what you pay today.",
+  "heroText": "Practice speaking English free in your browser, with no sign-up and no daily count. Paid plans add a stronger cloud model for the reply and the feedback, and every price below is what you pay today.",
   "ctas": [
     {
       "label": "Start free in your browser",
@@ -14,11 +14,11 @@
     {
       "id": "plans",
       "title": "Plans",
-      "body": "Pick the way you want to practice. Each paid plan adds cloud generations: your spoken input is sent to the site's server so a stronger cloud model writes the partner's reply and the sentence-level feedback for grammar, vocabulary and pronunciation feedback.",
+      "body": "Pick the way you want to practice. Each paid plan adds cloud generations: the text of your turn is sent to the site's server — never the audio — so a stronger cloud model writes the partner's reply and the sentence-level feedback for grammar, vocabulary and pronunciation feedback.",
       "items": [
         {
           "title": "Free",
-          "body": "$0. The tool runs in your browser, on your own device. Nothing is uploaded, no sign-up, no daily count. The best way to start free and see how a session feels."
+          "body": "$0. The tool runs in your browser. Your audio never reaches this site; no sign-up, no daily count. The best way to start free and see how a session feels."
         },
         {
           "title": "Pro",
@@ -52,55 +52,45 @@
               "Price",
               "$0",
               "$7 a month",
-              "$70 a year ($5.83 a month)"
-            ],
-            "status": "working",
-            "recordKey": "price-row",
-            "observedAt": "2026-12-26"
+              "$70 a year ($5.83 a month)",
+              "$3.99 once"
+            ]
           },
           {
             "cells": [
               "Cloud generations",
               "None",
               "530 a month",
-              "530 a month"
-            ],
-            "status": "working",
-            "recordKey": "quota-row",
-            "observedAt": "2026-12-26"
+              "530 a month",
+              "130, never expire"
+            ]
           },
           {
             "cells": [
               "Where the reply is made",
               "Your own device, in your browser",
               "Cloud model on the site's server",
+              "Cloud model on the site's server",
               "Cloud model on the site's server"
-            ],
-            "status": "working",
-            "recordKey": "lane-row",
-            "observedAt": "2026-12-26"
+            ]
           },
           {
             "cells": [
               "Sign-up",
               "Not needed",
               "Comes with buying",
+              "Comes with buying",
               "Comes with buying"
-            ],
-            "status": "working",
-            "recordKey": "signup-row",
-            "observedAt": "2026-12-26"
+            ]
           },
           {
             "cells": [
               "Expiry",
               "Never runs out",
               "Resets each month",
-              "Resets each month"
-            ],
-            "status": "working",
-            "recordKey": "expiry-row",
-            "observedAt": "2026-12-26"
+              "Resets each month",
+              "Never expire"
+            ]
           }
         ],
         "lastCheckedAt": "2026-12-26"
