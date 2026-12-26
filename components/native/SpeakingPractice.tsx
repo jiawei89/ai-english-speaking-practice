@@ -425,7 +425,6 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             aria-pressed={listening}
             aria-label={micLabel}
             onClick={startSpeaking}
-            data-jtbd-action="start-speaking"
           >
             <span className="bars" aria-hidden="true">
               <i />
@@ -470,7 +469,6 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             <textarea
               id="turn"
               data-tool-input="turn"
-              data-jtbd-action="type-turn"
               placeholder={strings.tool.turnPlaceholder}
               rows={2}
               value={typed}
@@ -506,6 +504,11 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
           ) : null}
           <div className="turns" role="log" aria-live="polite" data-tool-output aria-label={strings.tool.turnsAria}>
             {turns.length === 0 && !reportOpen ? <p className="instruction">{strings.tool.instruction}</p> : null}
+            {turns.length > 0 ? (
+              <p className="script-scene ss-hint">
+                {strings.tool.reportScene}: {topicById(topic).label}
+              </p>
+            ) : null}
             {turns.map((turn, index) => (
               <TurnRow
                 key={index}
