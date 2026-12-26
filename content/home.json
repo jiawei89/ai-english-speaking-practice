@@ -79,24 +79,25 @@
     {
       "id": "scenarios",
       "title": "Scenarios you can rehearse",
-      "body": "Choose the situation you actually need to survive in English, not a random textbook dialogue.",
+      "body": "Choose the situation you actually need to survive in English, not a random textbook dialogue. Each row below is a full AI English speaking practice session: pick a scene, speak, and get feedback between turns.",
+      "table": {
+        "columns": ["Scene", "What you rehearse", "What you get"],
+        "rows": [
+          {
+            "cells": ["Job interview practice", "Common interview questions, follow-ups and the awkward silence after them", "Your answers tightened before the real interview"]
+          },
+          {
+            "cells": ["Daily speaking practice", "Short everyday scenes — a shop, a café, a bus, a colleague at the coffee machine", "A little talking kept up every day"]
+          },
+          {
+            "cells": ["Travel and services", "Hotel check-in, a doctor's visit, politely arguing about a wrong order, directions and understanding the reply", "The words for the situation you are actually in"]
+          },
+          {
+            "cells": ["Exams and presentations", "Exam-style questions with time pressure, or explaining your project out loud the way you will have to at work", "Answers that hold up under time pressure"]
+          }
+        ]
+      },
       "items": [
-        {
-          "title": "Job interview practice",
-          "body": "Answer common interview questions, follow-ups and the awkward silence after them, and get your answers tightened before the real interview."
-        },
-        {
-          "title": "Daily speaking practice",
-          "body": "Short everyday scenes — a shop, a café, a bus, a colleague at the coffee machine — that keep you talking a little every day."
-        },
-        {
-          "title": "Travel and services",
-          "body": "Check in at a hotel, see a doctor, argue politely about a wrong order, ask for directions and understand the reply."
-        },
-        {
-          "title": "Exams and presentations",
-          "body": "Exam-style questions with time pressure, or explaining your project out loud the way you will have to at work."
-        },
         {
           "title": "Real exchanges, not scripts",
           "body": "Every scene runs as a conversation practice exchange: you speak, the partner answers, and the feedback arrives between turns."

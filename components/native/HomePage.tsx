@@ -76,12 +76,45 @@ function sectionBody(section: HomeSection, strings: Strings): ReactNode {
       );
     case "scenarios":
       return (
-        <TopicTiles
-          items={(section.items ?? []).map((item) => ({
-            title: item.title,
-            body: item.body,
-          }))}
-        />
+        <>
+          {section.table ? (
+            <div className="ss-scroll">
+              <table className="ss-table">
+                  {section.table.caption ? <caption>{section.table.caption}</caption> : null}
+                  <thead>
+                    <tr>
+                      {section.table.columns.map((c) => (
+                        <th key={c} scope="col">
+                          {c}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {section.table.rows.map((row, i) => (
+                      <tr key={row.cells[0] ?? i}>
+                        {row.cells.map((cell, j) =>
+                          j === 0 ? (
+                            <th key={j} scope="row">
+                              {cell}
+                            </th>
+                          ) : (
+                            <td key={j}>{cell}</td>
+                          ),
+                        )}
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+            </div>
+          ) : null}
+          <TopicTiles
+            items={(section.items ?? []).map((item) => ({
+              title: item.title,
+              body: item.body,
+            }))}
+          />
+        </>
       );
     case "tool":
       return (

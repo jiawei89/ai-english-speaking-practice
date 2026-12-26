@@ -380,7 +380,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     <section
       id="tool"
       className="ss-tool speaking"
-      data-capability="speaking-practice"
+      data-capability="speaking-scene-tutor"
       data-operation="tool-spec"
       data-state={toolState}
       data-session={session}
@@ -474,7 +474,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             <div className="send-row">
               <button
                 type="button"
-                className="ss-primary send"
+                className="ss-secondary send"
                 data-jtbd-action="send-turn"
                 aria-disabled={!typed.trim() || undefined}
                 onClick={handleSend}
