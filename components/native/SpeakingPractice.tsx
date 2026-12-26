@@ -482,7 +482,6 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 type="button"
                 className="ss-secondary send"
                 data-jtbd-action="send-turn"
-                aria-disabled={!typed.trim() || undefined}
                 onClick={handleSend}
               >
                 {sendLabel}
