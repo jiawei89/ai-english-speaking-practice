@@ -89,7 +89,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
   voiceRef.current = voice;
   const phaseRef = useRef(phase);
   phaseRef.current = phase;
-  const submitRef = useRef<(text: string) => void>(() => {});
+  const submitRef = useRef<(text: string, immediate?: boolean) => void>(() => {});
 
   useEffect(
     () => () => {
@@ -183,7 +183,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
   );
 
   const submitTurn = useCallback(
-    (raw: string) => {
+    (raw: string, immediate = false) => {
       const text = raw.trim();
       if (!text) return;
       setInterim("");
@@ -193,9 +193,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
       const index = userTurnsRef.current;
       userTurnsRef.current += 1;
       const result = analyzeTurn(topicRef.current, text, index);
-      setPhase("thinking");
-      audioContext();
-      later(() => {
+      const apply = () => {
         setTurns((prev) => [
           ...prev,
           { who: "you", text, sentences: result.sentences },
@@ -204,7 +202,17 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
         setPhase("answered");
         setTypedOpen(false);
         speak(result.reply);
-      }, THINKING_MS);
+      };
+      audioContext();
+      // A typed turn answers in the same tick it is sent: the engine runs on
+      // this device, so no staged wait belongs between the click and the
+      // result. Only a spoken turn keeps the short thinking beat.
+      if (immediate) {
+        apply();
+        return;
+      }
+      setPhase("thinking");
+      later(apply, THINKING_MS);
     },
     [audioContext, later, speak],
   );
@@ -315,7 +323,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
       document.getElementById("turn")?.focus();
       return;
     }
-    submitTurn(typed);
+    submitTurn(typed, true);
     setTyped("");
   }, [typed, submitTurn]);
 
@@ -352,7 +360,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
         setTyped(detail.text);
         setTypedOpen(true);
       }
-      if (detail.send && detail.text?.trim()) submitRef.current(detail.text);
+      if (detail.send && detail.text?.trim()) submitRef.current(detail.text, true);
       if (detail.focus) later(() => document.getElementById("turn")?.focus(), 80);
     };
     window.addEventListener("ss-speaking-preset", handler);
