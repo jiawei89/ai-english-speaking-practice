@@ -1198,7 +1198,11 @@
   "analyticsTags": {
     "ga4": "G-CZG0B27YT2",
     "clarity": "zz1asgynyt",
-    "gtm": "GTM-KHQVKSRC"
+    "gtm": "GTM-KHQVKSRC",
+    "plausible": {
+      "src": "https://plausible.shipsolo.io/js/script.js",
+      "domain": "speakingpractice.site"
+    }
   },
   "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
 }
