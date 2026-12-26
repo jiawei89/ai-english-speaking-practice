@@ -1,6 +1,7 @@
 // CSP script-src (CSP_SCRIPT_SRC wrangler var):
 import { handleShipsiteAuth } from "./lib/shipsite-auth.mjs";
-import { handleShipsiteApi } from "./backend/api.mjs";
+import { handleShipsiteRelay } from "./lib/shipsite-relay.mjs";
+import { handleShipsiteApi, fulfillStripeEvent } from "./backend/api.mjs";
 //   unset / anything else -> no script-src of either kind (the default). The
 //                            enforced header still carries base-uri,
 //                            object-src, frame-src, frame-ancestors and
@@ -206,10 +207,14 @@ export default {
     if (canonical) return Response.redirect(canonical, 308);
     // The platform auth bridge owns /api/auth/* whenever the owner's Google
     // broker pair is bound; before that it returns null and the site's own
-    // handlers answer. The site's API (backend/api.mjs) serves the metered
-    // route, plan lookups, contact inbox and event collection.
-    const bridged = await handleShipsiteAuth(request, env);
-    if (bridged) return bridged;
+    // handlers answer. The relay mount verifies the platform's signed relay
+    // calls and hands their verified Stripe events to the site's shared
+    // fulfillStripeEvent. The site's API (backend/api.mjs) serves the metered
+    // route, plan lookups, contact inbox, event collection and /api/pay/webhook.
+    const authResponse = await handleShipsiteAuth(request, env, { projectId: env.SHIPSITE_PROJECT_ID });
+    if (authResponse) return authResponse;
+    const relayResponse = await handleShipsiteRelay(request, env, { projectId: env.SHIPSITE_PROJECT_ID, fulfill: (event, e) => fulfillStripeEvent(event, e) });
+    if (relayResponse) return relayResponse;
     const api = await handleShipsiteApi(request, env, ctx);
     if (api) return api;
     const response = await retainedStyle(request, await env.ASSETS.fetch(request), env, ctx);
