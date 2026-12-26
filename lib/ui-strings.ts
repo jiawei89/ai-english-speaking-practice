@@ -27,6 +27,8 @@ const en = {
   billingMonthly: "Monthly",
   billingYearly: "Yearly",
   popularBadge: "Recommended",
+  packSoonNote:
+    "Packs go on sale with the paid plans — the questions below cover what a pack's 130 generations include and how refunds work.",
   priceNoteFree: "free forever, in your browser",
   proActionLabel: "Start Pro",
   packActionLabel: "Buy the credit pack",

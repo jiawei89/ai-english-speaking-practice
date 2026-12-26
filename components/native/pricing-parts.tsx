@@ -19,7 +19,6 @@ export function PlansCards({
   pack,
   freeCta,
   strings,
-  popularLabel,
 }: {
   free?: PlanItem;
   monthly?: PlanItem;
@@ -27,7 +26,6 @@ export function PlansCards({
   pack?: PlanItem;
   freeCta?: QuietCta;
   strings: Strings;
-  popularLabel: string;
 }) {
   const [annual, setAnnual] = useState(false);
   return (
@@ -61,8 +59,7 @@ export function PlansCards({
         ) : null}
         {monthly && yearly ? (
           <article className="ss-card ss-card--featured">
-            <p className="ss-badge">{popularLabel}</p>
-            <h3>{monthly.title}</h3>
+            <h3>{monthly.title} — recommended</h3>
             <p className="ss-price" hidden={annual}>
               <span className="ss-price-now">$7</span>
               <span className="ss-price-note">{strings.priceNoteMonthly}</span>
@@ -96,7 +93,7 @@ export function PlansCards({
             <button type="button" className="ss-primary" disabled aria-disabled="true">
               {strings.packActionLabel}
             </button>
-            <p className="ss-soon-note">{strings.comingSoon}</p>
+            <p className="ss-soon-note">{strings.packSoonNote}</p>
           </article>
         ) : null}
       </div>

@@ -18,11 +18,11 @@
       "items": [
         {
           "title": "Free",
-          "body": "$0. The tool runs in your browser. Your audio never reaches this site; no sign-up, no daily count. The best way to start free and see how a session feels."
+          "body": "The tool runs in your browser. Your audio never reaches this site; no sign-up, no daily count. The best way to start free and see how a session feels."
         },
         {
           "title": "Pro",
-          "body": "$7 a month. 530 cloud generations a month for a stronger cloud-model reply with sentence-level feedback. Renews monthly, cancel anytime."
+          "body": "530 cloud generations a month for a stronger cloud-model reply with sentence-level feedback. Renews monthly, cancel anytime."
         },
         {
           "title": "Pro (yearly)",
@@ -30,7 +30,7 @@
         },
         {
           "title": "Credit pack",
-          "body": "$3.99 once. 130 cloud generations you can use any time, and they never expire. A one-time buy, no subscription."
+          "body": "130 cloud generations you can use any time, and they never expire. A one-time buy, no subscription."
         }
       ]
     },
@@ -92,8 +92,7 @@
               "Never expire"
             ]
           }
-        ],
-        "lastCheckedAt": "2026-12-26"
+        ]
       }
     }
   ],
@@ -108,7 +107,7 @@
     },
     {
       "question": "Do pack credits expire?",
-      "answer": "No. The 130 generations in a $3.99 credit pack never expire, and there is no subscription to cancel. Monthly Pro generations reset at the start of each billing cycle."
+      "answer": "No. The 130 generations in a credit pack never expire, and there is no subscription to cancel. Monthly Pro generations reset at the start of each billing cycle."
     },
     {
       "question": "What happens when my monthly generations run out?",

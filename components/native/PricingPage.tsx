@@ -12,7 +12,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { PlansCards, type PlanItem } from "./pricing-parts";
 
-type PriceTable = { caption?: string; lastCheckedAt?: string; columns: string[]; rows: { cells: string[] }[] };
+type PriceTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
 type PriceSection = { id: string; title: string; body: string; items?: PlanItem[]; table?: PriceTable };
 type PriceCta = { label: string; href: string; primary?: boolean };
 type PriceDoc = {
@@ -23,9 +23,6 @@ type PriceDoc = {
   sections?: PriceSection[];
   faq?: { question: string; answer: string }[];
 };
-
-const dateLong = (iso: string) =>
-  new Intl.DateTimeFormat("en-GB", { day: "numeric", month: "long", year: "numeric" }).format(new Date(iso));
 
 export default function PricingPage({ route, content, config }: NativeRouteProps) {
   const language = config.language || "en";
@@ -51,7 +48,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
           pack={pack}
           freeCta={freeCta}
           strings={strings}
-          popularLabel={strings.popularBadge}
         />
       </Section>
     ) : null;
@@ -91,12 +87,6 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </tbody>
           </table>
         </div>
-        {comparison.table.lastCheckedAt ? (
-          <p className="ss-table-note">
-            {strings.tableChecked}{" "}
-            <time dateTime={comparison.table.lastCheckedAt}>{dateLong(comparison.table.lastCheckedAt)}</time>.
-          </p>
-        ) : null}
       </Section>
     ) : null;
 
