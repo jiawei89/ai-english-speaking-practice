@@ -1,33 +1,40 @@
 {
-  "title": "Refund Policy – AI English Speaking Practice",
-  "description": "14-day money-back on your first subscription payment. Cancel anytime.",
-  "h1": "Refund Policy",
-  "heroText": "Simple refund terms, so you can try a paid plan without risk: a 14-day money-back window on your first payment.",
-  "ctas": [],
+  "title": "Refund & Cancellation — AI English Speaking Practice",
+  "description": "Cancel Pro anytime; 14-day money-back on your first payment. Credit packs never expire. How refunds and cancellations work at AI English Speaking Practice.",
+  "h1": "Refund & Cancellation",
+  "heroText": "How to stop a subscription and when money comes back. Last updated 26 December 2026.",
+  "ctas": [
+    {
+      "label": "Request a refund",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "subscription-refunds",
-      "title": "Subscriptions",
-      "body": "Your first payment on Pro, monthly or yearly, is covered by a money-back promise: if the stronger cloud model does not suit you within that window, ask for a refund and it is returned in full."
-    },
-    {
-      "id": "pack-refunds",
-      "title": "Credit packs",
-      "body": "An unused credit pack is refundable under the same window. Once credits have been spent, the pack is not refundable, because the cloud generations behind them have been delivered."
-    },
-    {
-      "id": "cancelling",
+      "id": "cancel",
       "title": "Cancelling",
-      "body": "You can cancel a subscription at any time from your account. Cancelling stops the next renewal and keeps your access until the end of the period you paid for; it does not need a refund request. To ask for a refund instead, write through the form on the [contact page](/contact/) with roughly when you paid."
+      "body": "Cancel anytime and the next charge stops immediately. Your plan stays active until the end of the period you already paid for, and generations left in that period stay usable until it ends. Monthly Pro generations reset each cycle; credit pack generations never expire."
+    },
+    {
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a paid plan does not work for you, write through the contact form within 14 days of your first payment and it will be refunded. A credit pack is refundable within the same 14 days if none of its 130 generations have been used; once generations are used, the pack is not refundable. Refunds go back to the original payment method."
+    },
+    {
+      "id": "how-to-ask",
+      "title": "How to ask",
+      "body": "Include the email you paid with and roughly when you paid. Requests are answered by a person, usually within a few days. Prefer to try before paying? The free tool is [free to start](/) with pronunciation feedback in your browser, no sign-up."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Refund Policy",
+    "@type": "Article",
+    "headline": "Refund & Cancellation",
     "publisher": {
       "@type": "Organization",
-      "name": "AI English Speaking Practice"
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/"
     }
   }
 }

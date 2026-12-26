@@ -1,38 +1,45 @@
 {
-  "title": "Terms of Service – AI English Speaking Practice",
-  "description": "The terms of using AI English Speaking Practice: what the service is, plans and payments, acceptable use and liability.",
+  "title": "Terms of Service — AI English Speaking Practice",
+  "description": "The terms for using AI English Speaking Practice: the free browser tool, paid plans and credit packs, renewals, acceptable use and limits of the service.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern your use of AI English Speaking Practice, an independent practice tool run by its owner. By using the site you agree to them.",
-  "ctas": [],
+  "heroText": "The ground rules for using this site, kept short. Last updated 26 December 2026.",
+  "ctas": [
+    {
+      "label": "Start free in your browser",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "the-service",
-      "title": "What the service is",
-      "body": "The site offers a browser-based English conversation practice tool: it transcribes what you say, produces an AI partner reply, and returns per-turn feedback. Free use runs on your own device; paid cloud generations run on the site's server. Feedback is generated assistance with language learning, not a certified assessment or a guarantee of exam or interview outcomes."
+      "id": "service",
+      "title": "The service",
+      "body": "AI English Speaking Practice provides a browser tool to practice speaking English with an AI partner, including role play scenarios, and paid plans that add cloud generations. The service is provided as is, with no promise of any particular learning outcome."
     },
     {
-      "id": "plans-and-payment",
-      "title": "Plans and payment",
-      "body": "Plans, prices and allowances are as shown on the [pricing page](/pricing/) at the time you buy. Subscriptions renew each period until cancelled, and cancelling stops the next renewal, as described on the [refund policy](/refund/) page. Credit packs are one-time purchases whose credits never expire."
+      "id": "plans",
+      "title": "Plans and renewal",
+      "body": "Pro renews at $7 a month and Pro yearly at $70 a year until cancelled; cancelling stops the next charge and keeps the plan to the end of the paid period. A $3.99 credit pack is a one-time purchase of 130 generations that never expire. Prices may change with notice before the next renewal."
     },
     {
-      "id": "acceptable-use",
+      "id": "use",
       "title": "Acceptable use",
-      "body": "Do not use the tool to generate abusive, unlawful or harassing content, and do not attempt to disrupt, scrape or resell the service. Feedback is for your own learning; you may use what you write with the tool freely."
+      "body": "Use the tool lawfully and do not abuse it: no automated scraping, no reselling access, no attempts to disrupt the service or exceed the entitlements of your plan."
     },
     {
-      "id": "liability-and-changes",
-      "title": "Liability and changes",
-      "body": "The service is provided as it is, without warranty. To the fullest extent the law allows, the site's owner is not liable for indirect losses arising from its use. These terms may change; the date of the current version appears on this page, and continued use after a change means acceptance."
+      "id": "liability",
+      "title": "Liability",
+      "body": "To the extent permitted by law, the site is not liable for indirect or consequential loss arising from use of the service. Nothing here limits rights you have as a consumer that cannot be waived."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Terms of Service",
+    "@type": "Article",
+    "headline": "Terms of Service",
     "publisher": {
       "@type": "Organization",
-      "name": "AI English Speaking Practice"
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/"
     }
   }
 }

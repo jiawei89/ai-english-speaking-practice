@@ -1,53 +1,50 @@
 {
-  "title": "Privacy Policy – AI English Speaking Practice",
-  "description": "What this site stores: free practice never leaves your device; cloud generations send your input to the server to produce the reply.",
+  "title": "Privacy Policy — AI English Speaking Practice",
+  "description": "How AI English Speaking Practice handles your voice and data: the free tool runs on your device with nothing uploaded; cloud generations send your input to our server.",
   "h1": "Privacy Policy",
-  "heroText": "This policy explains what happens to what you say and type on AI English Speaking Practice. The short version: free practice stays on your device, and only paid cloud turns send your input anywhere.",
-  "ctas": [],
+  "heroText": "How this site handles what you say and send, in plain terms. Last updated 26 December 2026.",
+  "ctas": [
+    {
+      "label": "Back to practice speaking English",
+      "href": "/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
-      "id": "what-we-collect",
-      "title": "What the site handles",
-      "body": "The two ways of practicing handle your speech differently.",
-      "items": [
-        {
-          "title": "Free practice on your device",
-          "body": "When you practice on the free path, the microphone, transcription, AI reply and feedback all run in your browser. That audio and text are never uploaded to this site's server."
-        },
-        {
-          "title": "Cloud generations",
-          "body": "Each paid cloud generation sends your input to the site's server so a stronger cloud model can produce the reply and feedback. Only the input of that turn is sent for that turn."
-        }
-      ]
+      "id": "free-lane",
+      "title": "The free tool",
+      "body": "When you practice speaking English with the free tool, your voice is transcribed on your own device and nothing is uploaded. Your audio and transcript stay in your browser."
     },
     {
-      "id": "accounts-and-payments",
-      "title": "Accounts and payments",
-      "body": "There is no account for free use. Signing in comes with buying a plan or a credit pack, and the account holds only what it needs to track your plan: your sign-in identity and your plan's remaining allowance. Payments are processed by Stripe; the site does not receive or store your card details."
+      "id": "cloud-lane",
+      "title": "Paid cloud generations",
+      "body": "Each cloud generation sends the spoken input of that turn to this site's server so a stronger cloud model can produce the reply and the feedback. Only the text needed for that turn is processed; it is not used to advertise to you."
     },
     {
-      "id": "analytics",
-      "title": "Analytics",
-      "body": "The site measures anonymous page visits to know which pages are useful. Analytics does not record your practice audio, transcripts or feedback."
+      "id": "messages",
+      "title": "Messages and payments",
+      "body": "Messages sent through the contact form are kept so they can be answered. Payments are handled by a payment provider; this site never receives your card details. Cookie use is described separately on the Cookie Policy page."
     },
     {
-      "id": "your-choices",
-      "title": "Your choices",
-      "body": "You can ask what is stored about your account or ask for it to be deleted at any time through the form on the [contact page](/contact/). Questions about this policy are welcome there too."
+      "id": "contact",
+      "title": "Questions",
+      "body": "Write through the [contact form](/contact/) with what you want removed and the email your purchase or message was made under, and it will be handled."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "Only paid cloud turns send anything to the server: the text of that one turn, so the cloud model can produce the reply and feedback. That text is not used for advertising, is shared with no one else, and is not kept beyond 7 days. Free practice uploads nothing at all — the microphone, the transcription, the partner's reply and the feedback all run in your browser. The site records only an anonymous summary of each cloud turn (such as its length and whether it succeeded), never its content."
+      "body": "Files processed in the cloud are uploaded to the operator's own storage. The switch beside the upload control is on by default: while it is on, a file is kept for at most 7 days, used only to test and improve this tool's quality, shared with no one else, and then deleted automatically with the deletion checked; with it off, the file is deleted as soon as the job finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Privacy Policy",
+    "@type": "Article",
+    "headline": "Privacy Policy",
     "publisher": {
       "@type": "Organization",
-      "name": "AI English Speaking Practice"
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/"
     }
   }
 }

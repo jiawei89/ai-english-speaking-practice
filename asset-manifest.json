@@ -1,14 +1,12 @@
 {
   "available": [
-    "/images/entities/plan-free.svg",
-    "/images/entities/plan-pro.svg",
-    "/images/entities/plan-pro-annual.svg",
-    "/images/entities/plan-pack.svg",
-    "/images/entities/price.svg",
-    "/images/entities/cloud-generations.svg",
-    "/images/entities/device-practice.svg",
-    "/images/entities/cloud-replies-and-feedback.svg",
-    "/images/entities/credits-expire.svg"
+    "/images/learner-speaking-laptop.png",
+    "/images/vision-manifest.json",
+    "/images/entities/price-row.svg",
+    "/images/entities/quota-row.svg",
+    "/images/entities/lane-row.svg",
+    "/images/entities/signup-row.svg",
+    "/images/entities/expiry-row.svg"
   ],
   "missing": []
 }

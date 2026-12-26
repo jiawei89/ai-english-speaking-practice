@@ -1,46 +1,58 @@
 {
-  "title": "Contact & Support – AI English Speaking Practice",
-  "description": "Write to the site's owner through the message form: a result that looks wrong, a missing feature, a billing or privacy question.",
-  "h1": "Contact & Support",
-  "heroText": "This site is run independently by its owner, and the message form below is the direct way in. Every message is read by a person, usually within a few days.",
-  "ctas": [],
+  "title": "Contact AI English Speaking Practice",
+  "description": "Questions about a result, your plan or your data? Write through the message form on this page and tell us what to include for a fast, useful answer.",
+  "h1": "Contact AI English Speaking Practice",
+  "heroText": "This speaking practice app is run by its owner, not a support team, so messages are read by a person — usually answered within a few days.",
+  "ctas": [
+    {
+      "label": "Write us a message",
+      "href": "/contact/",
+      "primary": true
+    }
+  ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "Whatever your message is about, include the details that let it be acted on. Most messages fall into one of these kinds.",
+      "title": "What visitors write about",
+      "body": "One place per kind of message, so yours lands with everything needed to act on it.",
       "items": [
         {
           "title": "A result that looks wrong",
-          "body": "Say what you spoke about, what the transcription or feedback showed, and what you expected instead. A specific example lets the problem be reproduced and fixed."
+          "body": "Tell us what you said, what the tool replied or flagged, and what you expected instead. Copy the sentence you were practicing so it can be checked."
         },
         {
-          "title": "A missing feature or scenario",
-          "body": "Request a conversation scenario, a feedback style or a topic the tool does not cover yet, for example public speaking rehearsal or job interview practice. Requests shape what gets built next."
+          "title": "A missing feature or role play scenario",
+          "body": "Say what you were trying to do. Suggestions for new role play scenarios are welcome and shape what gets built next."
         },
         {
-          "title": "Billing and plans",
-          "body": "Questions about a payment, a plan or a credit pack, including refund requests under the [refund policy](/refund/). Include roughly when you paid."
+          "title": "A plan or billing question",
+          "body": "Include the email you paid with and roughly when. Renewals, refunds and credit packs are all answered here."
         },
         {
-          "title": "Privacy and deletion",
-          "body": "Ask what is stored about you or ask for your data to be deleted, as described in the [privacy policy](/privacy/)."
+          "title": "Privacy or deletion",
+          "body": "Say what you want removed and the email the purchase or messages were made under."
         }
       ]
     },
     {
-      "id": "not-covered",
-      "title": "What this site cannot help with",
-      "body": "The form reaches the person who runs the site, not an English teacher. It cannot grade your recordings by hand, tutor you personally, or settle disputes that belong to your payment provider. Whether you practice speaking alone or with partners, the tool's own feedback is the teaching here."
+      "id": "how-to-write",
+      "title": "How to reach us",
+      "body": "Use the message form on this page. Include what you were doing, what happened, and the email to reply to. There is no phone support; the form is the way in, and everything in it goes to the site's own mailbox."
+    },
+    {
+      "id": "limits",
+      "title": "What we cannot help with",
+      "body": "The site cannot give one-to-one English lessons, homework help or proofreading outside the tool, and cannot reply as your conversation partner by message. For practice speaking English, the tool itself is the answer: open it [in your browser](/) and talk."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact & Support",
+    "@type": "Article",
+    "headline": "Contact AI English Speaking Practice",
     "publisher": {
       "@type": "Organization",
-      "name": "AI English Speaking Practice"
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/"
     }
   }
 }

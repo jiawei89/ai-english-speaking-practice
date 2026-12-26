@@ -1,0 +1,43 @@
+{
+  "version": 1,
+  "updatedAt": "2026-12-26T18:39:48.401Z",
+  "assets": {
+    "/images/learner-speaking-laptop.png": {
+      "path": "/images/learner-speaking-laptop.png",
+      "width": 867,
+      "height": 1300,
+      "orientation": "portrait",
+      "dominantColors": [
+        "#784936",
+        "#c4cbd5",
+        "#663c25",
+        "#7e6355",
+        "#97979a"
+      ],
+      "contentDescription": "A woman wearing headphones and a headscarf sits cross-legged on a couch, speaking into a microphone beside an open laptop, gesturing as she talks.",
+      "subjectTags": [
+        "person",
+        "headphones",
+        "microphone",
+        "laptop",
+        "conversation",
+        "home"
+      ],
+      "composition": "full-scene",
+      "textDensity": "none",
+      "qualityScore": 88,
+      "suitableRoles": [
+        "hero-subject",
+        "section-media",
+        "gallery-media"
+      ],
+      "usage": "page",
+      "annotator": "vlm",
+      "annotatedAt": "2026-12-26T18:39:48.401Z",
+      "sourceEtag": "8621584af3c42a8a3556d5e2068f1c60"
+    }
+  },
+  "vision": {
+    "lastVlmSuccessAt": "2026-12-26T18:39:48.401Z"
+  }
+}
