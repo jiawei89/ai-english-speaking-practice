@@ -12,7 +12,7 @@ import { uiStringsFor } from "@/lib/ui-strings";
 import type { NativeRouteProps } from "./registry";
 import { PlansCards, type PlanItem } from "./pricing-parts";
 
-type PriceTable = { caption?: string; columns: string[]; rows: { cells: string[] }[] };
+type PriceTable = { caption?: string; lastCheckedAt?: string; columns: string[]; rows: { cells: string[] }[] };
 type PriceSection = { id: string; title: string; body: string; items?: PlanItem[]; table?: PriceTable };
 type PriceCta = { label: string; href: string; primary?: boolean };
 type PriceDoc = {
@@ -32,6 +32,14 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
   const plans = sections.find((s) => s.id === "plans");
   const comparison = sections.find((s) => s.id === "comparison");
   const faq = doc.faq ?? [];
+  // The strategy commits to a visible last-updated marker: the freshest
+  // lastCheckedAt the page's tables record in content/pricing.json — the
+  // same mechanism the home page renders from.
+  const lastUpdated = sections
+    .map((s) => s.table?.lastCheckedAt)
+    .filter((value): value is string => typeof value === "string" && /^\d{4}-\d{2}-\d{2}/.test(value))
+    .sort()
+    .at(-1) ?? null;
   const free = plans?.items?.[0];
   const monthly = plans?.items?.[1];
   const yearly = plans?.items?.[2];
@@ -100,6 +108,19 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
         <div className="ss-wrap ss-doc-head">
           <h1>{doc.h1}</h1>
           <p className="ss-lede">{doc.heroText}</p>
+          {lastUpdated ? (
+            <p className="ss-meta">
+              {strings.lastUpdated}{" "}
+              <time dateTime={lastUpdated}>
+                {new Date(`${lastUpdated}T00:00:00Z`).toLocaleDateString("en-GB", {
+                  day: "numeric",
+                  month: "long",
+                  year: "numeric",
+                  timeZone: "UTC",
+                })}
+              </time>
+            </p>
+          ) : null}
         </div>
         {/* The sections sit as direct main children, so the kit's lines put
             them on the same content edge as the header and footer. */}

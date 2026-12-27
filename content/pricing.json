@@ -40,6 +40,7 @@
       "body": "One row per difference, so you can compare at a glance.",
       "table": {
         "caption": "Free, Pro, Pro yearly and the credit pack compared",
+        "lastCheckedAt": "2026-12-26",
         "columns": [
           "Free",
           "Pro",
