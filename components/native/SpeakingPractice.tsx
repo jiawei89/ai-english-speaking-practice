@@ -487,11 +487,6 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 {sendLabel}
               </button>
             </div>
-            {errorFlash ? (
-              <p className="tool-error" role="status">
-                {strings.tool.errors.noCatch}
-              </p>
-            ) : null}
           </div>
         </div>
         <div className="ss-script">
@@ -502,7 +497,13 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             </p>
           ) : null}
           <div className="turns" role="log" aria-live="polite" data-tool-output aria-label={strings.tool.turnsAria}>
-            {turns.length === 0 && !reportOpen ? <p className="instruction">{strings.tool.instruction}</p> : null}
+            {errorFlash ? (
+              <p className="tool-error" role="status">
+                {strings.tool.errors.noCatch}
+              </p>
+            ) : turns.length === 0 && !reportOpen ? (
+              <p className="instruction">{strings.tool.instruction}</p>
+            ) : null}
             {turns.length > 0 ? (
               <p className="script-scene ss-hint">
                 {strings.tool.reportScene}: {topicById(topic).label}
