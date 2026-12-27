@@ -81,6 +81,7 @@
       "title": "Scenarios you can rehearse",
       "body": "Choose the situation you actually need to survive in English, not a random textbook dialogue. Each row below is a full AI English speaking practice session: pick a scene, speak, and get feedback between turns.",
       "table": {
+        "lastCheckedAt": "2026-12-26",
         "columns": ["Scene", "What you rehearse", "What you get"],
         "rows": [
           {

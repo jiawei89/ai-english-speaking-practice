@@ -374,7 +374,11 @@ export function PageRenderer({ route, content, config, locale }: { route: Route;
       ? { "@context": "https://schema.org", "@type": "WebPage", name: content.h1, url: canonical, ...(lastChecked ? { dateModified: lastChecked } : {}) }
       : synchronizedSchema.value,
     origin,
-  ), jsonLdCtx);
+  ), jsonLdCtx) as Record<string, unknown>;
+  // The strategy commits to a last-updated signal in the structured data too:
+  // stamp the page's own schema with dateModified unless the copy already
+  // declared one (it wins).
+  if (lastChecked && !ownSchema.dateModified) ownSchema.dateModified = lastChecked;
   const pageGraph = mergeJsonLdGraph(ownSchema, [faqSchema, organizationSchema, websiteSchema, breadcrumbSchema]
     .filter(Boolean)
     .map((schema) => rewritePlaceholderJsonLd(schema, origin)));
