@@ -315,9 +315,12 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     document.getElementById("turn")?.focus();
   }, []);
 
-  // The not-ready primary still answers a press: it points at the empty
+  // An empty turn still answers a press: the send points at the empty
   // input and names what is missing, it never silently does nothing.
+  // While the partner is thinking the send is marked not ready
+  // (aria-disabled="true", greyed by the recipe's rule for that state).
   const handleSend = useCallback(() => {
+    if (phase === "listening" || phase === "thinking") return;
     if (!typed.trim()) {
       setErrorFlash(true);
       document.getElementById("turn")?.focus();
@@ -325,7 +328,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     }
     submitTurn(typed, true);
     setTyped("");
-  }, [typed, submitTurn]);
+  }, [typed, submitTurn, phase]);
 
   // Take back the last turn: the visitor's sentence and the partner's reply
   // leave the script, the turn counter rewinds, and the mic is ready again.
@@ -482,7 +485,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 type="button"
                 className="ss-primary send"
                 data-jtbd-action="send-turn"
-                aria-disabled={typed.trim() || busy ? undefined : "true"}
+                aria-disabled={busy ? "true" : undefined}
                 onClick={handleSend}
               >
                 {sendLabel}
