@@ -130,6 +130,9 @@ export function SiteFooter({
             <img src={brandLogo} alt="" className="brand-logo" width={28} height={28} />
           ) : null}
           <strong>{brandName}</strong>
+          {config.contactEmail ? (
+            <a href={`mailto:${config.contactEmail}`}>{config.contactEmail}</a>
+          ) : null}
         </div>
         {groups.map((group) => (
           <nav key={group.title} className="ss-footer-group" aria-label={group.title}>

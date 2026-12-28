@@ -646,6 +646,17 @@ export async function handleShipsiteApi(request, env, ctx) {
   if (path === "/api/pay/return") return redirect("/pricing/");
   if (path === "/api/pay/portal") return redirect("/pricing/");
   if (path === "/api/pay/webhook") return method === "POST" ? handleWebhook(request, env) : json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
+  if (path === "/api/pay/status") {
+    const secret = env.PAYMENT_SECRET_KEY || env.PAYMENT_TEST_SECRET_KEY || "";
+    const live = /^(?:sk|rk)_live_/.test(secret);
+    return json({
+      keysBound: Boolean(secret),
+      mode: secret ? (live ? "live" : "test") : "setup",
+      ready: Boolean(secret),
+      project: env.SHIPSITE_PROJECT_ID || null,
+      products: []
+    });
+  }
   if (path === "/api/_site/contact") return method === "POST" ? handleContact(request, env, url) : json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
   if (path === "/api/_site/events") return method === "POST" ? handleEvents(request, env) : json({ error: "method_not_allowed" }, 405, { Allow: "POST" });
   if (path === "/api/auth/me") return method === "GET" ? handleAuthMe(request, env) : json({ error: "method_not_allowed" }, 405, { Allow: "GET" });

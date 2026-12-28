@@ -37,7 +37,7 @@
     {
       "id": "how-to-write",
       "title": "How to reach us",
-      "body": "Use the message form on this page. Include what you were doing, what happened, and the email to reply to — everything in it goes to the site's own mailbox. If your question is about the practice itself, you can usually answer it faster by trying it on your phone: the conversation engine is plain JavaScript that runs on the phone's own processor, and a turn's analysis comes back in well under a second there, with no special browser features needed."
+      "body": "Use the message form on this page. Include what you were doing, what happened, and the email to reply to — everything in it goes to the site's own mailbox, hello@speakingpractice.site, which is also the address you can write to directly. If your question is about the practice itself, you can usually answer it faster by trying it on your phone: the conversation engine is plain JavaScript that runs on the phone's own processor, and a turn's analysis comes back in well under a second there, with no special browser features needed."
     },
     {
       "id": "limits",
@@ -52,7 +52,13 @@
     "publisher": {
       "@type": "Organization",
       "name": "AI English Speaking Practice",
-      "url": "https://speakingpractice.site/"
+      "url": "https://speakingpractice.site/",
+      "email": "hello@speakingpractice.site",
+      "contactPoint": {
+        "@type": "ContactPoint",
+        "email": "hello@speakingpractice.site",
+        "contactType": "customer support"
+      }
     }
   }
 }

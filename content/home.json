@@ -221,7 +221,8 @@
         ],
         "publisher": {
           "@type": "Organization",
-          "name": "AI English Speaking Practice"
+          "name": "AI English Speaking Practice",
+          "email": "hello@speakingpractice.site"
         }
       },
       {

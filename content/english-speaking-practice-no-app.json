@@ -1,0 +1,95 @@
+{
+  "title": "Practice English Speaking Without an App — AI English Speaking Practice",
+  "description": "Practice English speaking in your browser with nothing to install: open the page, pick a scene, allow the microphone and talk. How browser-based speaking practice works, what it hears and corrects, and when an installed app still makes sense.",
+  "h1": "Practice English Speaking Without an App",
+  "heroText": "Everything on this page runs in the browser tab you already have open: no store listing, no install, no account. Here is what browser-based English speaking practice can do today, what it hears well, and where an installed app still wins.",
+  "lastUpdated": "2026-12-26",
+  "sections": [
+    {
+      "id": "direct-answer",
+      "title": "The short answer",
+      "body": "You do not need an app to practice English speaking. Open [the practice tool](/) in any modern browser, pick a scene, allow the microphone once, and you are talking: the tool listens to your sentence, replies as the other character, and gives you line-by-line feedback on grammar, word choice and pronunciation. Nothing is downloaded and nothing is installed — the conversation engine is plain JavaScript that runs on your device's own processor. The free tier has no sign-up and no usage counter: your history stays in your own browser storage, and you can [read exactly what that means](/privacy/) before you say a word. If a browser tab can run a video call, it can run this."
+    },
+    {
+      "id": "browser-vs-app",
+      "title": "What a browser does well — and what it doesn't",
+      "body": "Installed speaking apps have two real advantages: practice offline, and months of recordings stored in one place. A browser session trades both for zero friction. A tab starts in the time an app store page takes to load, and there is never an update to wait for, because there is nothing installed to update. On a school or work computer, where installs are blocked, the tab still works; on a borrowed laptop while travelling, it still works. You can also try the whole thing before committing to anything — no store account, no download progress bar, no icon on a home screen you have to remember to delete. The honest costs: the page has to stay open while you practice, noise handling is whatever your browser gives the microphone, and an unexported session report disappears if you close the tab without saving it. None of that stops you practicing — it only means finishing a session properly matters. On the device you already carry, the habit survives a lost phone or a full storage warning: open the site and talk.",
+      "table": {
+        "caption": "Browser practice vs an installed speaking app",
+        "columns": ["Question", "In a browser tab", "Installed app"],
+        "rows": [
+          { "cells": ["Setup", "Open the page, allow the microphone once", "Download, install, update"] },
+          { "cells": ["Sign-up", "None on the free tier", "Usually an account"] },
+          { "cells": ["Offline practice", "No — needs the page open", "Often yes"] },
+          { "cells": ["Trying it", "Free immediately, no commitment", "Store account first"] },
+          { "cells": ["History", "Kept on your device, exportable", "Synced to the app's account"] },
+          { "cells": ["Best when", "Quick daily reps, blocked installs, borrowed devices", "Long courses, offline practice"] }
+        ]
+      }
+    },
+    {
+      "id": "first-session",
+      "title": "Your first session, step by step",
+      "body": "You can be in a conversation in under a minute. Open [the practice tool](/) — the scene picker is the first thing on the page. Pick a scene: a job interview, ordering coffee, an exam question. Allow the microphone when the browser asks; Chrome, Edge and Safari ask only the first time for a site. Press the record button and say one sentence. The tool replies out loud, so you also hear a model of how the exchange sounds. Under your sentence, read the feedback: what the tool heard, what a more natural version of the line would be, and why. Say the corrected version once before moving on — that second saying is where the improvement actually happens. Finish the session to get a report you can read or download. If your room is noisy or you cannot speak aloud, type instead; the same per-turn feedback runs on typed sentences. Every turn is corrected individually, so five minutes between meetings is a real practice session, not a demo. Nothing syncs to a server on the free tier: [your history and mistake book live on the device](/privacy/), which is why clearing the browser's site storage clears them."
+    },
+    {
+      "id": "scenarios",
+      "title": "Scenarios that work without any setup",
+      "body": "Any scene with one clear goal per turn works well in a browser. Job interview practice: answer the classic questions — tell me about yourself, why this role, a time you failed — and hear how a stronger version of each answer sounds before you sit the real call. Daily speaking practice: ordering food, asking for directions, small talk at a reception desk; the situations where most learners know the words but freeze on the first sentence. Exams and presentations: give a sixty-second answer to an exam prompt and get it checked for grammar, fillers and sentences that trail off. The scenes all share one engine — the difference is the character you talk to and what counts as a good turn. The point is repetition with correction: say the sentence, hear the corrected version, say it again. [The pricing page](/pricing/) lists what the free tier includes today, so you know what you are practicing on before you start. If a scene you need is missing, [the contact page](/contact/) takes suggestions, and suggestions shape what gets built next."
+    },
+    {
+      "id": "feedback",
+      "title": "The feedback you get, and its honest limits",
+      "body": "Each turn returns three things: what the tool heard, so you can tell a mis-recognition from a real error; a corrected version of your sentence; and a short note on why the correction is better — the rule, not just the fix. Treat all of it as practice guidance. It reliably catches grammar slips, wrong word choices and sentences that fall apart halfway; it is not an official exam score, and no ten-minute tool can promise one. For pronunciation, it flags the words it could not match confidently; a browser microphone in a quiet room does this properly, which is the one condition worth arranging: a closed door beats an expensive app. What the browser tier will not do: replace conversation with real people, issue certificates, or keep your audio anywhere — nothing is uploaded, and the session ends when the tab closes. If you want stronger cloud-model replies and feedback than the on-device engine gives, that is what the paid plan adds, and [the message form](/contact/) is where to ask what it would change for your practice."
+    }
+  ],
+  "faq": [
+    {
+      "question": "Do I need to install anything at all?",
+      "answer": "No. The whole conversation — listening, replying, per-turn feedback — runs as JavaScript in the browser tab. You allow the microphone once, and there is no download, no store listing and no account on the free tier. If you can play a video on this device, you can practice on it."
+    },
+    {
+      "question": "Does browser practice work on a phone?",
+      "answer": "Yes. The conversation engine is plain JavaScript that runs on the phone's own processor, and a turn's analysis comes back in well under a second on a modern phone. Allow the microphone, turn the ringer volume up so you can hear the replies, and practice with the page open."
+    },
+    {
+      "question": "Is the free browser practice limited?",
+      "answer": "The conversation practice itself is free with no sign-up and no usage counter. What the paid plan adds is a stronger cloud model for the replies and the feedback, plus cloud generations that keep working across devices. [The pricing page](/pricing/) shows both tiers side by side."
+    },
+    {
+      "question": "What happens to what I say?",
+      "answer": "On the free tier, nothing leaves your device: the recognition and the analysis run in the tab, and your history and mistake book stay in your own browser storage, so clearing site data clears them. [The privacy policy](/privacy/) says exactly what is stored and what is never uploaded."
+    }
+  ],
+  "citations": [
+    {
+      "source": "MDN Web Docs — Web Speech API",
+      "url": "https://developer.mozilla.org/en-US/docs/Web/API/Web_Speech_API",
+      "checked": "2026-12-26",
+      "note": "The browser speech recognition and synthesis interfaces this practice tool is built on."
+    },
+    {
+      "source": "British Council LearnEnglish — Speaking",
+      "url": "https://learnenglish.britishcouncil.org/skills/speaking",
+      "checked": "2026-12-26",
+      "note": "Free graded speaking activities from the British Council that pair well with practice here."
+    }
+  ],
+  "schema": {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "headline": "Practice English Speaking Without an App",
+    "dateModified": "2026-12-26",
+    "author": {
+      "@type": "Organization",
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/"
+    },
+    "publisher": {
+      "@type": "Organization",
+      "name": "AI English Speaking Practice",
+      "url": "https://speakingpractice.site/",
+      "email": "hello@speakingpractice.site"
+    }
+  }
+}

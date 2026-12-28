@@ -204,7 +204,7 @@ export default {
     const secureUrl = httpsRedirectFor(request.url);
     if (secureUrl) return new Response(null, { status: httpsRedirectStatus(request.method), headers: { Location: secureUrl, "Cache-Control": "public, max-age=3600" } });
     const canonical = publicHostRedirect(request, env);
-    if (canonical) return Response.redirect(canonical, 308);
+    if (canonical) return Response.redirect(canonical, 301);
     // The platform auth bridge owns /api/auth/* whenever the owner's Google
     // broker pair is bound; before that it returns null and the site's own
     // handlers answer. The relay mount verifies the platform's signed relay
