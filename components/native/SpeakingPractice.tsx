@@ -480,8 +480,9 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             <div className="send-row">
               <button
                 type="button"
-                className="ss-secondary send"
+                className="ss-primary send"
                 data-jtbd-action="send-turn"
+                aria-disabled={typed.trim() || busy ? undefined : "true"}
                 onClick={handleSend}
               >
                 {sendLabel}
@@ -551,7 +552,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
               <button type="button" className="quiet-link" onClick={resetSession}>
                 {strings.tool.restart}
               </button>
-              <button type="button" className="ss-primary report" data-jtbd-action="session-report" onClick={() => setReportOpen(true)}>
+              <button type="button" className="ss-secondary report" data-jtbd-action="session-report" onClick={() => setReportOpen(true)}>
                 {strings.tool.report}
               </button>
               <a
