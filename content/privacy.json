@@ -1,50 +1,54 @@
 {
   "title": "Privacy Policy — AI English Speaking Practice",
-  "description": "How AI English Speaking Practice handles your voice and data: the free tool transcribes your voice with your browser's own speech recognition and never receives your audio; paid cloud generations send the text of a turn to our server.",
+  "description": "What this site receives: nothing from the free device path; your sentence text on paid cloud turns; your payment email via Stripe.",
   "h1": "Privacy Policy",
-  "heroText": "How this site handles what you say and send, in plain terms. Last updated 26 December 2026.",
-  "ctas": [
-    {
-      "label": "Back to practice speaking English",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "This policy covers speakingpractice.site. Last updated: December 2026.",
+  "ctas": [],
   "sections": [
     {
-      "id": "free-lane",
-      "title": "The free tool",
-      "body": "When you practice speaking English with the free tool, your voice is transcribed by your browser's speech recognition — in Chrome that is a service run by Google — and your audio never reaches this site. The transcript stays in the page and is gone when you close it."
+      "id": "what-we-receive",
+      "title": "What we receive",
+      "body": "It depends on which path you use.",
+      "items": [
+        {
+          "title": "The free path",
+          "body": "Speech recognition runs in your browser and the AI reply is written on your device. Your audio never leaves it, and this site never receives it."
+        },
+        {
+          "title": "Paid cloud turns",
+          "body": "Each cloud generation sends your sentence text to this site's server to write the reply and feedback. The text is used to answer you and for abuse prevention, and is not sold or used for advertising."
+        },
+        {
+          "title": "Payment details",
+          "body": "Payments run through Stripe. We receive your email address and a payment record; we never see your card number."
+        }
+      ]
     },
     {
-      "id": "cloud-lane",
-      "title": "Paid cloud generations",
-      "body": "Each cloud generation sends the text of that turn — never the audio — to this site's server so a stronger cloud model can produce the reply and the feedback. The text is processed for that one turn and is not kept afterwards; it is not used to advertise to you."
+      "id": "sharing-and-retention",
+      "title": "Sharing and retention",
+      "body": "We do not sell or rent your data. Payment records are kept for as long as your subscription is active, plus what accounting rules require. Ask us to delete your account data any time through the [contact page](/contact/)."
     },
     {
-      "id": "messages",
-      "title": "Messages and payments",
-      "body": "Messages sent through the contact form are kept so they can be answered. Payments are handled by a payment provider; this site never receives your card details. Cookie use is described separately on the Cookie Policy page."
+      "id": "related",
+      "title": "Related policies",
+      "body": "Cookie use is described on the [cookie policy](/cookies/) page, refunds on the [refund policy](/refund/) page, and the [terms of service](/terms/) govern use of the site."
     },
     {
-      "id": "contact",
-      "title": "Questions",
-      "body": "Write through the [contact form](/contact/) with what you want removed and the email your purchase or message was made under, and it will be handled."
+      "id": "children",
+      "title": "Children",
+      "body": "The site is not directed at children under 13, and we do not knowingly collect their data."
     },
     {
       "id": "your-files",
       "title": "Your Files",
-      "body": "This site takes no file uploads. The free practice sends no audio anywhere; a paid cloud generation sends only the text of one turn, and it is not kept after the turn is answered — the site stores no audio, transcript or reply. It records only an anonymous summary of each job (such as whether it succeeded and how long it took), never the content of what you said."
+      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Privacy Policy",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI English Speaking Practice",
-      "url": "https://speakingpractice.site/"
-    }
+    "@type": "WebPage",
+    "name": "Privacy Policy",
+    "url": "https://speakingpractice.site/privacy/"
   }
 }

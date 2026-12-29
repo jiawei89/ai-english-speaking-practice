@@ -1,45 +1,50 @@
 {
   "title": "Terms of Service — AI English Speaking Practice",
-  "description": "The terms for using AI English Speaking Practice: the free browser tool, paid plans and credit packs, renewals, acceptable use and limits of the service.",
+  "description": "The terms that govern your use of speakingpractice.site and its paid plan, in plain language.",
   "h1": "Terms of Service",
-  "heroText": "The ground rules for using this site, kept short. Last updated 26 December 2026.",
-  "ctas": [
-    {
-      "label": "Start free in your browser",
-      "href": "/",
-      "primary": true
-    }
-  ],
+  "heroText": "These terms govern speakingpractice.site. By using the site you accept them. Last updated: December 2026.",
+  "ctas": [],
   "sections": [
     {
-      "id": "service",
+      "id": "the-service",
       "title": "The service",
-      "body": "AI English Speaking Practice provides a browser tool to practice speaking English with an AI partner, including role play scenarios, and paid plans that add cloud generations. The service is provided as is, with no promise of any particular learning outcome."
+      "body": "The site offers English conversation practice with an AI partner: sentence-level feedback on the free path, and cloud replies and feedback on the paid plan. Feedback is generated automatically and is practice help, not a language qualification or professional advice.",
+      "steps": [
+        {
+          "title": "Free use",
+          "body": "The free path runs on your device. It is offered as-is, with no guarantee of availability on every browser or device."
+        },
+        {
+          "title": "Paid use",
+          "body": "Pro renews at $12 a month (or $99 a year) until you cancel. The $4.99 first month applies to new customers only. Cancel any time from your account page; your plan runs to the end of the paid period. Refunds follow the [refund policy](/refund/)."
+        }
+      ]
     },
     {
-      "id": "plans",
-      "title": "Plans and renewal",
-      "body": "Pro renews at $7 a month and Pro yearly at $70 a year until cancelled; cancelling stops the next charge and keeps the plan to the end of the paid period. A $3.99 credit pack is a one-time purchase of 130 generations that never expire. Prices may change with notice before the next renewal."
-    },
-    {
-      "id": "use",
+      "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Use the tool lawfully and do not abuse it: no automated scraping, no reselling access, no attempts to disrupt the service or exceed the entitlements of your plan."
+      "body": "Do not abuse the service: no automated scraping, no reselling access, no attempts to disrupt the site or exceed your plan's limits."
+    },
+    {
+      "id": "no-affiliation",
+      "title": "Independence",
+      "body": "This site is independent, run by its owner, with no affiliation, sponsorship or endorsement from any language-learning app named anywhere on the site. Product names belong to their owners."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "To the extent permitted by law, the site is not liable for indirect or consequential loss arising from use of the service. Nothing here limits rights you have as a consumer that cannot be waived."
+      "body": "The site is provided as-is, without warranties. To the extent the law allows, the owner's liability is limited to what you paid in the current billing period."
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "body": "These terms or the plans may change; material changes to a paid plan are announced before they take effect, and you can cancel to avoid them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Terms of Service",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI English Speaking Practice",
-      "url": "https://speakingpractice.site/"
-    }
+    "@type": "WebPage",
+    "name": "Terms of Service",
+    "url": "https://speakingpractice.site/terms/"
   }
 }

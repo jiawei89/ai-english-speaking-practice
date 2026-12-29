@@ -23,7 +23,7 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
   const strings = uiStringsFor(language);
   const doc = content as unknown as ContactDoc;
   const sections = doc.sections ?? [];
-  const [first, ...rest] = sections;
+  const [first, second, ...rest] = sections;
   const [status, setStatus] = useState("");
   const [busy, setBusy] = useState(false);
 
@@ -89,19 +89,34 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
               </p>
             </form>
           </div>
-          {first ? (
-            <Section key={first.id} id={first.id} title={first.title} lead={renderCopy(first.body, first.id)}>
-              {first.items?.length ? (
-                <Points
-                  items={first.items.map((item, i) => ({
-                    key: `wt-${i}`,
-                    title: item.title,
-                    text: renderCopy(item.body, `${first.id}-${i}`),
-                  }))}
-                />
-              ) : null}
-            </Section>
-          ) : null}
+          <div className="ss-contact-aside">
+            {first ? (
+              <Section key={first.id} id={first.id} title={first.title} lead={renderCopy(first.body, first.id)}>
+                {first.items?.length ? (
+                  <Points
+                    items={first.items.map((item, i) => ({
+                      key: `wt-${i}`,
+                      title: item.title,
+                      text: renderCopy(item.body, `${first.id}-${i}`),
+                    }))}
+                  />
+                ) : null}
+              </Section>
+            ) : null}
+            {second ? (
+              <Section key={second.id} id={second.id} title={second.title} lead={renderCopy(second.body, second.id)}>
+                {second.items?.length ? (
+                  <Points
+                    items={second.items.map((item, i) => ({
+                      key: `ch-${i}`,
+                      title: item.title,
+                      text: renderCopy(item.body, `${second.id}-${i}`),
+                    }))}
+                  />
+                ) : null}
+              </Section>
+            ) : null}
+          </div>
         </div>
 
         <div className="ss-wrap ss-doc-body">

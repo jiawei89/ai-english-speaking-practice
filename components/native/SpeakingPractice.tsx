@@ -64,10 +64,19 @@ function MicIcon() {
   );
 }
 
-export default function SpeakingPractice({ strings }: { strings: Strings }) {
+export default function SpeakingPractice({
+  strings,
+  exampleTopic,
+  exampleSentence,
+}: {
+  strings: Strings;
+  exampleTopic: string;
+  exampleSentence: string;
+}) {
   const [topic, setTopic] = useState<TopicId>("cafe");
   const [voice, setVoice] = useState<"on" | "off">("on");
   const [typed, setTyped] = useState("");
+  const [spoken, setSpoken] = useState("");
   const [typedOpen, setTypedOpen] = useState(false);
   const [turns, setTurns] = useState<Turn[]>([]);
   const [phase, setPhase] = useState<Phase>("arrival");
@@ -239,8 +248,10 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
       }
       if (interimText) setInterim(interimText);
       if (finalText.trim()) {
-        setPhase("ready");
-        submitRef.current(finalText);
+        // The final words land in the transcript field, not auto-sent: the
+        // visitor checks what the mic heard, edits if needed, then sends.
+        setInterim("");
+        setSpoken(finalText.trim());
       }
     };
     rec.onerror = (event) => {
@@ -278,9 +289,12 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     }
     const rec = makeRecognition();
     if (!rec) {
+      // No speech recognition in this browser: the mic session still starts
+      // and Stop ends it, the page says plainly that transcription is
+      // unavailable, and the typed pane stands ready.
       setNotice("unavailable");
       setTypedOpen(true);
-      setPhase("ready");
+      setPhase("listening");
       return;
     }
     recRef.current = rec;
@@ -300,6 +314,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     setTurns([]);
     setPhase("arrival");
     setInterim("");
+    setSpoken("");
     setNotice(null);
     setReportOpen(false);
     setAudioStarted(false);
@@ -320,15 +335,22 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
   // While the partner is thinking the send is marked not ready
   // (aria-disabled="true", greyed by the recipe's rule for that state).
   const handleSend = useCallback(() => {
-    if (phase === "listening" || phase === "thinking") return;
-    if (!typed.trim()) {
+    if (phase === "thinking") return;
+    // A turn is the spoken transcript, the typed sentence, or both.
+    const text = [spoken.trim(), typed.trim()].filter(Boolean).join(" ");
+    if (!text) {
+      // A press still answers: while the mic is live it ends the listening,
+      // and either way it points at the input and names what is missing.
+      if (phase === "listening") stopListening();
       setErrorFlash(true);
       document.getElementById("turn")?.focus();
       return;
     }
-    submitTurn(typed, true);
+    if (phase === "listening") stopListening();
+    submitTurn(text, true);
+    setSpoken("");
     setTyped("");
-  }, [typed, submitTurn, phase]);
+  }, [spoken, typed, submitTurn, phase, stopListening]);
 
   // Take back the last turn: the visitor's sentence and the partner's reply
   // leave the script, the turn counter rewinds, and the mic is ready again.
@@ -351,6 +373,17 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     later(() => document.getElementById("mic")?.focus(), 80);
   }, [later]);
 
+  // The worked example, reachable where it is used: it loads its own
+  // sentence into the typed pane (topic included) and leaves the send to
+  // the visitor, so the pane holds exactly what the example proves.
+  const loadExample = useCallback(() => {
+    setErrorFlash(false);
+    setTypedOpen(true);
+    if (TOPICS.some((entry) => entry.id === exampleTopic)) setTopic(exampleTopic as TopicId);
+    setTyped(exampleSentence);
+    later(() => document.getElementById("turn")?.focus(), 80);
+  }, [exampleTopic, exampleSentence, later]);
+
   // Topic tiles and the worked example preset the tool through this event:
   // a tile fills the typed pane and focuses it; the example sends its exact
   // sentence through the real engine.
@@ -363,7 +396,10 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
         setTyped(detail.text);
         setTypedOpen(true);
       }
-      if (detail.send && detail.text?.trim()) submitRef.current(detail.text, true);
+      if (detail.send && detail.text?.trim()) {
+        submitRef.current(detail.text, true);
+        setTyped("");
+      }
       if (detail.focus) later(() => document.getElementById("turn")?.focus(), 80);
     };
     window.addEventListener("ss-speaking-preset", handler);
@@ -376,7 +412,16 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
   const session = typedOpen ? "typed" : phase === "thinking" ? "answered" : phase;
   const hasUserTurn = turns.some((turn) => turn.who === "you");
   const micLabel = listening ? strings.tool.micStop : hasUserTurn ? strings.tool.micAgain : strings.tool.micStart;
-  const sendLabel = busy ? strings.tool.sendBusy : typed.trim() ? strings.tool.send : strings.tool.sendIdle;
+  const hasText = Boolean((spoken.trim() || typed.trim()).trim());
+  const canSend = hasText && phase !== "thinking";
+  const sendLabel =
+    phase === "thinking"
+      ? strings.tool.sendBusy
+      : listening && !hasText
+        ? strings.tool.sendListening
+        : hasText
+          ? strings.tool.send
+          : strings.tool.sendIdle;
   const counts = turns.reduce(
     (acc, turn) => {
       if (turn.who === "you") {
@@ -391,8 +436,8 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
     <section
       id="tool"
       className="ss-tool speaking"
-      data-capability="speaking-scene-tutor"
-      data-operation="tool-spec"
+      data-capability="speaking-practice"
+      data-operation="speaking-practice"
       data-state={toolState}
       data-session={session}
       data-task-reason={errorFlash ? "empty-turn" : undefined}
@@ -444,6 +489,22 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
               {interim || strings.tool.listeningHint}
             </p>
           ) : null}
+          <div className="spoken-row">
+            <label className="ss-field-label" htmlFor="spoken">
+              {strings.tool.spokenLabel}
+            </label>
+            <input
+              id="spoken"
+              type="text"
+              data-tool-input="spoken-turn"
+              placeholder={strings.tool.spokenPlaceholder}
+              value={spoken}
+              onChange={(event) => {
+                setSpoken(event.target.value);
+                setErrorFlash(false);
+              }}
+            />
+          </div>
           <p className="or-type">
             <a
               href="#turn"
@@ -466,12 +527,17 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
             </p>
           ) : null}
           <div className="typed-pane">
-            <label className="ss-field-label" htmlFor="turn">
-              {strings.tool.turnLabel}
-            </label>
+            <div className="pane-head">
+              <label className="ss-field-label" htmlFor="turn">
+                {strings.tool.turnLabel}
+              </label>
+              <button type="button" className="quiet-link" data-shipsite-example onClick={loadExample}>
+                {strings.tool.exampleTry}
+              </button>
+            </div>
             <textarea
               id="turn"
-              data-tool-input="turn"
+              data-tool-input="typed-turn"
               placeholder={strings.tool.turnPlaceholder}
               rows={2}
               value={typed}
@@ -485,7 +551,7 @@ export default function SpeakingPractice({ strings }: { strings: Strings }) {
                 type="button"
                 className="ss-primary send"
                 data-jtbd-action="send-turn"
-                aria-disabled={busy ? "true" : undefined}
+                aria-disabled={canSend ? undefined : "true"}
                 onClick={handleSend}
               >
                 {sendLabel}
