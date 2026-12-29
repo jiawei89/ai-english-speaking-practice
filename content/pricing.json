@@ -1,11 +1,11 @@
 {
-  "title": "AI English Speaking Practice Pricing — Plans & Credits",
-  "description": "Pro plans from $7 a month with 530 cloud generations, or a $3.99 credit pack. Free to start in your browser, no sign-up needed to practice speaking English.",
-  "h1": "Pricing for AI English Speaking Practice",
-  "heroText": "Practice speaking English free in your browser, with no sign-up and no daily count. Paid plans add a stronger cloud model for the reply and the feedback, and every price below is what you pay today.",
+  "title": "Pricing — AI English Speaking Practice",
+  "description": "Free to start in your browser. Pro adds a stronger cloud model: 1,000 cloud generations a month, $12/mo, $4.99 first month. Cancel anytime.",
+  "h1": "Pricing — start free, upgrade for more",
+  "heroText": "Two ways to practice here. The free tool runs on your own device and gives sentence-by-sentence feedback with no sign-up. Pro sells the same conversation with replies and feedback from a stronger cloud model — a fuller ai speaking partner for daily speaking practice, or for a job interview practice round before the real thing. The cards below carry every price and limit.",
   "ctas": [
     {
-      "label": "Start free in your browser",
+      "label": "Start free",
       "href": "/",
       "primary": false
     }
@@ -13,127 +13,159 @@
   "sections": [
     {
       "id": "plans",
-      "title": "Plans",
-      "body": "Pick the way you want to practice. Each paid plan adds cloud generations: the text of your turn is sent to the site's server — never the audio — so a stronger cloud model writes the partner's reply and the sentence-level feedback for grammar, vocabulary and pronunciation feedback.",
+      "title": "The plans",
+      "body": "Every plan includes the sentence-level correction you see on the home page. What the paid plans add is where the replies and the feedback are written.",
       "items": [
         {
-          "title": "Free",
-          "body": "The tool runs in your browser. Your audio never reaches this site; no sign-up, no daily count. The best way to start free and see how a session feels."
+          "title": "Free · $0",
+          "body": "Free to start, no sign-up, nothing to install. Your browser transcribes your voice, checks each sentence and replies out loud, all on your device."
         },
         {
-          "title": "Pro",
-          "body": "530 cloud generations a month for a stronger cloud-model reply with sentence-level feedback. Renews monthly, cancel anytime."
+          "title": "Pro · $12 a month",
+          "body": "$4.99 for your first month (new customers only), then $12 a month. 1,000 cloud generations a month from a stronger cloud model: sharper grammar, vocabulary and pronunciation feedback after every turn."
         },
         {
-          "title": "Pro (yearly)",
-          "body": "$5.83 a month, save 17%, billed $70 yearly. The same 530 cloud generations a month at the lowest monthly rate."
-        },
-        {
-          "title": "Credit pack",
-          "body": "130 cloud generations you can use any time, and they never expire. A one-time buy, no subscription."
+          "title": "Pro yearly · $8.25 a month",
+          "body": "Billed $99 yearly — about 31% less than paying monthly for the same 1,000 cloud generations a month. Suits a steady daily speaking practice habit."
         }
       ]
     },
     {
       "id": "comparison",
       "title": "What separates the plans",
-      "body": "One row per difference, so you can compare at a glance.",
+      "body": "One row per difference that could decide it.",
       "table": {
-        "caption": "Free, Pro, Pro yearly and the credit pack compared",
-        "lastCheckedAt": "2026-12-26",
+        "caption": "Free vs Pro",
         "columns": [
           "Free",
-          "Pro",
-          "Pro (yearly)",
-          "Credit pack"
+          "Pro"
         ],
         "rows": [
           {
             "cells": [
-              "Price",
-              "$0",
-              "$7 a month",
-              "$70 a year ($5.83 a month)",
-              "$3.99 once"
-            ]
+              "Where replies and feedback are written",
+              "On your device"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Cloud generations",
-              "None",
-              "530 a month",
-              "530 a month",
-              "130, never expire"
-            ]
+              "Sign-up before first use",
+              "No"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Where the reply is made",
-              "Your own device, in your browser",
-              "Cloud model on the site's server",
-              "Cloud model on the site's server",
-              "Cloud model on the site's server"
-            ]
+              "Your voice audio",
+              "Never leaves your browser"
+            ],
+            "status": "working"
           },
           {
             "cells": [
-              "Sign-up",
-              "Not needed",
-              "Comes with buying",
-              "Comes with buying",
-              "Comes with buying"
-            ]
-          },
-          {
-            "cells": [
-              "Expiry",
-              "Never runs out",
-              "Resets each month",
-              "Resets each month",
-              "Never expire"
-            ]
+              "Best for",
+              "Trying conversation practice out"
+            ],
+            "status": "working"
           }
         ]
       }
+    },
+    {
+      "id": "trust",
+      "title": "Payments",
+      "body": "Payments are processed by Stripe."
+    },
+    {
+      "id": "faq",
+      "title": "Billing questions",
+      "body": "Billing, cancelling and refunds, answered here once."
     }
   ],
   "faq": [
     {
-      "question": "What counts as one cloud generation?",
-      "answer": "One cloud generation is one AI partner reply with its sentence-level feedback on a paid plan. The free tool on your device does not use generations at all, so you can practice speaking English there as long as you like."
+      "question": "Is there a free trial of the paid plan?",
+      "answer": "No. Cloud generations are sold on Pro only, with no trial or credit. The free tool is genuinely free to start and needs no account, so you can try full conversations before deciding to pay for the cloud model."
     },
     {
-      "question": "Can I cancel Pro?",
-      "answer": "Yes, anytime. Cancelling stops the next charge, and your plan stays active until the end of the period you already paid for. See Refund & Cancellation for the details."
+      "question": "What uses one generation?",
+      "answer": "One generation is one partner reply together with its feedback report — grammar, vocabulary and pronunciation — whether you spoke or typed. Turns you handle on the free device path use none of your allowance."
     },
     {
-      "question": "Do pack credits expire?",
-      "answer": "No. The 130 generations in a credit pack never expire, and there is no subscription to cancel. Monthly Pro generations reset at the start of each billing cycle."
+      "question": "Do unused generations roll over?",
+      "answer": "No. Your 1,000 generations are available for each billing cycle and reset when the next one starts."
     },
     {
-      "question": "What happens when my monthly generations run out?",
-      "answer": "The tool tells you plainly and the free device path keeps working. Wait for the next cycle, buy a credit pack, or move to Pro yearly if you use it often."
+      "question": "How do I cancel?",
+      "answer": "Cancel from your account page at any time. You keep access, and your remaining generations, until the end of the paid period. No further charge is made after that."
     },
     {
       "question": "Can I get a refund?",
-      "answer": "If a paid plan does not work for you, write to us through the contact page within 14 days of your first payment and we will refund it. The full policy is on the Refund & Cancellation page."
+      "answer": "New customers can ask for a full refund within 14 days of their first payment — the [refund policy](/refund/) explains how to request it. For any other billing question, write through the [contact page](/contact/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
+    "@graph": [
       {
-        "@type": "ListItem",
-        "position": 1,
-        "name": "AI English Speaking Practice",
-        "item": "https://speakingpractice.site/"
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {
+            "@type": "ListItem",
+            "position": 1,
+            "name": "Home",
+            "item": "https://speakingpractice.site/"
+          },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Pricing",
+            "item": "https://speakingpractice.site/pricing/"
+          }
+        ]
       },
       {
-        "@type": "ListItem",
-        "position": 2,
-        "name": "Pricing",
-        "item": "https://speakingpractice.site/pricing/"
+        "@type": "SoftwareApplication",
+        "name": "AI English Speaking Practice",
+        "applicationCategory": "EducationalApplication",
+        "operatingSystem": "Web",
+        "url": "https://speakingpractice.site/",
+        "description": "Speak or type English and get sentence-by-sentence feedback from an AI conversation partner. Free to start in the browser; Pro adds a stronger cloud model.",
+        "offers": [
+          {
+            "@type": "Offer",
+            "name": "Free",
+            "price": "0",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "12",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 12,
+              "priceCurrency": "USD",
+              "billingDuration": 1,
+              "billingUnitCode": "MON"
+            }
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro yearly",
+            "price": "99",
+            "priceCurrency": "USD",
+            "priceSpecification": {
+              "@type": "UnitPriceSpecification",
+              "price": 99,
+              "priceCurrency": "USD",
+              "billingDuration": 12,
+              "billingUnitCode": "MON"
+            }
+          }
+        ]
       }
     ]
   }

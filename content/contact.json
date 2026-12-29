@@ -1,58 +1,63 @@
 {
-  "title": "Contact AI English Speaking Practice",
-  "description": "Questions about a result, your plan or your data? Write through the message form on this page and tell us what to include for a fast, useful answer.",
-  "h1": "Contact AI English Speaking Practice",
-  "heroText": "This speaking practice app is run by its owner, not a support team, so messages are read by a person — usually answered within a few days.",
+  "title": "Contact — AI English Speaking Practice",
+  "description": "Write to the site's owner about a wrong result, a billing question, a privacy request or a missing feature. A real person reads every message.",
+  "h1": "Contact",
+  "heroText": "The site is run by its owner, who reads every message and usually replies within a few days. Write in English or your own language — either works.",
   "ctas": [
     {
-      "label": "Write us a message",
-      "href": "/contact/",
-      "primary": true
+      "label": "Back to the practice tool",
+      "href": "/",
+      "primary": false
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What visitors write about",
-      "body": "One place per kind of message, so yours lands with everything needed to act on it.",
+      "title": "What to write about",
+      "body": "One subject per message, with the details listed here, gets the fastest answer.",
       "items": [
         {
-          "title": "A result that looks wrong",
-          "body": "Tell us what you said, what the tool replied or flagged, and what you expected instead. Copy the sentence you were practicing so it can be checked."
+          "title": "A result that looked wrong",
+          "body": "Include the sentence you spoke or typed and what you expected the correction or reply to say instead. That is enough to reproduce it."
         },
         {
-          "title": "A missing feature or role play scenario",
-          "body": "Say what you were trying to do. Suggestions for new role play scenarios are welcome and shape what gets built next."
-        },
-        {
-          "title": "A plan or billing question",
-          "body": "Include the email you paid with and roughly when. Renewals, refunds and credit packs are all answered here."
+          "title": "A billing or refund question",
+          "body": "Include the email address you paid with. Refund terms live on the [refund policy page](/refund/); the [pricing page](/pricing/) lists every plan and price."
         },
         {
           "title": "Privacy or deletion",
-          "body": "Say what you want removed and the email the purchase or messages were made under."
+          "body": "Say what you want deleted and the email you paid with. The free path keeps nothing about you to delete."
+        },
+        {
+          "title": "A missing feature",
+          "body": "Tell what you tried to do and where you got stuck. Feature requests go straight into the owner's list."
         }
       ]
     },
     {
-      "id": "how-to-write",
-      "title": "How to reach us",
-      "body": "Use the message form on this page. Include what you were doing, what happened, and the email to reply to — everything in it goes to the site's own mailbox. If your question is about the practice itself, you can usually answer it faster by trying it on your phone: the conversation engine is plain JavaScript that runs on the phone's own processor, and a turn's analysis comes back in well under a second there, with no special browser features needed."
-    },
-    {
-      "id": "limits",
-      "title": "What we cannot help with",
-      "body": "The site cannot give one-to-one English lessons, homework help or proofreading outside the tool, and cannot reply as your conversation partner by message. For practice speaking English, the tool itself is the answer: open it [in your browser](/) and talk."
+      "id": "cannot-help",
+      "title": "What this site cannot help with",
+      "body": "Each of these is outside what the site does, whatever the message asks:",
+      "items": [
+        {
+          "title": "Certificates or test scores",
+          "body": "The site gives practice feedback, not a recognised English qualification or an exam score."
+        },
+        {
+          "title": "Visa or immigration advice",
+          "body": "No advice on applications, interviews with authorities or legal matters."
+        },
+        {
+          "title": "Phone or video calls",
+          "body": "There is no number to call and no way to meet live; the message form on this page is the way in."
+        }
+      ]
     }
   ],
   "schema": {
     "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "Contact AI English Speaking Practice",
-    "publisher": {
-      "@type": "Organization",
-      "name": "AI English Speaking Practice",
-      "url": "https://speakingpractice.site/"
-    }
+    "@type": "WebPage",
+    "name": "Contact — AI English Speaking Practice",
+    "url": "https://speakingpractice.site/contact/"
   }
 }
