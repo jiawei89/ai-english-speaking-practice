@@ -67,8 +67,9 @@ export function PlansCards({
         </article>
 
         <article className="ss-card ss-card--featured">
-          <p className="ss-badge">{strings.popularBadge}</p>
-          <h3>{proTitle.name || pro.title}</h3>
+          <h3>
+            {proTitle.name || pro.title} ({strings.popularBadge})
+          </h3>
           {yearly ? (
             <>
               <p className="ss-price">
