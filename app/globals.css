@@ -819,7 +819,11 @@ main {
    beside it says why. */
 .ss-primary:is([disabled], [aria-disabled="true"]) {
   opacity: 1;
-  background: var(--surface-alt);
+  /* Same white secondary look as .ss-btn, muted ink: the site keeps at most
+     three button looks (primary accent fill, white secondary, quiet), so the
+     disabled primary must not add a fourth (beige) fill. Ink on white keeps
+     the >=4.5:1 readable contrast the coming-soon state promises. */
+  background: var(--surface);
   border-color: var(--line);
   color: var(--text-soft);
   cursor: not-allowed;
@@ -980,9 +984,9 @@ main {
 .tool-error{margin:0;background:var(--marker-wash);color:var(--text);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;font-weight:600}
 .or-type{margin:0}
 .pane-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
-.spoken-row{display:flex;align-items:center;gap:10px}
+.spoken-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px}
 .spoken-row>label{flex:0 0 auto}
-.spoken-row>input{flex:1;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--line,#b9ad9e);border-radius:10px;background:#ffffff;font:inherit;font-size:15px;color:inherit}
+.spoken-row>input{flex:1 1 200px;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--line,#b9ad9e);border-radius:10px;background:#ffffff;font:inherit;font-size:15px;color:inherit}
 .spoken-row>input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
 .spoken-row>input::placeholder{color:var(--text-soft)}
 .ss-sample-credit{display:block;margin-top:10px;font-size:13px;line-height:1.45;color:var(--text-soft)}

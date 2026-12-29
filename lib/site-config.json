@@ -975,13 +975,13 @@
     }
   ],
   "footerNote": "An independent site run by its owner, with no affiliation with the apps named above. Feedback is practice guidance, not an exam score.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-CZG0B27YT2",
     "clarity": "zz1asgynyt",

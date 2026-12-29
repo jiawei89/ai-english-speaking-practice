@@ -51,7 +51,7 @@ const en = {
     repliesOn: "On",
     repliesOff: "Off",
     spokenLabel: "Mic transcript",
-    spokenPlaceholder: "Your words appear here — edit, then send",
+    spokenPlaceholder: "Your words appear here",
     turnLabel: "Your turn — type one sentence",
     turnPlaceholder: "Type your sentence here…",
     typeInstead: "or type instead",
