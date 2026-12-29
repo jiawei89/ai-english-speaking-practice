@@ -332,6 +332,17 @@ function cleanNote(sentence: string, words: number): { note: string; kind: "flue
   return { note: "Short and clear — add one detail (when, where, or why) to keep the exchange going.", kind: "fluency" };
 }
 
+/** Recognizers hand back a bracketed placeholder when a word didn't come
+ *  through. That gap is a pronunciation problem to practise, not a grammar
+ *  slip, so the note flags it instead of guessing at a fix. */
+const UNCLEAR = /\[\s*(?:unclear|inaudible|crosstalk|unintelligible)[^\]]*\]/i;
+
+function unclearNote(sentence: string): string | null {
+  const m = UNCLEAR.exec(sentence);
+  if (!m) return null;
+  return `“${m[0]}” — that word didn't come through. Say it once more, a little slower, and listen back: that is the pronunciation to work on.`;
+}
+
 function analyzeSentence(sentence: string): SentenceNote {
   const trimmed = sentence.trim();
   const fixes: Fix[] = pastFixes(trimmed);
@@ -352,9 +363,14 @@ function analyzeSentence(sentence: string): SentenceNote {
   fixes.sort((a, b) => a.start - b.start);
 
   const words = trimmed.split(/\s+/).filter(Boolean).length;
+  const unclear = unclearNote(trimmed);
   let note: string;
   let kind: SentenceNote["kind"];
-  if (fixes.length) {
+  if (unclear) {
+    // The transcript itself lost a word, so grammar marks on it would be noise.
+    note = unclear;
+    kind = "fluency";
+  } else if (fixes.length) {
     const primary = fixes[0];
     const tail = tailWords(trimmed, primary.start, primary.find);
     const others = fixes
@@ -378,7 +394,7 @@ function analyzeSentence(sentence: string): SentenceNote {
 
   return {
     sentence: trimmed,
-    marks: fixes.map((f) => ({ find: f.find, replace: f.replace })),
+    marks: unclear ? [] : fixes.map((f) => ({ find: f.find, replace: f.replace })),
     note,
     kind,
   };

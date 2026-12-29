@@ -66,7 +66,8 @@ body {
 /* ---- header ---------------------------------------------------------- */
 
 .ss-header {
-  background: var(--surface);
+  background: var(--background);
+  border-bottom: 1px solid var(--line);
 }
 .ss-header-row {
   display: flex;
@@ -100,15 +101,17 @@ body {
   min-height: 44px;
   padding: 0 12px;
   border-radius: var(--radius);
-  color: var(--text-muted);
+  color: var(--text-soft);
   font-size: 15px;
   font-weight: 600;
-  text-decoration: none;
-  transition: color 0.15s ease, background-color 0.15s ease;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-underline-offset: 3px;
+  transition: color 0.15s ease, text-decoration-color 0.15s ease;
 }
 .ss-nav a:hover {
-  color: var(--text);
-  background: color-mix(in srgb, var(--accent) 8%, var(--surface));
+  color: var(--accent-deep);
+  text-decoration-color: var(--accent);
 }
 .ss-nav a[aria-current="page"] {
   color: var(--accent);
@@ -169,11 +172,16 @@ body {
 /* ---- page shell ------------------------------------------------------ */
 
 .ss-wrap {
-  /* One content edge with the kit's lines: the feature width inside the page
-     gutter, so header, hero and footer start where the sections start
-     (frame.css already puts main's blocks on that same line). */
-  max-width: min(var(--ss-feature), 100% - 2 * var(--ss-gutter));
-  margin-inline: auto;
+  /* One content edge with the kit's sections: the kit lays its 68rem column
+     at the left edge of the centered feature track (not centered inside it),
+     so the chrome and the doc pages take the same offset and every page's
+     header, sections and footer share one pair of edges. */
+  max-width: min(68rem, 100% - 2 * var(--ss-gutter));
+  margin-left: max(
+    var(--ss-gutter),
+    calc((100% - min(var(--ss-feature), 100% - 2 * var(--ss-gutter))) / 2)
+  );
+  margin-right: auto;
   padding-inline: 0;
 }
 main {
@@ -222,9 +230,49 @@ main {
 
 /* ---- hero ------------------------------------------------------------ */
 
+/* The hero: the full-bleed evergreen field the approved comp draws —
+   h1, tool and intro sit on it in that order. */
 .ss-hero {
-  padding-top: 30px;
-  padding-bottom: 40px;
+  background: var(--accent);
+  padding: 36px 0 52px;
+}
+.ss-hero .ss-display {
+  color: #ffffff;
+  font-size: clamp(30px, 3.4vw, 44px);
+}
+.ss-hero .ss-hero-intro {
+  margin: 22px 0 0;
+  max-width: 1120px;
+}
+.ss-hero .ss-hero-intro p {
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.65;
+  color: rgba(255, 255, 255, 0.92);
+}
+.ss-hero .ss-cta-row {
+  margin-top: 18px;
+}
+.ss-hero .ss-cta-row .ss-btn {
+  background: #ffffff;
+  color: var(--accent-deep);
+  border: 2px solid #ffffff;
+}
+.ss-hero .ss-cta-row .ss-btn:hover {
+  background: #e9e2d2;
+  border-color: #e9e2d2;
+}
+.ss-hero .ss-cta-row .ss-btn:active {
+  background: #ddd4bf;
+}
+.ss-hero .ss-cta-row .ss-btn--quiet {
+  background: transparent;
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.75);
+}
+.ss-hero .ss-cta-row .ss-btn--quiet:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: #ffffff;
 }
 .ss-srh1 {
   margin: 0 0 8px;
@@ -352,6 +400,35 @@ main {
 .ss-tile:focus-visible,
 .ss-nav a:focus-visible,
 .skip-link:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+/* Secondary bordered buttons (.ss-btn): hero CTAs, back links, card actions. */
+.ss-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  color: var(--text);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease;
+}
+.ss-btn:hover {
+  background: var(--surface-alt);
+  border-color: var(--text-soft);
+}
+.ss-btn:active {
+  background: #ddd4bf;
+}
+.ss-btn:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -623,8 +700,9 @@ main {
 /* ---- footer ----------------------------------------------------------- */
 
 .ss-footer {
-  background: var(--footer-ground);
-  color: color-mix(in srgb, var(--background) 88%, white);
+  background: var(--background);
+  border-top: 1px solid var(--line);
+  color: var(--text-soft);
   padding: 44px 0 36px;
   margin-top: 24px;
 }
@@ -735,14 +813,15 @@ main {
   }
 }
 
-/* Not purchasable / not ready: same shape and hue as ready, one dimmed
-   label — still legible on the accent fill (≥4.5:1), never invisible ink,
-   and full opacity so the kit's 0.55 dimming cannot muddy the label. */
+/* Not purchasable (sales not open): the owner's honest muted disabled state —
+   same shape, muted fill, readable ink on the muted surface (>=4.5:1, never
+   invisible), full opacity, cursor says not allowed; the "coming soon" note
+   beside it says why. */
 .ss-primary:is([disabled], [aria-disabled="true"]) {
   opacity: 1;
-  background: var(--accent);
-  border-color: var(--accent);
-  color: color-mix(in srgb, var(--on-accent) 80%, var(--accent));
+  background: var(--surface-alt);
+  border-color: var(--line);
+  color: var(--text-soft);
   cursor: not-allowed;
 }
 .ss-soon-note {
@@ -846,6 +925,8 @@ main {
 .ss-card h3{margin:0}
 .ss-price{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin:0}
 .ss-price-now{font-size:36px;font-weight:800;letter-spacing:-.01em}
+.ss-price-was{font-size:18px;font-weight:600;color:var(--text-soft);margin-left:10px}
+.ss-price-per{font-size:15px;font-weight:600;color:var(--text-soft);margin-left:6px}
 .ss-price-note{color:var(--text-soft);font-size:15px}
 .ss-card-body{color:var(--text-soft)}
 .ss-soon-note{margin:0;font-size:14.5px;color:var(--text-soft)}
@@ -872,7 +953,7 @@ main {
 .ss-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 @media (max-width:980px){.ss-cards{grid-template-columns:1fr}}
 .ss-cards .ss-primary,.ss-cards .ss-primary--quiet{margin-top:auto}
-#mic,.mic{width:100%;max-width:280px;height:auto;min-height:52px;border-radius:var(--radius);flex-direction:row;gap:10px;padding:0 18px;margin-inline:auto}
+#mic,.mic{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:280px;height:auto;min-height:52px;border-radius:var(--radius);flex-direction:row;gap:10px;padding:0 18px;margin-inline:auto}
 .mic-label{font-weight:700;font-size:15px}
 .mic-hint{margin:0 0 6px}
 .bars{display:none;align-items:flex-end;gap:3px;height:18px}
@@ -898,6 +979,13 @@ main {
 .interim{font-style:italic;color:var(--text-soft);margin:4px 0 0}
 .tool-error{margin:0;background:var(--marker-wash);color:var(--text);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;font-weight:600}
 .or-type{margin:0}
+.pane-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px}
+.spoken-row{display:flex;align-items:center;gap:10px}
+.spoken-row>label{flex:0 0 auto}
+.spoken-row>input{flex:1;min-width:0;height:44px;padding:0 12px;border:1.5px solid var(--line,#b9ad9e);border-radius:10px;background:#ffffff;font:inherit;font-size:15px;color:inherit}
+.spoken-row>input:focus-visible{outline:2px solid var(--accent);outline-offset:1px;border-color:var(--accent)}
+.spoken-row>input::placeholder{color:var(--text-soft)}
+.ss-sample-credit{display:block;margin-top:10px;font-size:13px;line-height:1.45;color:var(--text-soft)}
 .working-line{margin:0;color:var(--text-soft);font-size:14.5px;font-weight:600}
 .ss-session{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:14px}
 @media (min-width:700px){.ss-session .report{margin-left:auto}}
@@ -915,11 +1003,12 @@ main {
 .ss-footer .ss-wrap a:not(.ss-btn):hover,.ss-footer nav a:not(.ss-btn):hover{color:var(--accent-deep)}
 .ss-footer .ss-wrap h2,.ss-footer .ss-wrap h3,.ss-footer nav h2,.ss-footer nav h3{color:var(--text)}
 .ss-footer .brand strong{color:var(--text)}
-.ss-header.ss-header a:not(.ss-btn){color:var(--text)}
+.ss-header.ss-header a:not(.ss-btn){color:var(--text-soft)}
 .ss-header.ss-header a:not(.ss-btn):hover{color:var(--accent-deep)}
 .ss-hint.ss-hint{color:var(--text-soft)}
 .ss-steps-step p{color:var(--text-soft)}
 @media (max-width:640px){.ss-tool{padding:18px}}
+.ss-contact-aside{display:grid;gap:14px;min-width:0}
 
 /* ---- Release-check fixes: FAQ tone steps (no hairlines), chat turns without side tabs, phone field rows ---- */
 main div.ss-faq{border-block-start:0;display:flex;flex-direction:column;gap:10px}

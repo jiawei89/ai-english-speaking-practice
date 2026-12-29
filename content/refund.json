@@ -1,14 +1,14 @@
 {
   "title": "Refund Policy — AI English Speaking Practice",
-  "description": "Full refund within 14 days of your first payment, for new customers. Cancel anytime; the plan runs to the end of the paid period.",
+  "description": "Full refund within 7 days of your first payment, for new customers. Cancel anytime; the plan runs to the end of the paid period.",
   "h1": "Refund Policy",
-  "heroText": "The short version: your first payment is refundable for 14 days, and cancelling always stops the next charge. Last updated: December 2026.",
+  "heroText": "The short version: your first payment is refundable for 7 days, and cancelling always stops the next charge. Last updated: December 2026.",
   "ctas": [],
   "sections": [
     {
       "id": "promise",
       "title": "The refund promise",
-      "body": "New customers can request a full refund of their first payment within 14 days of buying it, no explanation needed."
+      "body": "New customers can request a full refund of their first payment within 7 days of buying it, no explanation needed."
     },
     {
       "id": "how-to-request",
@@ -23,7 +23,7 @@
     {
       "id": "exceptions",
       "title": "Later refunds",
-      "body": "After the 14-day window, refunds are not automatic — but write to us anyway. Each case is read by the owner, and genuine problems are made right. Questions first? Check the billing answers on the [pricing page](/pricing/)."
+      "body": "After the 7-day window, refunds are not automatic — but write to us anyway. Each case is read by the owner, and genuine problems are made right. Questions first? Check the billing answers on the [pricing page](/pricing/)."
     }
   ],
   "schema": {

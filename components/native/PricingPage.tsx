@@ -1,10 +1,11 @@
 // The pricing page: conventional and scannable — the billing switch with the
-// yearly saving beside it, the tiers side by side (Free, Pro, the credit
-// pack), the comparison table, then the billing questions. Tiers render from
+// yearly saving beside it, the tiers side by side (Free, Pro, Pro
+// yearly), the comparison table, then the billing questions. Tiers render from
 // the approved copy's plan items, so every tier the contract sells has its
 // card. The site launches free first, so no paid tier is purchasable today:
 // paid call-to-actions render as honest unavailable states, with no checkout
 // link anywhere.
+import { Fragment } from "react";
 import { Faq, Section } from "@/components/Layout";
 import { SiteFooter, SiteHeader } from "@/components/site/SiteChrome";
 import { renderCopy } from "@/lib/render-inline";
@@ -41,9 +42,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
     .sort()
     .at(-1) ?? null;
   const free = plans?.items?.[0];
-  const monthly = plans?.items?.[1];
-  const yearly = plans?.items?.[2];
-  const pack = plans?.items?.[3];
+  const pro = plans?.items?.[1];
+  const annual = plans?.items?.[2];
   const freeCta = doc.ctas?.[0];
 
   const renderPlans = () =>
@@ -51,9 +51,8 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
       <Section id={plans.id} title={plans.title} lead={renderCopy(plans.body, plans.id)}>
         <PlansCards
           free={free}
-          monthly={monthly}
-          yearly={yearly}
-          pack={pack}
+          pro={pro}
+          annual={annual}
           freeCta={freeCta}
           strings={strings}
         />
@@ -122,15 +121,24 @@ export default function PricingPage({ route, content, config }: NativeRouteProps
             </p>
           ) : null}
         </div>
-        {/* The sections sit as direct main children, so the kit's lines put
-            them on the same content edge as the header and footer. */}
-        {renderPlans()}
-        {renderComparison()}
-        {faq.length ? (
-          <Section id="faq" title={strings.faqTitle}>
-            <Faq items={faq.map((entry, i) => ({ key: `faq-${i}`, question: entry.question, answer: renderCopy(entry.answer, `faq-${i}`) }))} />
-          </Section>
-        ) : null}
+        {/* Sections render in the approved copy's array order, so the owner
+            can reorder or add sections from the Studio without touching code;
+            the plans, comparison and faq sections compose their own blocks. */}
+        {sections.map((section) => {
+          if (section.id === plans?.id && plans)
+            return <Fragment key={section.id}>{renderPlans()}</Fragment>;
+          if (section.id === comparison?.id && comparison?.table)
+            return <Fragment key={section.id}>{renderComparison()}</Fragment>;
+          if (section.id === "faq")
+            return faq.length ? (
+              <Section key="faq" id="faq" title={section.title} lead={renderCopy(section.body, "faq")}>
+                <Faq items={faq.map((entry, i) => ({ key: `faq-${i}`, question: entry.question, answer: renderCopy(entry.answer, `faq-${i}`) }))} />
+              </Section>
+            ) : null;
+          return (
+            <Section key={section.id} id={section.id} title={section.title} lead={renderCopy(section.body, section.id)} />
+          );
+        })}
       </main>
       <SiteFooter
         config={config}

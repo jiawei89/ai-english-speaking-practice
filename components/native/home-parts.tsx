@@ -1,14 +1,14 @@
 "use client";
 
-// The home page's interactive extras: the worked example sheet (the tool's own
-// engine output, labeled as a sample, with a way to try that exact sentence in
-// the tool) and the topic tiles (they preset the tool's topic and scroll back
-// to it). Both speak to the tool through the ss-speaking-preset event, so the
+// The home page's interactive extras: the sample figure (the worked example —
+// the engine's own output for the sentence the approved copy quotes, labeled
+// as a sample, with one quiet way to try that exact sentence in the tool
+// above) and the topic tiles (they preset the tool's topic and scroll back to
+// it). Both speak to the tool through the ss-speaking-preset event, so the
 // tool keeps one code path for everything a visitor can do.
 
-import { TurnRow, type Turn } from "./turn-sheet";
+import type { ReactNode } from "react";
 import { renderCopy } from "@/lib/render-inline";
-import type { Strings } from "@/lib/ui-strings";
 
 function prefersReducedMotion(): boolean {
   return typeof window !== "undefined" && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -23,24 +23,25 @@ function preset(detail: { topic?: string; text?: string; focus?: boolean }): voi
   window.dispatchEvent(new CustomEvent("ss-speaking-preset", { detail }));
 }
 
-export function ExampleSheet({
-  turns,
-  strings,
+export function SampleTry({
+  caption,
+  tryLabel,
   topic,
   sentence,
-  idPrefix,
+  credit,
+  children,
 }: {
-  turns: Turn[];
-  strings: Strings;
+  caption: string;
+  tryLabel: string;
   topic: string;
   sentence: string;
-  idPrefix?: string;
+  credit?: string;
+  children?: ReactNode;
 }) {
-  const key = idPrefix ?? "sample";
   return (
     <figure className="ss-sample" data-shipsite-sample>
       <figcaption className="ss-sample-cap">
-        <strong>{strings.tool.sample.caption}</strong>
+        <strong>{caption}</strong>
         <button
           type="button"
           className="ss-quiet-btn"
@@ -50,14 +51,15 @@ export function ExampleSheet({
             preset({ topic, text: sentence, focus: true });
           }}
         >
-          {strings.tool.sample.try}
+          {tryLabel}
         </button>
       </figcaption>
-      <div className="turns" role="log" aria-label={strings.tool.turnsAria}>
-        {turns.map((turn, index) => (
-          <TurnRow key={`${key}-turn-${index}`} turn={turn} youLabel={strings.tool.you} partnerLabel={strings.tool.partner} partnerTurnLabel={strings.tool.examplePartnerTurnAria} />
-        ))}
-      </div>
+      {children}
+      {credit ? (
+        <small className="ss-sample-credit" data-shipsite-example-credit>
+          {credit}
+        </small>
+      ) : null}
     </figure>
   );
 }

@@ -44,28 +44,32 @@
           {
             "cells": [
               "Where replies and feedback are written",
-              "On your device"
+              "On your device",
+              "By the stronger cloud model"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Sign-up before first use",
-              "No"
+              "No",
+              "Yes, for cloud turns"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Your voice audio",
-              "Never leaves your browser"
+              "Never leaves your browser",
+              "Processed for that job only, deleted as soon as it finishes"
             ],
             "status": "working"
           },
           {
             "cells": [
               "Best for",
-              "Trying conversation practice out"
+              "Trying conversation practice out",
+              "A steady daily habit, or interview practice"
             ],
             "status": "working"
           }
@@ -102,7 +106,7 @@
     },
     {
       "question": "Can I get a refund?",
-      "answer": "New customers can ask for a full refund within 14 days of their first payment — the [refund policy](/refund/) explains how to request it. For any other billing question, write through the [contact page](/contact/)."
+      "answer": "New customers can ask for a full refund within 7 days of their first payment — the [refund policy](/refund/) explains how to request it. For any other billing question, write through the [contact page](/contact/)."
     }
   ],
   "schema": {
