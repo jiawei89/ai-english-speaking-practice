@@ -1008,10 +1008,10 @@ main {
 .ss-plan-set{display:contents}
 .ss-plan-set[hidden]{display:none}
 
-/* The recommended card's band carries the deep green. Scoped to the card:
-   the kit's section-level .ss-band (a full-bleed tone-step band) must keep
-   its own look, not this card header's accent and pulled-out margins. */
-.ss-card > .ss-band{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--on-accent);border-radius:calc(var(--radius-panel) - 2px) calc(var(--radius-panel) - 2px) 0 0;margin:-24px -24px 0;padding:14px 24px}
+/* The recommended card's header carries the deep green. It is the card's
+   own header class, not the kit's section-level .ss-band: a band class
+   inside a card reads as a second card nested in the first. */
+.ss-card-head{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--on-accent);border-radius:calc(var(--radius-panel) - 2px) calc(var(--radius-panel) - 2px) 0 0;margin:-24px -24px 0;padding:14px 24px}
 .ss-badge{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);color:var(--on-accent);padding:4px 12px;border-radius:999px;white-space:nowrap}
 .ss-feats{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--text-soft);font-size:15.5px}
 

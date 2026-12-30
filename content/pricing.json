@@ -133,7 +133,7 @@
     },
     {
       "question": "Who is the first-month price for?",
-      "answer": "The $4.50 first month is a new-customer offer on Plus. After the first month the plan charges $9 a month unless you cancel."
+      "answer": "The $4.50 first month is a new-customer offer on Plus. After it the plan continues at its regular monthly price unless you cancel."
     }
   ],
   "schema": {
@@ -184,7 +184,7 @@
             "name": "Who is the first-month price for?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The $4.50 first month is a new-customer offer on Plus. After the first month the plan charges $9 a month unless you cancel."
+              "text": "The $4.50 first month is a new-customer offer on Plus. After it the plan continues at its regular monthly price unless you cancel."
             }
           }
         ]

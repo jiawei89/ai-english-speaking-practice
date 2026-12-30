@@ -646,11 +646,6 @@ export default function SpeakingPractice({
           </div>
           {turns.length > 0 ? (
             <div className="ss-session" role="group" aria-label={strings.tool.sessionAria}>
-              {hasUserTurn ? (
-                <button type="button" className="quiet-link" onClick={retryLastTurn}>
-                  {strings.tool.retry}
-                </button>
-              ) : null}
               <button type="button" className="quiet-link" onClick={resetSession}>
                 {strings.tool.restart}
               </button>
@@ -673,6 +668,16 @@ export default function SpeakingPractice({
       <details className="ss-more">
         <summary>{strings.tool.moreOptions}</summary>
         <div className="ss-more-body">
+          <div className="ss-pair">
+            <button
+              type="button"
+              className="quiet-link"
+              onClick={retryLastTurn}
+              disabled={turns.length === 0}
+            >
+              {strings.tool.retry}
+            </button>
+          </div>
           <div className="ss-pair">
             <label className="ss-field-label" htmlFor="voice-replies">
               {strings.tool.repliesLabel}

@@ -85,7 +85,7 @@ function PlanCard({
   return (
     <article className={spec.featured ? "ss-card ss-card--featured" : "ss-card"}>
       {spec.featured ? (
-        <header className="ss-band">
+        <header className="ss-card-head">
           <h3>{spec.name}</h3>
           <span className="ss-badge">{strings.popularBadge}</span>
         </header>
