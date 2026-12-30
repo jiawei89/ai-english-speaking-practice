@@ -43,7 +43,7 @@ export function SiteHeader({
   return (
     <header className="ss-header">
       <SiteEvents />
-      <a className="skip-link" href="#main">
+      <a className="ss-skip" href="#main">
         {strings.skip}
       </a>
       <div className="ss-wrap ss-header-row">

@@ -54,6 +54,7 @@
             "cells": [
               "Practice on your own device",
               "Yes",
+              "Yes",
               "Yes"
             ],
             "status": "working",
@@ -64,7 +65,8 @@
             "cells": [
               "Cloud turns a month",
               "None",
-              "900"
+              "900",
+              "2000"
             ],
             "status": "working",
             "recordKey": "cmp-cloud-turns",
@@ -74,6 +76,7 @@
             "cells": [
               "Reply generation",
               "On your device",
+              "Stronger cloud model",
               "Stronger cloud model"
             ],
             "status": "working",
@@ -83,6 +86,7 @@
           {
             "cells": [
               "Grammar, vocabulary and pronunciation feedback",
+              "On every turn",
               "On every turn",
               "On every turn"
             ],
@@ -94,6 +98,7 @@
             "cells": [
               "Yearly billing available",
               "No",
+              "Yes",
               "Yes"
             ],
             "status": "working",

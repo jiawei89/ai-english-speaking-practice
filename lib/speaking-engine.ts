@@ -46,7 +46,7 @@ export const TOPICS: Topic[] = [
   {
     id: "interview",
     label: "Job interview",
-    greeting: "Thanks for coming in. To start, tell me a little about your background.",
+    greeting: "Thanks for coming in today. This interview starts simply: tell me a little about your background.",
     chips: [
       "I have three years of experience.",
       "Let me tell you about a project I led.",
@@ -127,6 +127,23 @@ const IRREGULAR_PAST: Record<string, string> = {
   tell: "told",
   write: "wrote",
   make: "made",
+};
+
+/** Simple past → past participle, for the “have/has/had + went” slip. */
+const PERFECT_PARTICIPLE: Record<string, string> = {
+  went: "gone",
+  saw: "seen",
+  came: "come",
+  ate: "eaten",
+  took: "taken",
+  wrote: "written",
+  spoke: "spoken",
+  gave: "given",
+  drove: "driven",
+  broke: "broken",
+  forgot: "forgotten",
+  fell: "fallen",
+  did: "done",
 };
 
 const STRONGER_WORD: Record<string, string> = {
@@ -261,6 +278,20 @@ const RULES: RegexRule[] = [
     re: /\bdid\s+(?:n't|not)?\s*(\w+ed)\b/gi,
     kind: "grammar",
     fix: (m) => ({ replace: `did ${baseVerb(m[1])}`, why: "after “did”, use the base form of the verb" }),
+  },
+  {
+    // "I have went" / "she has saw": after have/has/had English needs the
+    // past participle, not another simple past.
+    re: /\b(have|has|had)\s+(went|saw|came|ate|took|wrote|spoke|gave|drove|broke|forgot|fell|did)\b/gi,
+    kind: "grammar",
+    fix: (m) => {
+      const participle = PERFECT_PARTICIPLE[m[2].toLowerCase()];
+      if (!participle) return null;
+      return {
+        replace: `${m[1]} ${participle}`,
+        why: `after “${m[1].toLowerCase()}”, use the past participle (“${participle}”), not the simple past`,
+      };
+    },
   },
   {
     re: /\bmore\s+(better|worse|bigger|easier|harder|faster|slower)\b/gi,
@@ -416,10 +447,10 @@ const OPENERS: Record<string, string[]> = {
   cafe: ["Certainly.", "Good choice.", "Of course — one moment.", "Coming right up."],
   doctor: ["Let me make a note of that.", "I see — thanks for telling me.", "Right, let's have a look.", "That sounds uncomfortable."],
   interview: [
-    "That's a solid answer.",
-    "Thank you for sharing that.",
-    "I appreciate the detail.",
-    "Good, that's clear.",
+    "In an interview, that's a strong answer.",
+    "Thank you — interviewers look for exactly that kind of detail.",
+    "Good: that's the kind of answer interviewers remember.",
+    "That lands well in an interview.",
   ],
   weather: [
     "I know exactly what you mean.",

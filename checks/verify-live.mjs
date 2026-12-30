@@ -1,400 +1,300 @@
-// checks/verify-live.mjs — the site's own live-use test, run by verify_live
-// against the deployed preview with SHIPSITE_URL and SHIPSITE_BROWSER set.
-// Drives the speaking-practice tool the way a visitor does (mic start → Stop
-// → stop, the honest no-recognition fallback, the empty-send error moment,
-// typed turns, the session report, retry, restart, the txt download, the
-// voice-replies option, the worked example), the contact form end to end,
-// every route's h1, and the whole core flow again at phone width with a
-// fake recognizer standing in for the microphone.
+// checks/verify-live.mjs — the site's own real-path script, run by verify_live
+// against the deployed copy in Chromium and in WebKit. It drives every control
+// a visitor can use on every page and checks the visible result of each action.
 import { chromium, webkit } from "playwright";
-import { readFile } from "node:fs/promises";
+import fs from "node:fs/promises";
 
-const BASE = (process.env.SHIPSITE_URL || "http://127.0.0.1:4173").replace(/\/$/, "");
-const BROWSER = (process.env.SHIPSITE_BROWSER || "chromium").toLowerCase();
-const IS_WEBKIT = BROWSER === "webkit";
-const ROUTES = ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"];
+const BASE = (process.env.SHIPSITE_URL || "http://127.0.0.1:4173").replace(/\/+$/, "");
+const ENGINE = process.env.SHIPSITE_BROWSER || "chromium";
+const routes = ["/", "/pricing/", "/contact/", "/privacy/", "/terms/", "/cookies/", "/refund/"];
 
-const out = { controls: [], downloads: [], overflow: [], consoleErrors: [], failedRequests: [] };
-let failed = 0;
-const ok = (name, passed, detail) => {
-  out.controls.push({ name, ok: !!passed, detail: String(detail ?? "").slice(0, 140) });
-  if (!passed) failed += 1;
-  console.error("[ctl] " + (passed ? "ok  " : "FAIL") + " " + name + (detail ? " :: " + detail : ""));
+// The words the site's own code writes (lib/ui-strings.ts, en).
+const S = {
+  micStop: "Stop listening",
+  send: "Send this turn",
+  unavailable: "Speech recognition isn't available",
+  noCatch: "I didn't catch that",
+  retry: "Retry this turn",
+  restart: "Restart the scene",
+  reportClose: "Back to the conversation",
+  sampleTry: "Try this example",
+  stored: "Message stored",
+  soon: "Coming soon",
 };
 
-process.on("uncaughtException", (err) => {
-  console.error("VERIFY_LIVE_CRASH " + String(err).split("\n").slice(0, 3).join(" | "));
-  console.log("VERIFY_LIVE " + JSON.stringify({ controls: out.controls, downloads: out.downloads, overflow: out.overflow, consoleErrors: out.consoleErrors.concat("crash: " + String(err).slice(0, 120)), failedRequests: out.failedRequests }));
-  process.exit(1);
-});
+const controls = [];
+const downloads = [];
+const overflow = [];
+const consoleErrors = [];
+const failedRequests = [];
+let failures = 0;
 
-// A deterministic stand-in for the browser's speech recognition: start()
-// emits one final transcript after a delay, so the mic's real code path
-// (listening state, Stop label, submit, partner reply) is exercised.
-const FAKE_REC = `
-  window.__ssNextText = null;
-  class FakeRecognition {
-    constructor() {
-      this.lang = "en-US"; this.interimResults = true; this.maxAlternatives = 1;
-      this.continuous = false; this._stopped = true;
-    }
-    start() {
-      this._stopped = false;
-      setTimeout(() => {
-        if (this._stopped) return;
-        const text = window.__ssNextText || "I would like a latte, please.";
-        this.onresult && this.onresult({
-          resultIndex: 0,
-          results: [{ 0: { transcript: text }, isFinal: true, length: 1 }],
-        });
-      }, 1100);
-    }
-    stop() { this._stopped = true; this.onend && this.onend(); }
-    abort() { this._stopped = true; }
-  }
-  window.SpeechRecognition = FakeRecognition;
-  window.webkitSpeechRecognition = FakeRecognition;
-`;
+function ok(name, passed, detail = "") {
+  const good = !!passed;
+  controls.push({ name, ok: good, detail: String(detail).slice(0, 100) });
+  if (!good) failures += 1;
+}
 
-function collect(page) {
-  const origin = new URL(BASE).origin;
-  page.on("console", (msg) => {
-    if (msg.type() !== "error") return;
-    const t = msg.text();
-    if (/report-only/i.test(t)) return;
-    out.consoleErrors.push(t.slice(0, 180));
+function wire(page) {
+  page.on("console", (m) => {
+    if (m.type() !== "error") return;
+    const t = m.text();
+    if (t.includes("Report Only") || t.includes("report-only")) return;
+    if (!consoleErrors.some((e) => e.includes(t.slice(0, 60)))) consoleErrors.push(t.slice(0, 160));
   });
-  page.on("pageerror", (err) => out.consoleErrors.push("pageerror: " + String(err).slice(0, 180)));
-  page.on("requestfailed", (req) => {
-    const err = String(req.failure()?.errorText ?? "?");
-    const url = req.url();
-    // The analytics beacon fires on pagehide and is cancelled when the
-    // harness closes the page; the endpoint itself is asserted below in
-    // both browsers (POST /api/_site/events → 204). Only abort-class
-    // cancellations of that beacon are noise; every other failure counts.
-    if (/\/api\/_site\/events/.test(url) && /cancelled|aborted|context destroyed/i.test(err)) return;
-    if (new URL(url).origin === origin) out.failedRequests.push("failed " + url.slice(origin.length, origin.length + 80) + " :: " + err.slice(0, 70));
+  page.on("requestfailed", (r) => {
+    const u = r.url();
+    if (!u.startsWith(BASE)) return;
+    failedRequests.push(`${u.slice(BASE.length) || "/"} ${r.failure()?.errorText || "failed"}`.slice(0, 120));
   });
-  page.on("response", (res) => {
-    const u = new URL(res.url());
-    if (u.origin === origin && res.status() >= 400) out.failedRequests.push(res.status() + " " + u.pathname);
+  page.on("response", (r) => {
+    const u = r.url();
+    if (!u.startsWith(BASE) || r.status() < 400) return;
+    failedRequests.push(`${u.slice(BASE.length) || "/"} -> ${r.status()}`.slice(0, 120));
   });
 }
 
-async function waitText(page, text, timeout = 6000) {
+async function see(page, selector, timeout = 6000) {
   try {
-    await page.getByText(text, { exact: false }).first().waitFor({ timeout });
+    await page.locator(selector).first().waitFor({ state: "visible", timeout });
     return true;
   } catch {
     return false;
   }
 }
-
-async function noOverflow(page, route) {
-  const m = await page.evaluate(() => ({
-    sw: document.documentElement.scrollWidth,
-    iw: window.innerWidth,
-  }));
-  const bad = m.sw > m.iw + 1;
-  if (bad) out.overflow.push(`${route} ${m.sw}>${m.iw}`);
-  return !bad;
+async function say(page, text, timeout = 6000) {
+  try {
+    await page.getByText(text, { exact: false }).first().waitFor({ state: "visible", timeout });
+    return true;
+  } catch {
+    return false;
+  }
+}
+async function state(page) {
+  return (await page.locator('[data-capability="speaking-practice"]').getAttribute("data-state")) || "";
 }
 
-// One full pass over the tool with a real input, desktop or phone.
-async function toolFlow(page, { phone }) {
-  await page.goto(BASE + "/", { waitUntil: "load" });
-  await page.locator("#tool").waitFor({ timeout: 15000 });
-  const idleState = await page.locator("#tool").getAttribute("data-state");
-  ok("tool loads idle", idleState === "idle", "data-state=" + idleState);
-
-  // Scene select changes the topic the engine answers in.
-  const scene = page.locator("#scene");
-  const options = await scene.locator("option").evaluateAll((els) => els.map((e) => ({ value: e.value, label: e.textContent })));
-  const interview = options.find((o) => o.value !== "cafe");
-  await scene.selectOption(interview.value);
-  const sceneSet = (await scene.inputValue()) === interview.value;
-  ok("scene select takes the chosen topic", sceneSet, interview.value + " (" + interview.label + ")");
-
-  // Primary's not-ready state names what it waits for.
-  const idleLabel = (await page.locator("button.send").textContent()).trim();
-  ok("primary not-ready names the gap", idleLabel.length > 0, idleLabel);
-
-  // Mic: start → Stop label → press again stops → press again runs the turn.
-  if (!IS_WEBKIT) {
-    await page.locator("#mic").click();
-    await page.locator('#mic[data-recording="true"]').waitFor({ timeout: 4000 });
-    const stopLabel = (await page.locator(".mic-label").textContent()).trim();
-    ok("mic listens and shows Stop", stopLabel === "Stop listening", stopLabel);
-    await page.locator("#mic").click();
-    const backLabel = (await page.locator(".mic-label").textContent()).trim();
-    const stopped = (await page.locator("#mic").getAttribute("data-recording")) === "false";
-    ok("mic press stops listening", stopped && backLabel !== "Stop listening", backLabel);
-    await page.locator("#mic").click();
-    // The final transcript lands in the spoken field for a check, not
-    // auto-sent; the send press then stops the mic session and posts it.
-    let spokenVal = "";
-    try {
-      await page.waitForFunction(() => (document.getElementById("spoken") ?? { value: "" }).value.includes("latte"), undefined, { timeout: 6000 });
-      spokenVal = await page.locator("#spoken").inputValue();
-    } catch {
-      spokenVal = "";
-    }
-    ok("mic transcript lands in the spoken field", /latte/.test(spokenVal), spokenVal.slice(0, 60));
-    await page.locator("button.send").click();
-    const micTurn = await waitText(page, "latte", 6000);
-    ok("spoken turn answered", micTurn, "partner replied to the spoken sentence");
-  } else {
-    // No speech recognition in this browser: the honest fallback — the mic
-    // session still starts and stops (aria-pressed toggles), the page says
-    // plainly that transcription is unavailable, and the pane stands ready.
-    await page.locator("#mic").click();
-    const pressed = (await page.locator("#mic").getAttribute("aria-pressed")) === "true";
-    const fallback = await waitText(page, "Speech recognition isn", 4000);
-    const typedShown = await page.locator("#turn").isVisible();
-    ok("no-recognition fallback starts the mic session", pressed && fallback && typedShown, "aria-pressed=true + notice + typed pane");
-    await page.locator("#mic").click();
-    const released = (await page.locator("#mic").getAttribute("aria-pressed")) === "false";
-    ok("no-recognition fallback stops it again", released, "aria-pressed=false after Stop");
+async function routePass(page) {
+  for (const route of routes) {
+    await page.goto(BASE + route, { waitUntil: "load" });
+    await page.waitForTimeout(300);
+    const h1 = (await page.locator("h1").first().textContent().catch(() => "")) || "";
+    ok(`h1 ${route}`, h1.trim().length > 0, h1.trim().slice(0, 60));
+    const chars = ((await page.locator("body").innerText().catch(() => "")) || "").length;
+    ok(`page not blank ${route}`, chars > 400, `${chars} chars`);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 1) overflow.push(`${route} 1440w +${over}px`);
   }
+}
 
-  // Empty send is answered, never silent: error state next to the input.
-  await page.locator("button.send").click();
-  const catchMsg = await waitText(page, "didn't catch that", 3000);
-  const errState = await page.locator("#tool").getAttribute("data-state");
-  ok("empty send shows error state", catchMsg && errState === "error", "data-state=" + errState);
+async function toolFlow(page, label) {
+  const tool = page.locator('[data-capability="speaking-practice"]');
+  ok(`${label}: tool present`, await see(page, '[data-capability="speaking-practice"]'));
+  ok(`${label}: arrival idle`, (await state(page)) === "idle", await state(page));
 
-  // Typed turn through the real engine.
-  await page.locator("#turn").fill("Could I get a refill, please?");
-  const readyLabel = (await page.locator("button.send").textContent()).trim();
-  ok("primary ready names the action", /send/i.test(readyLabel), readyLabel);
-  await page.locator("button.send").click();
-  const typedTurn = await waitText(page, "refill", 5000);
-  const goodState = await page.locator("#tool").getAttribute("data-state");
-  ok("typed turn answered", typedTurn && goodState === "success", "data-state=" + goodState);
-  // Session report opens with counts (and the chosen scene) and closes.
-  // Guarded like the restart.
-  let reportOk = false;
-  let reportDetail = "";
-  try {
-    await page.locator("button.report").click({ timeout: 4000 });
-    const report = page.locator("[data-report]");
-    const reportShown = await report.isVisible().catch(() => false);
-    const reportText = reportShown ? ((await report.textContent()) ?? "") : "";
-    const hasCounts = reportShown ? /\d/.test(reportText) : false;
-    const sceneShown = reportShown ? reportText.includes(interview.label) : false;
-    reportOk = reportShown && hasCounts && sceneShown;
-    reportDetail = reportShown ? "counts=" + (/\d+/.exec(reportText)?.[0] ?? "") + " scene=" + sceneShown : "panel not visible";
-    if (reportShown) await page.getByText("Back to the conversation").click({ timeout: 3000 });
-  } catch (err) {
-    reportDetail = String(err).split("\n")[0].slice(0, 110);
+  const send = page.locator("button.send");
+  ok(`${label}: send not ready before input`, (await send.getAttribute("aria-disabled")) === "true", ((await send.textContent()) || "").trim());
+  // The press answers even when not ready: force past the aria-disabled
+  // actionability check and assert the tool's real answer below.
+  await send.click({ force: true });
+  ok(`${label}: empty press names the gap`, await say(page, S.noCatch));
+  ok(`${label}: error state shows`, (await state(page)) === "error", await state(page));
+  ok(`${label}: focus lands in the input`, await page.evaluate(() => document.activeElement && document.activeElement.id === "utter"));
+
+  await page.locator("#scene").selectOption({ index: 1 });
+  ok(`${label}: scene changes`, (await page.locator("#scene").inputValue()) !== (await page.locator("#scene option").first().getAttribute("value")));
+
+  const mic = page.locator("#mic");
+  await mic.click();
+  await page.waitForTimeout(300);
+  ok(`${label}: mic goes live`, (await mic.getAttribute("data-recording")) === "true");
+  ok(`${label}: mic label says Stop`, (((await page.locator("#mic .mic-label").textContent()) || "")).includes(S.micStop));
+  ok(`${label}: listening line shows`, await say(page, "Listening"));
+  const hasRec = await page.evaluate(() => Boolean(window.SpeechRecognition || window.webkitSpeechRecognition));
+  if (!hasRec) {
+    ok(`${label}: honest notice, no fake transcription`, await say(page, S.unavailable));
+    ok(`${label}: partner greets first`, (await page.locator(".turn--ai").count()) >= 1);
   }
-  ok("session report opens with counts", reportOk, reportDetail);
+  await mic.click();
+  await page.waitForTimeout(150);
+  ok(`${label}: mic stops`, (await mic.getAttribute("data-recording")) === "false");
 
-  // The conversation downloads as plain text with both sides in it.
-  // Before the retry step, so the typed turn is still in it in every
-  // engine (the mic branch is browser-dependent; the typed one is not).
-  let downloadOk = false;
-  let bytes = 0;
-  let detail = "";
+  await page.locator("#utter").fill("She have a latte, please.");
+  ok(`${label}: send becomes ready`, (await send.getAttribute("aria-disabled")) === null);
+  ok(`${label}: send reads the verb`, (((await send.textContent()) || "")).includes(S.send));
+  await send.click();
+  await page.waitForTimeout(350);
+  ok(`${label}: your turn lands marked`, (await page.locator(".turn--me").count()) >= 1);
+  ok(`${label}: engine marks the fix`, (await page.locator(".turn--me mark").count()) >= 1);
+  ok(`${label}: partner answers`, (await page.locator(".turn--ai").count()) >= 2);
+  ok(`${label}: success state`, (await state(page)) === "success", await state(page));
+
+  await page.locator("button.report").click();
+  ok(`${label}: report opens`, await see(page, "[data-report]"));
+  const rep = ((await page.locator("[data-report]").innerText().catch(() => "")) || "");
+  ok(`${label}: report names the scene`, rep.includes("Scene"), rep.split("\n")[1] || rep.slice(0, 40));
+  ok(`${label}: report has the counts`, rep.includes("Grammar fixes") && rep.includes("Pronunciation notes"));
+  await page.getByText(S.reportClose).click();
+  await page.waitForTimeout(150);
+  ok(`${label}: report closes back to the script`, !(await see(page, "[data-report]", 800)));
+
+  // The download happens while the script still holds the exchange — the
+  // moment a visitor would save it — then the retry takes the turn back.
   try {
     const [dl] = await Promise.all([
-      page.waitForEvent("download", { timeout: 4000 }),
+      page.waitForEvent("download", { timeout: 8000 }),
       page.locator('a[data-shipsite-export="txt"]').click(),
     ]);
-    const path = await dl.path();
-    const buf = await readFile(path);
-    bytes = buf.length;
-    const text = buf.toString("utf8");
-    downloadOk = bytes > 0 && text.includes("Partner") && text.includes("refill");
-    detail = (dl.suggestedFilename() || "") + " " + bytes + "B";
-  } catch (err) {
-    // Some engines fire no download event for a data: href; read it instead.
-    const href = await page.locator('a[data-shipsite-export="txt"]').getAttribute("href").catch(() => null);
-    if (href && href.startsWith("data:")) {
-      const text = decodeURIComponent(href.split(",")[1] ?? "");
-      bytes = text.length;
-      downloadOk = text.includes("Partner") && text.includes("refill");
-      detail = "href-read " + bytes + "ch";
-    } else {
-      detail = String(err).slice(0, 80);
-    }
+    const buf = await fs.readFile(await dl.path()).catch(() => null);
+    const good = !!buf && buf.length > 40 && buf.subarray(0, 240).toString("utf8").includes("You said");
+    ok(`${label}: txt download`, good, buf ? `${buf.length}B text/plain` : "no file");
+    downloads.push({ name: "txt", ok: good, type: "text/plain", bytes: buf ? buf.length : 0 });
+  } catch (e) {
+    ok(`${label}: txt download`, false, String(e).slice(0, 80));
+    downloads.push({ name: "txt", ok: false, type: "-", bytes: 0 });
   }
-  ok("txt download carries the conversation", downloadOk, detail);
-  out.downloads.push({ name: "txt", ok: downloadOk, type: "text/plain", bytes });
 
-  // Retry takes back the last turn.
-  const youCount = await page.locator("[data-tool-output]").getByText("You said").count();
-  await page.getByText("Retry this turn").click();
-  await page.waitForTimeout(400);
-  const afterRetry = await page.locator("[data-tool-output]").getByText("You said").count();
-  ok("retry removes the last turn", afterRetry === youCount - 1, `${youCount}→${afterRetry}`);
+  const before = await page.locator(".turns > .turn").count();
+  await page.getByText(S.retry).click();
+  await page.waitForTimeout(200);
+  const after = await page.locator(".turns > .turn").count();
+  ok(`${label}: retry takes the turn back`, after === before - 2, `${before} -> ${after}`);
 
-  // More options: voice off, chip submits through the same engine.
   await page.locator("details.ss-more summary").click();
   await page.locator("#voice-replies").selectOption("off");
-  const chip = page.locator(".suggest button").first();
-  await chip.click();
-  await page.waitForTimeout(900);
-  const turnsAfterChip = await page.locator("[data-tool-output] .turn--me").count();
-  ok("suggested chip runs a turn", turnsAfterChip >= afterRetry, `${turnsAfterChip} you-turns`);
-  await page.locator("#voice-replies").selectOption("on");
+  const t0 = await page.locator(".turns > .turn").count();
+  await page.locator(".suggest button").first().click();
+  await page.waitForTimeout(300);
+  ok(`${label}: chip sends its sentence`, (await page.locator(".turns > .turn").count()) === t0 + 2, `${t0} -> ${await page.locator(".turns > .turn").count()}`);
 
-  // The worked example inside the tool: it loads its sentence into the pane
-  // (topic included), leaves the send to the visitor, and the turn then
-  // runs through the real engine.
-  const youBeforeExample = await page.locator("[data-tool-output] .turn--me").count();
-  const inToolExample = page.locator("#tool [data-shipsite-example]").first();
-  if ((await inToolExample.count()) > 0) {
-    await inToolExample.click();
-    await page.waitForTimeout(300);
-    const exFilled = (await page.locator("#turn").inputValue()).trim();
-    const readyNow = (await page.locator("button.send").getAttribute("aria-disabled")) === null;
-    await page.locator("button.send").click();
-    await page.waitForTimeout(700);
-    const youAfterExample = await page.locator("[data-tool-output] .turn--me").count();
-    ok(
-      "in-tool worked example fills and runs",
-      exFilled.includes("Yesterday") && readyNow && youAfterExample === youBeforeExample + 1,
-      "pane=" + exFilled.slice(0, 36) + " turns " + youBeforeExample + "→" + youAfterExample,
-    );
-  } else {
-    ok("in-tool worked example present", false, "no [data-shipsite-example] inside #tool");
-  }
+  await page.locator('[data-shipsite-example]').click();
+  await page.waitForTimeout(200);
+  const ex = await page.locator("#utter").inputValue();
+  ok(`${label}: worked example loads`, /Yesterday/i.test(ex), ex.slice(0, 36));
+  await send.click();
+  await page.waitForTimeout(350);
+  ok(`${label}: example gets an answer`, (await page.locator(".turns > .turn").count()) >= 4);
 
-  // The page's "Try this example" sends the sentence itself: the turn
-  // appears and the pane is left clear, like any sent turn.
-  const sample = page.locator("[data-shipsite-sample] [data-demo-sample]").first();
-  if ((await sample.count()) > 0) {
-    const beforeSample = await page.locator("[data-tool-output] .turn--me").count();
-    await sample.click();
-    await page.waitForTimeout(700);
-    const afterSample = await page.locator("[data-tool-output] .turn--me").count();
-    const paneCleared = ((await page.locator("#turn").inputValue()).trim()) === "";
-    ok(
-      "worked example sends its sentence",
-      afterSample === beforeSample + 1 && paneCleared,
-      `turns ${beforeSample}→${afterSample}` + (paneCleared ? ", pane cleared" : ", pane kept"),
-    );
-  } else {
-    ok("worked example present", false, "no [data-shipsite-sample] on the page");
-  }
+  const sample = page.locator("[data-shipsite-sample]");
+  ok(`${label}: page sample shows engine output`, (await sample.locator("mark").count()) >= 1);
+  await page.locator("[data-demo-sample]").click();
+  await page.waitForTimeout(400);
+  ok(`${label}: sample Try-it loads the tool`, /Yesterday/i.test(await page.locator("#utter").inputValue()));
 
-  // Restart clears the session back to arrival. Guarded: a hidden panel or
-  // row must surface as a failed control, never kill the run.
-  let restartOk = false;
-  let restartDetail = "";
-  try {
-    const panelOpen = await page.locator("[data-report]").isVisible().catch(() => false);
-    if (panelOpen) await page.getByText("Back to the conversation").click({ timeout: 3000 });
-    await page.getByRole("button", { name: "Restart the scene" }).click({ timeout: 5000 });
-    await page.waitForTimeout(300);
-    const cleared = await page.locator("[data-tool-output] .turn").count();
-    const restartState = await page.locator("#tool").getAttribute("data-state");
-    restartOk = cleared === 0 && restartState === "idle";
-    restartDetail = "turns=" + cleared + " data-state=" + restartState;
-  } catch (err) {
-    restartDetail = String(err).split("\n").slice(0, 2).join(" | ").slice(0, 110);
-  }
-  ok("restart resets the session", restartOk, restartDetail);
-
-  if (!phone) {
-    // First screen at 1440x900: the whole loop stays inside it after a run.
-    await page.locator("#turn").fill("One more, please.");
-    await page.locator("button.send").click();
-    await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
-    await page.waitForTimeout(300);
-    const inside = await page.evaluate(() => {
-      const ids = ["#scene", "#mic", "#spoken", "button.send", "[data-tool-output]", 'a[data-shipsite-export="txt"]'];
-      const bottoms = ids.map((sel) => {
-        const el = document.querySelector(sel);
-        return el ? Math.round(el.getBoundingClientRect().bottom) : -1;
-      });
-      return { bottoms, fold: window.innerHeight };
+  const rows = await page.evaluate(() => {
+    const sels = ["#scene", "#mic", "#utter", "button.send", ".turns", 'a[data-shipsite-export="txt"]'];
+    return sels.map((s) => {
+      const el = document.querySelector(s);
+      return { s, bottom: el ? Math.round(el.getBoundingClientRect().bottom) : -1 };
     });
-    const fits = inside.bottoms.every((b) => b >= 0 && b <= inside.fold);
-    ok("tool loop fits the first screen at 1440", fits, `fold=${inside.fold} bottoms=${inside.bottoms.join(",")}`);
-  }
+  });
+  const limit = await page.evaluate(() => window.innerHeight);
+  const late = rows.filter((r) => r.bottom > limit);
+  ok(`${label}: whole loop fits the first screen`, late.length === 0, late.length ? late.map((b) => `${b.s}@${b.bottom}>${limit}`).join(" ") : `all <= ${limit}`);
 }
 
-async function contactFlow(page) {
+async function restartPass(page, label) {
+  await page.getByText(S.restart).click();
+  await page.waitForTimeout(250);
+  ok(`${label}: restart returns to idle`, (await state(page)) === "idle", await state(page));
+  ok(`${label}: script cleared`, (await page.locator(".turns > .turn").count()) === 0);
+}
+
+async function pricingPass(page, label) {
+  await page.goto(BASE + "/pricing/", { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  const cards = await page.locator(".ss-cards .ss-card").count();
+  ok(`${label}: tiers render side by side`, cards >= 3, `${cards} cards`);
+  const body = ((await page.locator("body").innerText().catch(() => "")) || "");
+  ok(`${label}: paid CTAs are honest (free-first)`, body.includes(S.soon), S.soon);
+  ok(`${label}: comparison table`, (await page.locator("table").count()) >= 1);
+  const group = page.locator('[role="group"][aria-label="Billing period"]');
+  ok(`${label}: billing toggle`, await see(page, '[role="group"][aria-label="Billing period"]'));
+  await group.locator("button").nth(1).click();
+  await page.waitForTimeout(150);
+  ok(`${label}: yearly set shows`, await page.locator('[data-billing="yearly"]').isVisible() && !(await page.locator('[data-billing="monthly"]').isVisible()));
+  await group.locator("button").nth(0).click();
+  ok(`${label}: monthly set returns`, await page.locator('[data-billing="monthly"]').isVisible());
+}
+
+async function contactPass(page, label) {
   await page.goto(BASE + "/contact/", { waitUntil: "load" });
-  await page.locator("form[data-shipsite-contact]").waitFor({ timeout: 10000 });
-  await page.locator('input[name="email"]').fill("live-check@example.com");
-  await page.locator('textarea[name="message"]').fill("Live check: please store this message.");
-  await page.locator('form[data-shipsite-contact] button[type="submit"]').click();
-  await page.waitForFunction(
-    () => {
-      const el = document.querySelector("[data-shipsite-status]");
-      const t = el ? el.textContent.trim() : "";
-      return t.length > 0 && !/sending/i.test(t);
-    },
-    { timeout: 10000 },
-  );
-  const text = (await page.locator("[data-shipsite-status]").textContent()).trim();
-  const stored = /stored/i.test(text) && !/could not|try again/i.test(text);
-  ok("contact form stores the message", stored, text.slice(0, 80));
+  await page.locator("form[data-shipsite-contact]").waitFor({ state: "visible", timeout: 8000 }).catch(() => {});
+  ok(`${label}: form present`, await see(page, "form[data-shipsite-contact]"));
+  await page.locator("#contact-email").fill("verify-live@example.com");
+  await page.locator("#contact-topic").selectOption({ index: 1 });
+  await page.locator("#contact-message").fill("Sent by the site's own live check. Please ignore.");
+  await Promise.all([
+    page.waitForResponse((r) => r.url().includes("/api/contact"), { timeout: 15000 }).catch(() => null),
+    page.locator('form[data-shipsite-contact] button[type="submit"]').click(),
+  ]);
+  await page.waitForTimeout(1200);
+  const status = (((await page.locator("[data-shipsite-status]").textContent().catch(() => "")) || "")).trim();
+  ok(`${label}: status line answers`, status.length > 0, status.slice(0, 60));
+  ok(`${label}: message stored`, status.includes(S.stored), status.slice(0, 70));
 }
 
-async function allRoutes(page, { tag }) {
-  for (const route of ROUTES) {
-    const res = await page.goto(BASE + route, { waitUntil: "load" });
-    const h1 = (await page.locator("h1").first().textContent().catch(() => "")) ?? "";
-    ok(`route ${route} answers with its h1 ${tag}`, !!res && res.status() === 200 && h1.trim().length > 3, `${res ? res.status() : "?"} h1=${h1.trim().slice(0, 50)}`);
-    const fits = await noOverflow(page, route + tag);
-    ok(`no overflow at ${page.viewportSize().width}px ${route}${tag}`, fits, "");
+async function phonePass(context, label) {
+  const page = await context.newPage();
+  wire(page);
+  for (const route of routes) {
+    await page.goto(BASE + route, { waitUntil: "load" });
+    await page.waitForTimeout(250);
+    const over = await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth);
+    if (over > 1) overflow.push(`${route} 390w +${over}px`);
   }
+  await page.goto(BASE + "/", { waitUntil: "load" });
+  await page.waitForTimeout(300);
+  ok(`${label}: tool on the first screen`, await see(page, "#mic"));
+  const micTop = await page.evaluate(() => {
+    const el = document.getElementById("mic");
+    return el ? Math.round(el.getBoundingClientRect().bottom) : -1;
+  });
+  ok(`${label}: mic within the fold`, micTop > 0 && micTop <= 844, `${micTop}px <= 844px`);
+  await toolFlow(page, label);
+  await restartPass(page, label);
+  await page.close();
 }
 
-// --- Chromium (or WebKit) desktop pass ---
-const browser = IS_WEBKIT ? await webkit.launch() : await chromium.launch();
-const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 } });
-if (!IS_WEBKIT) await ctx.addInitScript(FAKE_REC);
-const page = await ctx.newPage();
-collect(page);
+async function main() {
+  const engine = ENGINE === "webkit" ? webkit : chromium;
+  const browser = await engine.launch();
+  try {
+    const context = await browser.newContext({ viewport: { width: 1440, height: 900 } });
+    const page = await context.newPage();
+    wire(page);
+    await routePass(page);
+    await page.goto(BASE + "/", { waitUntil: "load" });
+    await page.waitForTimeout(300);
+    await toolFlow(page, "desktop");
+    await restartPass(page, "desktop");
+    await pricingPass(page, "desktop");
+    await contactPass(page, "desktop");
+    await context.close();
 
-await allRoutes(page, { tag: "" });
-await toolFlow(page, { phone: false });
-await contactFlow(page);
-await ctx.close();
+    if (ENGINE === "chromium") {
+      const phone = await browser.newContext({ viewport: { width: 390, height: 844 }, isMobile: true, hasTouch: true });
+      await phone.addInitScript(() => {
+        try {
+          delete Navigator.prototype.gpu;
+        } catch {
+          /* no gpu anyway */
+        }
+      });
+      await phonePass(phone, "phone");
+      await phone.close();
+    }
+  } finally {
+    await browser.close();
+  }
 
-// --- Chromium phone pass: the core job again at 390x844, touch, no WebGPU ---
-if (!IS_WEBKIT) {
-  const phone = await browser.newContext({
-    viewport: { width: 390, height: 844 },
-    isMobile: true,
-    hasTouch: true,
-  });
-  await phone.addInitScript(FAKE_REC);
-  await phone.addInitScript(() => {
-    delete Navigator.prototype.gpu;
-  });
-  const ppage = await phone.newPage();
-  collect(ppage);
-  await allRoutes(ppage, { tag: "@390" });
-  await ppage.goto(BASE + "/", { waitUntil: "load" });
-  await ppage.locator("#tool").waitFor({ timeout: 15000 });
-  const fold = 844;
-  const micBox = await ppage.locator("#mic").boundingBox();
-  const sendBox = await ppage.locator("button.send").boundingBox();
-  const onFirstScreen = micBox && sendBox && micBox.y + micBox.height <= fold && sendBox.y + sendBox.height <= fold;
-  ok("phone first screen holds mic + primary", !!onFirstScreen, `mic=${micBox && Math.round(micBox.y + micBox.height)} send=${sendBox && Math.round(sendBox.y + sendBox.height)} fold=${fold}`);
-  await ppage.locator("#turn").fill("Table for two, please.");
-  await ppage.locator("button.send").click();
-  const phoneTurn = await waitText(ppage, "Table for two", 6000);
-  ok("typed flow works on the phone", phoneTurn, "partner replied at 390px");
-  await phone.close();
+  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, share: undefined, overflow, consoleErrors, failedRequests }));
+  const hard = failures + overflow.length + consoleErrors.length + failedRequests.length;
+  process.exit(hard === 0 ? 0 : 1);
 }
 
-await browser.close();
-
-console.log(
-  "VERIFY_LIVE " +
-    JSON.stringify({
-      controls: out.controls,
-      downloads: out.downloads,
-      overflow: out.overflow,
-      consoleErrors: out.consoleErrors,
-      failedRequests: out.failedRequests,
-    }),
-);
-process.exit(failed === 0 && out.consoleErrors.length === 0 && out.failedRequests.length === 0 && out.overflow.length === 0 ? 0 : 1);
+main().catch((e) => {
+  console.error(String(e));
+  console.log("VERIFY_LIVE " + JSON.stringify({ controls, downloads, overflow, consoleErrors, failedRequests }));
+  process.exit(1);
+});

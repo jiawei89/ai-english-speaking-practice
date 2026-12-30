@@ -74,6 +74,19 @@ export default function ContactPage({ route, content, config }: NativeRouteProps
             <h2>{strings.contactTitle}</h2>
             <form className="ss-form" data-shipsite-contact onSubmit={submit}>
               <div className="ss-field">
+                <label htmlFor="contact-topic">{strings.contactTopic}</label>
+                <span className="ss-field-select">
+                  <select id="contact-topic" name="topic" defaultValue="">
+                    <option value="">{strings.contactTopicPlaceholder}</option>
+                    {strings.contactTopicOptions.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {opt}
+                      </option>
+                    ))}
+                  </select>
+                </span>
+              </div>
+              <div className="ss-field">
                 <label htmlFor="contact-message">{strings.contactMessage}</label>
                 <textarea id="contact-message" name="message" rows={6} required />
               </div>

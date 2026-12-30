@@ -1,7 +1,7 @@
 "use client";
 
 // The speaking-practice tool, as the approved first-screen comp draws it:
-// scene, mic and typed turn in the left column; the script — your sentences
+// scenario, mic and utterance in the left column; the script — your sentences
 // with their notes and the partner's replies — in the right panel, with the
 // session actions under it. Free practice runs entirely in this component:
 // Web Speech recognition when the browser offers it, the typed fallback when
@@ -35,6 +35,30 @@ type MicNotice = "unavailable" | "denied";
 type Phase = "arrival" | "ready" | "listening" | "thinking" | "answered";
 
 const THINKING_MS = 380;
+
+// The scenario select carries the tool spec's own option values and labels;
+// each maps onto the engine topic that plays that conversation.
+const SCENARIOS: { value: string; label: string }[] = [
+  { value: "coffee", label: "Ordering coffee" },
+  { value: "smalltalk", label: "Small talk" },
+  { value: "interview", label: "Job interview warm-up" },
+  { value: "directions", label: "Directions" },
+  { value: "doctor", label: "At the doctor" },
+];
+const SPEC_BY_TOPIC: Record<string, string> = {
+  cafe: "coffee",
+  interview: "interview",
+  doctor: "doctor",
+  weather: "smalltalk",
+  "travel-and-holidays": "directions",
+};
+const TOPIC_BY_SPEC: Record<string, TopicId> = {
+  coffee: "cafe",
+  smalltalk: "weather",
+  interview: "interview",
+  directions: "travel-and-holidays",
+  doctor: "doctor",
+};
 
 // The plain-text transcript a visitor can download: one line per turn, the
 // note under each corrected sentence. Clicking the download link is reported
@@ -75,9 +99,7 @@ export default function SpeakingPractice({
 }) {
   const [topic, setTopic] = useState<TopicId>("cafe");
   const [voice, setVoice] = useState<"on" | "off">("on");
-  const [typed, setTyped] = useState("");
-  const [spoken, setSpoken] = useState("");
-  const [typedOpen, setTypedOpen] = useState(false);
+  const [utter, setUtter] = useState("");
   const [turns, setTurns] = useState<Turn[]>([]);
   const [phase, setPhase] = useState<Phase>("arrival");
   const [interim, setInterim] = useState("");
@@ -209,7 +231,6 @@ export default function SpeakingPractice({
           { who: "partner", text: result.reply },
         ]);
         setPhase("answered");
-        setTypedOpen(false);
         speak(result.reply);
       };
       audioContext();
@@ -248,16 +269,16 @@ export default function SpeakingPractice({
       }
       if (interimText) setInterim(interimText);
       if (finalText.trim()) {
-        // The final words land in the transcript field, not auto-sent: the
+        // The final words land in the utterance field, not auto-sent: the
         // visitor checks what the mic heard, edits if needed, then sends.
         setInterim("");
-        setSpoken(finalText.trim());
+        setUtter((prev) => (prev.trim() ? `${prev.trim()} ${finalText.trim()}` : finalText.trim()));
       }
     };
     rec.onerror = (event) => {
       setNotice(event.error === "not-allowed" || event.error === "service-not-allowed" ? "denied" : "unavailable");
       setPhase("ready");
-      setTypedOpen(true);
+      document.getElementById("utter")?.focus();
     };
     rec.onend = () => {
       if (phaseRef.current === "listening") setPhase("ready");
@@ -293,7 +314,6 @@ export default function SpeakingPractice({
       // and Stop ends it, the page says plainly that transcription is
       // unavailable, and the typed pane stands ready.
       setNotice("unavailable");
-      setTypedOpen(true);
       setPhase("listening");
       return;
     }
@@ -303,7 +323,6 @@ export default function SpeakingPractice({
       setPhase("listening");
     } catch {
       setNotice("unavailable");
-      setTypedOpen(true);
       setPhase("ready");
     }
   }, [audioContext, makeRecognition, speak, stopListening, turns.length]);
@@ -314,7 +333,7 @@ export default function SpeakingPractice({
     setTurns([]);
     setPhase("arrival");
     setInterim("");
-    setSpoken("");
+    setUtter("");
     setNotice(null);
     setReportOpen(false);
     setAudioStarted(false);
@@ -326,8 +345,7 @@ export default function SpeakingPractice({
   }, []);
 
   const focusTurn = useCallback(() => {
-    setTypedOpen(true);
-    document.getElementById("turn")?.focus();
+    document.getElementById("utter")?.focus();
   }, []);
 
   // An empty turn still answers a press: the send points at the empty
@@ -336,21 +354,20 @@ export default function SpeakingPractice({
   // (aria-disabled="true", greyed by the recipe's rule for that state).
   const handleSend = useCallback(() => {
     if (phase === "thinking") return;
-    // A turn is the spoken transcript, the typed sentence, or both.
-    const text = [spoken.trim(), typed.trim()].filter(Boolean).join(" ");
+    // A turn is the utterance — typed, or the words the mic heard.
+    const text = utter.trim();
     if (!text) {
       // A press still answers: while the mic is live it ends the listening,
       // and either way it points at the input and names what is missing.
       if (phase === "listening") stopListening();
       setErrorFlash(true);
-      document.getElementById("turn")?.focus();
+      document.getElementById("utter")?.focus();
       return;
     }
     if (phase === "listening") stopListening();
     submitTurn(text, true);
-    setSpoken("");
-    setTyped("");
-  }, [spoken, typed, submitTurn, phase, stopListening]);
+    setUtter("");
+  }, [utter, submitTurn, phase, stopListening]);
 
   // Take back the last turn: the visitor's sentence and the partner's reply
   // leave the script, the turn counter rewinds, and the mic is ready again.
@@ -378,10 +395,9 @@ export default function SpeakingPractice({
   // the visitor, so the pane holds exactly what the example proves.
   const loadExample = useCallback(() => {
     setErrorFlash(false);
-    setTypedOpen(true);
     if (TOPICS.some((entry) => entry.id === exampleTopic)) setTopic(exampleTopic as TopicId);
-    setTyped(exampleSentence);
-    later(() => document.getElementById("turn")?.focus(), 80);
+    setUtter(exampleSentence);
+    later(() => document.getElementById("utter")?.focus(), 80);
   }, [exampleTopic, exampleSentence, later]);
 
   // Topic tiles and the worked example preset the tool through this event:
@@ -392,15 +408,12 @@ export default function SpeakingPractice({
       const detail = (event as CustomEvent<{ topic?: TopicId; text?: string; send?: boolean; focus?: boolean }>).detail;
       if (!detail) return;
       if (detail.topic && TOPICS.some((entry) => entry.id === detail.topic)) setTopic(detail.topic);
-      if (typeof detail.text === "string") {
-        setTyped(detail.text);
-        setTypedOpen(true);
-      }
+      if (typeof detail.text === "string") setUtter(detail.text);
       if (detail.send && detail.text?.trim()) {
         submitRef.current(detail.text, true);
-        setTyped("");
+        setUtter("");
       }
-      if (detail.focus) later(() => document.getElementById("turn")?.focus(), 80);
+      if (detail.focus) later(() => document.getElementById("utter")?.focus(), 80);
     };
     window.addEventListener("ss-speaking-preset", handler);
     return () => window.removeEventListener("ss-speaking-preset", handler);
@@ -409,10 +422,10 @@ export default function SpeakingPractice({
   const listening = phase === "listening";
   const busy = listening || phase === "thinking";
   const toolState = errorFlash ? "error" : busy ? "working" : turns.length > 0 ? "success" : "idle";
-  const session = typedOpen ? "typed" : phase === "thinking" ? "answered" : phase;
+  const session = phase === "thinking" ? "answered" : phase;
   const hasUserTurn = turns.some((turn) => turn.who === "you");
   const micLabel = listening ? strings.tool.micStop : hasUserTurn ? strings.tool.micAgain : strings.tool.micStart;
-  const hasText = Boolean((spoken.trim() || typed.trim()).trim());
+  const hasText = Boolean(utter.trim());
   const canSend = hasText && phase !== "thinking";
   const sendLabel =
     phase === "thinking"
@@ -437,7 +450,7 @@ export default function SpeakingPractice({
       id="tool"
       className="ss-tool speaking"
       data-capability="speaking-practice"
-      data-operation="speaking-practice"
+      data-operation="tool-spec"
       data-state={toolState}
       data-session={session}
       data-task-reason={errorFlash ? "empty-turn" : undefined}
@@ -453,22 +466,23 @@ export default function SpeakingPractice({
             <span className="ss-field-select">
               <select
                 id="scene"
-                data-tool-input="scene"
-                value={topic}
-                onChange={(event) => setTopic(event.target.value as TopicId)}
+                data-tool-input="scenario"
+                value={SPEC_BY_TOPIC[topic]}
+                onChange={(event) => setTopic(TOPIC_BY_SPEC[event.target.value] ?? "cafe")}
               >
-                {TOPICS.map((entry) => (
-                  <option key={entry.id} value={entry.id}>
-                    {entry.label}
+                {SCENARIOS.map((scenario) => (
+                  <option key={scenario.value} value={scenario.value}>
+                    {scenario.label}
                   </option>
                 ))}
               </select>
             </span>
           </div>
+          <div className="utter-row">
           <button
             type="button"
             id="mic"
-            className="mic"
+            className="ss-mic"
             data-recording={listening ? "true" : "false"}
             aria-pressed={listening}
             aria-label={micLabel}
@@ -484,40 +498,24 @@ export default function SpeakingPractice({
             <MicIcon />
             <span className="mic-label">{micLabel}</span>
           </button>
+          <textarea
+            id="utter"
+            data-tool-input="utterance"
+            aria-label={strings.tool.turnLabel}
+            placeholder={strings.tool.turnPlaceholder}
+            rows={3}
+            value={utter}
+            onChange={(event) => {
+              setUtter(event.target.value);
+              setErrorFlash(false);
+            }}
+          />
+          </div>
           {listening ? (
             <p className="interim" role="status" aria-live="polite">
               {interim || strings.tool.listeningHint}
             </p>
           ) : null}
-          <div className="spoken-row">
-            <label className="ss-field-label" htmlFor="spoken">
-              {strings.tool.spokenLabel}
-            </label>
-            <input
-              id="spoken"
-              type="text"
-              data-tool-input="spoken-turn"
-              placeholder={strings.tool.spokenPlaceholder}
-              value={spoken}
-              onChange={(event) => {
-                setSpoken(event.target.value);
-                setErrorFlash(false);
-              }}
-            />
-          </div>
-          <p className="or-type">
-            <a
-              href="#turn"
-              className="quiet-link"
-              data-session-toggle="typed"
-              onClick={(event) => {
-                event.preventDefault();
-                focusTurn();
-              }}
-            >
-              {strings.tool.typeInstead}
-            </a>
-          </p>
           {notice ? (
             <p className="tool-error" role="status">
               {strings.tool.errors[notice]}{" "}
@@ -526,37 +524,19 @@ export default function SpeakingPractice({
               </button>
             </p>
           ) : null}
-          <div className="typed-pane">
-            <div className="pane-head">
-              <label className="ss-field-label" htmlFor="turn">
-                {strings.tool.turnLabel}
-              </label>
-              <button type="button" className="quiet-link" data-shipsite-example onClick={loadExample}>
-                {strings.tool.exampleTry}
-              </button>
-            </div>
-            <textarea
-              id="turn"
-              data-tool-input="typed-turn"
-              placeholder={strings.tool.turnPlaceholder}
-              rows={2}
-              value={typed}
-              onChange={(event) => {
-                setTyped(event.target.value);
-                setErrorFlash(false);
-              }}
-            />
-            <div className="send-row">
-              <button
-                type="button"
-                className="ss-primary send"
-                data-jtbd-action="send-turn"
-                aria-disabled={canSend ? undefined : "true"}
-                onClick={handleSend}
-              >
-                {sendLabel}
-              </button>
-            </div>
+          <div className="send-row">
+            <button
+              type="button"
+              className="ss-primary send"
+              data-jtbd-action="send-turn"
+              aria-disabled={canSend ? undefined : "true"}
+              onClick={handleSend}
+            >
+              {sendLabel}
+            </button>
+            <button type="button" className="quiet-link" data-shipsite-example onClick={loadExample}>
+              {strings.tool.exampleTry}
+            </button>
           </div>
         </div>
         <div className="ss-script">
@@ -647,7 +627,6 @@ export default function SpeakingPractice({
             <span className="ss-field-select">
               <select
                 id="voice-replies"
-                data-tool-input="voice-replies"
                 value={voice}
                 onChange={(event) => setVoice(event.target.value as "on" | "off")}
               >
@@ -659,7 +638,7 @@ export default function SpeakingPractice({
           <p className="ss-hint">{strings.tool.turnHint}</p>
           <div className="suggest" role="group" aria-label={strings.tool.suggestAria}>
             {topicById(topic).chips.map((chip) => (
-              <button key={chip} type="button" className="quiet-link" onClick={() => submitTurn(chip)}>
+              <button key={chip} type="button" className="quiet-link" onClick={() => submitTurn(chip, true)}>
                 {chip}
               </button>
             ))}

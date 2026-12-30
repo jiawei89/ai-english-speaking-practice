@@ -1,35 +1,60 @@
 {
   "title": "Terms of Service — AI English Speaking Practice",
-  "description": "The terms that govern use of AI English Speaking Practice and its paid plans.",
+  "description": "Terms of Service for AI English Speaking Practice: data practices, commitments, and how to reach the operator.",
   "h1": "Terms of Service",
-  "heroText": "These terms cover use of the free tool and the paid plans on AI English Speaking Practice.",
+  "heroText": "This page states the terms of service for AI English Speaking Practice. Practices change only after this page is updated.",
   "ctas": [],
   "sections": [
     {
-      "id": "free-use",
-      "title": "Using the free tool",
-      "body": "The free practice is provided as it runs in your browser, with no account. You use it at your own discretion; the site makes no promise about learning outcomes."
-    },
-    {
-      "id": "paid-plans",
-      "title": "Paid plans",
-      "body": "Paid plans renew each period until cancelled. Cancelling stops the next charge and the plan runs to the end of the paid period. Cloud turns are a monthly allowance and do not roll over; refunds are covered on the [refund policy](/refund/) page."
-    },
-    {
       "id": "acceptable-use",
-      "title": "Acceptable use",
-      "body": "Do not use the tool to generate unlawful, harassing or abusive content, and do not attempt to disrupt or resell the service."
+      "title": "Acceptable Use",
+      "body": "Use the site lawfully. Only process files and content you have the right to use, do not use it to infringe anyone else's copyright or other rights, do not try to disrupt, overload or get around how the site works, and do not scrape it at volume with automated tools. Use that breaks these rules may be blocked."
+    },
+    {
+      "id": "warranty-boundary",
+      "title": "Warranty Boundary",
+      "body": "The site is provided “as is”, without warranties of any kind, express or implied, including accuracy of results, fitness for a particular purpose, or uninterrupted availability. Treat results as a starting point and check them before relying on them for anything important."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The service is provided without warranties to the extent permitted by law. The site's liability is limited to what you paid in the current billing period."
+      "body": "To the extent the law allows, the operator is not liable for any indirect, incidental or consequential loss arising from using or being unable to use the site, including loss of data or files. Keep a copy of your original files."
+    },
+    {
+      "id": "termination",
+      "title": "Termination",
+      "body": "You can stop using the site at any time. The operator may suspend or end access for use that breaks these terms, and may change or close the site or any feature of it; what happens to the remaining period of a paid plan is set out in the refund policy."
+    },
+    {
+      "id": "non-affiliation",
+      "title": "Non-Affiliation",
+      "body": "This site is an independent, unofficial reference and is not affiliated with, sponsored by, or endorsed by any product or trademark holder it describes. All trademarks belong to their respective owners."
+    },
+    {
+      "id": "terms",
+      "title": "Terms",
+      "body": "By using AI English Speaking Practice you agree to these terms. If you do not agree, please stop using the site. The basic tool is free to use; use beyond the free allowance needs an account, and the price, renewal, cancellation and refund of a paid plan are as stated on the pricing page and in the refund policy."
+    },
+    {
+      "id": "your-content",
+      "title": "Your Content",
+      "body": "Files, text and settings you provide stay yours. The site uses them only to do the processing you asked for, and processing that runs in your browser does not send your content to the operator. You are responsible for the content you provide and for how you use the results."
+    },
+    {
+      "id": "intellectual-property",
+      "title": "Intellectual Property",
+      "body": "The site's text, design, code and images belong to the operator of AI English Speaking Practice or its licensors. You may use the results you create with the site's tools for personal or commercial purposes; you may not copy or resell the site itself without permission."
+    },
+    {
+      "id": "changes-to-these-terms",
+      "title": "Changes To These Terms",
+      "body": "These terms may change as the site changes. The updated terms are published on this page and apply from then on; continuing to use the site after an update means you accept them."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service — AI English Speaking Practice",
-    "url": "https://speakingpractice.site/terms/"
+    "name": "Terms of Service",
+    "dateModified": "2026-12-30"
   }
 }

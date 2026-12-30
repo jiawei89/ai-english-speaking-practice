@@ -8,6 +8,7 @@
   --on-accent: #ffffff;
   --text-muted: color-mix(in srgb, var(--text) 76%, var(--background));
   --radius-control: var(--radius);
+  --radius-panel: var(--radius);
   --footer-ground: var(--surface-alt);
 }
 
@@ -32,6 +33,18 @@ body {
   font-family: "Public Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
+/* The engine's fix marking (TurnSheet's MarkedSentence): the words being
+   corrected stand out quietly in the site's own highlight, never in the
+   browser's default yellow. */
+.sentence mark,
+.ss-sample mark {
+  background: color-mix(in srgb, var(--accent, #1e5a4c) 16%, var(--background));
+  color: var(--text);
+  border-radius: 3px;
+  padding: 0 2px;
+  box-decoration-break: clone;
+}
+
 .ss-sr {
   position: absolute;
   width: 1px;
@@ -44,7 +57,7 @@ body {
   border: 0;
 }
 
-.skip-link {
+.ss-skip {
   position: absolute;
   left: 16px;
   top: -48px;
@@ -59,7 +72,7 @@ body {
   text-decoration: none;
   transition: top 0.15s ease;
 }
-.skip-link:focus-visible {
+.ss-skip:focus-visible {
   top: 12px;
 }
 
@@ -184,6 +197,19 @@ body {
   margin-right: auto;
   padding-inline: 0;
 }
+/* Sections the site composes inside its own wrappers keep one content edge:
+   the wrap already sits on the kit's feature line, so a nested ss-lines grid
+   must not re-inset its tracks by the gutter again; one track, and the
+   container fills the wrap, so header, cards, table and footer share the
+   same pair of edges. */
+.ss-wrap .ss-section.ss-lines {
+  grid-template-columns: minmax(0, 1fr);
+}
+.ss-wrap .ss-section.ss-lines > .ss-container {
+  grid-column: 1;
+  inline-size: 100%;
+  margin-inline: 0;
+}
 main {
   display: block;
 }
@@ -230,15 +256,15 @@ main {
 
 /* ---- hero ------------------------------------------------------------ */
 
-/* The hero: the full-bleed evergreen field the approved comp draws —
-   h1, tool and intro sit on it in that order. */
+/* The hero: the pale page ground the approved comp draws — h1, then the tool. */
 .ss-hero {
-  background: var(--accent);
-  padding: 36px 0 52px;
+  padding: 16px max(16px, 4vw) 8px;
+  text-align: center;
 }
 .ss-hero .ss-display {
-  color: #ffffff;
-  font-size: clamp(30px, 3.4vw, 44px);
+  color: var(--text);
+  font-size: clamp(26px, 3.4vw, 38px);
+  margin-bottom: 16px;
 }
 .ss-hero .ss-hero-intro {
   margin: 22px 0 0;
@@ -248,31 +274,31 @@ main {
   margin: 0;
   font-size: 16px;
   line-height: 1.65;
-  color: rgba(255, 255, 255, 0.92);
+  color: var(--text-soft);
 }
 .ss-hero .ss-cta-row {
   margin-top: 18px;
 }
 .ss-hero .ss-cta-row .ss-btn {
-  background: #ffffff;
-  color: var(--accent-deep);
-  border: 2px solid #ffffff;
+  background: var(--accent);
+  color: var(--on-accent);
+  border: 2px solid var(--accent);
 }
 .ss-hero .ss-cta-row .ss-btn:hover {
-  background: #e9e2d2;
-  border-color: #e9e2d2;
+  background: var(--accent-deep);
+  border-color: var(--accent-deep);
 }
 .ss-hero .ss-cta-row .ss-btn:active {
-  background: #ddd4bf;
+  background: var(--accent-deep);
 }
 .ss-hero .ss-cta-row .ss-btn--quiet {
-  background: transparent;
-  color: #ffffff;
-  border-color: rgba(255, 255, 255, 0.75);
+  background: var(--surface);
+  color: var(--accent-deep);
+  border-color: var(--line);
 }
 .ss-hero .ss-cta-row .ss-btn--quiet:hover {
-  background: rgba(255, 255, 255, 0.14);
-  border-color: #ffffff;
+  background: var(--surface-alt, var(--surface));
+  border-color: var(--accent);
 }
 .ss-srh1 {
   margin: 0 0 8px;
@@ -399,7 +425,7 @@ main {
 .ss-menu-btn:focus-visible,
 .ss-tile:focus-visible,
 .ss-nav a:focus-visible,
-.skip-link:focus-visible {
+.ss-skip:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
@@ -426,7 +452,8 @@ main {
   border-color: var(--text-soft);
 }
 .ss-btn:active {
-  background: #ddd4bf;
+  background: color-mix(in srgb, var(--accent) 12%, var(--surface-alt));
+  border-color: var(--accent);
 }
 .ss-btn:focus-visible {
   outline: 2px solid var(--accent);
@@ -467,9 +494,7 @@ main {
   color: var(--accent);
   margin-bottom: 6px;
 }
-.ss-steps .ss-step-n::before {
-  content: counter(step) ". ";
-}
+/* The markup numbers each step plainly ("1"); no counter prefix on top. */
 .ss-steps h3 {
   margin: 0 0 6px;
   font-size: 16.5px;
@@ -911,7 +936,7 @@ main {
 }
 
 /* ---- Tool loop, home extras, pricing cards (missing classes, added this build) ---- */
-.ss-tool{position:relative;text-align:left;max-width:920px;margin-inline:auto;width:100%;background:var(--surface);border-radius:var(--radius-panel);padding:22px}
+.ss-tool{position:relative;text-align:left;max-width:920px;margin-inline:auto;width:100%;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius-panel);padding:22px}
 .ss-tool-body{display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:2px}
 .ss-tool-main{display:flex;flex-direction:column;gap:14px}
 .ss-script{display:flex;flex-direction:column;min-width:0}
@@ -936,7 +961,7 @@ main {
 .ss-soon-note{margin:0;font-size:14.5px;color:var(--text-soft)}
 .ss-primary.ss-primary--quiet,.ss-body a.ss-primary--quiet{background:var(--surface);border:1.5px solid var(--line);color:var(--text);display:inline-flex;align-items:center;justify-content:center}
 .ss-primary.ss-primary--quiet:hover,.ss-body a.ss-primary--quiet:hover{background:var(--surface-alt);border-color:var(--text);color:var(--text)}
-.ss-primary.ss-primary--quiet:active,.ss-body a.ss-primary--quiet:active{background:#DDD6C4;color:var(--text)}
+.ss-primary.ss-primary--quiet:active,.ss-body a.ss-primary--quiet:active{background:var(--surface-alt);color:var(--text)}
 
 /* ---- Contact: the form is the first body block, guidance beside it ---- */
 [hidden]{display:none !important}
@@ -957,8 +982,30 @@ main {
 .ss-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:stretch}
 @media (max-width:980px){.ss-cards{grid-template-columns:1fr}}
 .ss-cards .ss-primary,.ss-cards .ss-primary--quiet{margin-top:auto}
-#mic,.mic{display:flex;align-items:center;justify-content:center;text-align:center;width:100%;max-width:280px;height:auto;min-height:52px;border-radius:var(--radius);flex-direction:row;gap:10px;padding:0 18px;margin-inline:auto;cursor:pointer}
-.mic-label{font-weight:700;font-size:15px}
+
+/* The billing switch keeps both paid sets in the markup and shows one. */
+.ss-plan-set{display:contents}
+.ss-plan-set[hidden]{display:none}
+
+/* The recommended card's band carries the deep green. Scoped to the card:
+   the kit's section-level .ss-band (a full-bleed tone-step band) must keep
+   its own look, not this card header's accent and pulled-out margins. */
+.ss-card > .ss-band{display:flex;align-items:center;justify-content:space-between;gap:12px;background:var(--accent);color:var(--on-accent);border-radius:calc(var(--radius-panel) - 2px) calc(var(--radius-panel) - 2px) 0 0;margin:-24px -24px 0;padding:14px 24px}
+.ss-badge{font-size:13px;font-weight:700;background:rgba(255,255,255,.16);color:var(--on-accent);padding:4px 12px;border-radius:999px;white-space:nowrap}
+.ss-feats{margin:0;padding:0;list-style:none;display:grid;gap:8px;color:var(--text-soft);font-size:15.5px}
+
+/* The comparison table: real table lines, the recommended column tinted. */
+.ss-compare{width:100%;border-collapse:collapse;font-size:15.5px}
+.ss-compare caption{text-align:left;font-weight:600;padding:0 0 10px;color:var(--text)}
+.ss-compare th,.ss-compare td{border:1px solid var(--line);padding:10px 14px;text-align:left;vertical-align:top}
+.ss-compare thead th{background:var(--surface-alt);font-weight:700}
+.ss-compare tbody th[scope=row]{font-weight:600;background:var(--surface-alt);width:38%}
+.ss-compare .col-featured{background:#E7F0EC}
+.ss-compare thead .col-featured{background:#D8E7E1}
+.ss-table-note{margin:10px 0 0;font-size:13.5px;color:var(--text-soft)}
+.utter-row{display:flex;gap:10px;flex-wrap:wrap;align-items:flex-start}
+.utter-row .ss-mic{flex:0 0 auto;padding:0 18px}
+.mic-label{font-weight:700}
 .mic-hint{margin:0 0 6px}
 .bars{display:none;align-items:flex-end;gap:3px;height:18px}
 .bars i{width:3px;border-radius:2px;background:currentColor;height:8px;animation:ss-bar 1.1s ease-in-out infinite}
@@ -967,18 +1014,28 @@ main {
 .bars i:nth-child(4){height:10px;animation-delay:.36s}
 .bars i:nth-child(5){height:14px;animation-delay:.48s}
 @keyframes ss-bar{0%,100%{transform:scaleY(.45)}50%{transform:scaleY(1)}}
-.mic[data-recording="true"] .bars{display:flex}
+.ss-mic[data-recording="true"]{background:var(--accent);color:var(--on-accent)}
+.ss-mic[data-recording="true"] .bars{display:flex}
 .ss-pair{display:inline-flex;align-items:center;gap:9px}
 .ss-pair--stack{display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.ss-field-label{font-size:15px;color:var(--text-soft)}
+.ss-field-label{display:block;font-size:14px;font-weight:600;color:var(--text)}
 .typed-pane{display:flex;flex-direction:column;gap:9px}
-.ss-tool textarea{width:100%;resize:vertical}
+.ss-tool textarea{width:100%;resize:vertical;min-height:88px}
 .send-row{display:flex;gap:14px;align-items:center}
 .send-row .ss-primary,.send-row .ss-secondary{width:100%}
 .quiet-link{display:inline-flex;align-items:center;min-height:24px;color:var(--accent);font:inherit;font-weight:600;text-decoration:underline;text-underline-offset:3px;background:none;border:0;padding:0;cursor:pointer}
 .quiet-link:hover{color:var(--accent-deep)}
 .quiet-link:focus-visible{outline:2px solid var(--marker);outline-offset:2px}
-.turns{display:flex;flex-direction:column}
+.turns{display:flex;flex-direction:column;max-height:clamp(200px,38vh,380px);overflow-y:auto;scrollbar-width:thin;scrollbar-color:var(--line) transparent}
+.turn+.turn{margin-top:12px}
+.turn .who{font-size:12px;font-weight:700;color:var(--accent)}
+.turn--ai .who{color:var(--text-soft)}
+.turn-text{margin:4px 0 0;font-size:16px;line-height:1.5;color:var(--text)}
+.note{margin:6px 0 0;padding-left:10px;border-left:2px solid var(--annotation);color:var(--text-soft);font-size:13px;line-height:1.45}
+.suggest{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;padding:0;list-style:none}
+.suggest button{min-height:36px;padding:6px 12px;border-radius:var(--radius-control);background:var(--surface);border:1.5px solid var(--line);color:var(--accent);font:inherit;font-size:14px;cursor:pointer}
+.suggest button:hover{border-color:var(--accent);background:var(--surface-alt)}
+.suggest button:focus-visible{outline:3px solid var(--annotation);outline-offset:1px}
 .instruction{color:var(--text-soft);margin:0}
 .interim{font-style:italic;color:var(--text-soft);margin:4px 0 0}
 .tool-error{margin:0;background:var(--marker-wash);color:var(--text);border-radius:var(--radius);padding:10px 12px;font-size:14.5px;font-weight:600}
