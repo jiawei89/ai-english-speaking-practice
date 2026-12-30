@@ -957,7 +957,7 @@ main {
 }
 
 /* ---- Tool loop, home extras, pricing cards (missing classes, added this build) ---- */
-.ss-tool{position:relative;text-align:left;max-width:920px;margin-inline:auto;width:100%;background:var(--surface);border:2px solid var(--accent);border-radius:var(--radius-panel);padding:22px}
+.ss-tool{position:relative;text-align:left;max-width:920px;margin-inline:auto;width:100%;background:var(--surface,#fff);color:var(--text);border:2px solid var(--accent);border-radius:var(--radius-panel);padding:22px}
 .ss-tool-body{display:grid;grid-template-columns:340px 1fr;gap:28px;margin-top:2px}
 .ss-tool-main{display:flex;flex-direction:column;gap:14px}
 .ss-script{display:flex;flex-direction:column;min-width:0}
