@@ -965,13 +965,13 @@
     }
   ],
   "footerNote": "AI English Speaking Practice is an independent site run by its owner, and is not affiliated with any language-learning app named on it. Free practice runs on your own device; paid plans add cloud replies and feedback.",
+  "attribution": false,
   "freeFirstLaunch": {
     "reason": "accounts_missing",
     "deferred": [
       "google_sign_in"
     ]
   },
-  "attribution": false,
   "analyticsTags": {
     "ga4": "G-CZG0B27YT2",
     "clarity": "zz1asgynyt",

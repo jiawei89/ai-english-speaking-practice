@@ -864,8 +864,12 @@ main {
      three button looks (primary accent fill, white secondary, quiet), so the
      disabled primary must not add a fourth (beige) fill. Ink on white keeps
      the >=4.5:1 readable contrast the coming-soon state promises. */
-  background: var(--surface);
-  border-color: var(--line);
+  /* The recipe layer resets .ss-primary's border to 0, so border-color alone
+     leaves this state border-less and white-on-white: paint a muted fill and
+     a full border so it still reads as a button (390px send-button finding,
+     2026-12-30). */
+  background: color-mix(in srgb, var(--line) 40%, var(--surface));
+  border: 2px solid var(--line);
   color: var(--text-soft);
   cursor: not-allowed;
 }
