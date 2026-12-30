@@ -58,8 +58,14 @@ body {
 }
 
 .ss-skip {
-  position: absolute;
-  left: 16px;
+  /* Resting spot on the page's one content edge (invisible until focus):
+     its text starts exactly where the header row, sections and footer
+     start, so the header's box shares the site's edge instead of sitting
+     86px left of it. */
+  left: max(
+    var(--ss-gutter),
+    calc((100% - min(var(--ss-feature), 100% - 2 * var(--ss-gutter))) / 2) - 18px
+  );
   top: -48px;
   z-index: 60;
   background: var(--surface);
@@ -140,7 +146,17 @@ body {
   padding: 0 18px;
   font-size: 14.5px;
 }
+.ss-menu-btn .ss-sr {
+  /* Park the clipped label at the button's edge: its nowrap text range
+     must not poke past the screen edge at 390px. */
+  left: 0;
+  top: 0;
+}
+
 .ss-menu-btn {
+  /* Contains the clipped sr-only label: its nowrap text must measure
+     inside the button, not a hair past the screen edge at 390px. */
+  position: relative;
   display: none;
   align-items: center;
   justify-content: center;
