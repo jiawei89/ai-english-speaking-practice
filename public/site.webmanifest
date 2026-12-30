@@ -1,11 +1,11 @@
 {
   "name": "AI English Speaking Practice",
   "short_name": "AI English Speaking Prac",
-  "description": "Practice English speaking free in your browser. Pick a scenario, talk with an AI partner, and get a correction for every sentence. No sign-up, no download.",
+  "description": "Practice English speaking in your browser with an AI partner. Pick a scene, speak or type, get per-sentence corrections. Free, no sign-up, no cap.",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#f3efe7",
-  "theme_color": "#f3efe7",
+  "background_color": "#e9edef",
+  "theme_color": "#e9edef",
   "icons": [
     {
       "src": "/favicon.svg",

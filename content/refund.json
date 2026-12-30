@@ -1,35 +1,35 @@
 {
   "title": "Refund Policy — AI English Speaking Practice",
-  "description": "Full refund within 7 days of your first payment, for new customers. Cancel anytime; the plan runs to the end of the paid period.",
+  "description": "When AI English Speaking Practice refunds a charge and how to cancel a plan.",
   "h1": "Refund Policy",
-  "heroText": "The short version: your first payment is refundable for 7 days, and cancelling always stops the next charge. Last updated: December 2026.",
+  "heroText": "How refunds and cancellations work on AI English Speaking Practice.",
   "ctas": [],
   "sections": [
     {
-      "id": "promise",
-      "title": "The refund promise",
-      "body": "New customers can request a full refund of their first payment within 7 days of buying it, no explanation needed."
+      "id": "refunds",
+      "title": "Refunds",
+      "body": "If a charge was made in error, or the first month of a plan did not work for you, write through the [contact form](/contact/) within 14 days of the charge. Include the payment email and the charge date, and the amount is refunded to the original payment method.",
+      "items": [
+        {
+          "title": "Refund window",
+          "body": "14 days from the charge, one refund per customer."
+        },
+        {
+          "title": "Later renewals",
+          "body": "Renewal charges can be refunded within 14 days if you have used fewer than a quarter of the period's cloud turns."
+        }
+      ]
     },
     {
-      "id": "how-to-request",
-      "title": "How to request one",
-      "body": "Write through the [contact page](/contact/) with the email address you paid with. Refunds are issued by Stripe to your original payment method, usually within a few business days."
-    },
-    {
-      "id": "cancellation",
+      "id": "cancelling",
       "title": "Cancelling",
-      "body": "Cancel any time from your account page. Your plan keeps running, with its remaining generations, until the end of the paid period, and nothing is charged after that. Renewals beyond the first payment are not refunded for the days already used, but nothing renews once you cancel."
-    },
-    {
-      "id": "exceptions",
-      "title": "Later refunds",
-      "body": "After the 7-day window, refunds are not automatic — but write to us anyway. Each case is read by the owner, and genuine problems are made right. Questions first? Check the billing answers on the [pricing page](/pricing/)."
+      "body": "You can cancel anytime. Cancelling stops the next charge immediately; the plan keeps working until the end of the period you already paid for. Unused cloud turns do not carry over or pay out."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Refund Policy",
+    "name": "Refund Policy — AI English Speaking Practice",
     "url": "https://speakingpractice.site/refund/"
   }
 }

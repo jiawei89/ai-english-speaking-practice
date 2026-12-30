@@ -1,50 +1,35 @@
 {
   "title": "Terms of Service — AI English Speaking Practice",
-  "description": "The terms that govern your use of speakingpractice.site and its paid plan, in plain language.",
+  "description": "The terms that govern use of AI English Speaking Practice and its paid plans.",
   "h1": "Terms of Service",
-  "heroText": "These terms govern speakingpractice.site. By using the site you accept them. Last updated: December 2026.",
+  "heroText": "These terms cover use of the free tool and the paid plans on AI English Speaking Practice.",
   "ctas": [],
   "sections": [
     {
-      "id": "the-service",
-      "title": "The service",
-      "body": "The site offers English conversation practice with an AI partner: sentence-level feedback on the free path, and cloud replies and feedback on the paid plan. Feedback is generated automatically and is practice help, not a language qualification or professional advice.",
-      "steps": [
-        {
-          "title": "Free use",
-          "body": "The free path runs on your device. It is offered as-is, with no guarantee of availability on every browser or device."
-        },
-        {
-          "title": "Paid use",
-          "body": "Pro renews at $12 a month (or $99 a year) until you cancel. The $4.99 first month applies to new customers only. Cancel any time from your account page; your plan runs to the end of the paid period. Refunds follow the [refund policy](/refund/)."
-        }
-      ]
+      "id": "free-use",
+      "title": "Using the free tool",
+      "body": "The free practice is provided as it runs in your browser, with no account. You use it at your own discretion; the site makes no promise about learning outcomes."
+    },
+    {
+      "id": "paid-plans",
+      "title": "Paid plans",
+      "body": "Paid plans renew each period until cancelled. Cancelling stops the next charge and the plan runs to the end of the paid period. Cloud turns are a monthly allowance and do not roll over; refunds are covered on the [refund policy](/refund/) page."
     },
     {
       "id": "acceptable-use",
       "title": "Acceptable use",
-      "body": "Do not abuse the service: no automated scraping, no reselling access, no attempts to disrupt the site or exceed your plan's limits."
-    },
-    {
-      "id": "no-affiliation",
-      "title": "Independence",
-      "body": "This site is independent, run by its owner, with no affiliation, sponsorship or endorsement from any language-learning app named anywhere on the site. Product names belong to their owners."
+      "body": "Do not use the tool to generate unlawful, harassing or abusive content, and do not attempt to disrupt or resell the service."
     },
     {
       "id": "liability",
       "title": "Liability",
-      "body": "The site is provided as-is, without warranties. To the extent the law allows, the owner's liability is limited to what you paid in the current billing period."
-    },
-    {
-      "id": "changes",
-      "title": "Changes",
-      "body": "These terms or the plans may change; material changes to a paid plan are announced before they take effect, and you can cancel to avoid them."
+      "body": "The service is provided without warranties to the extent permitted by law. The site's liability is limited to what you paid in the current billing period."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Terms of Service",
+    "name": "Terms of Service — AI English Speaking Practice",
     "url": "https://speakingpractice.site/terms/"
   }
 }

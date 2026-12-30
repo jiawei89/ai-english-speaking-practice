@@ -1,63 +1,53 @@
 {
   "title": "Contact — AI English Speaking Practice",
-  "description": "Write to the site's owner about a wrong result, a billing question, a privacy request or a missing feature. A real person reads every message.",
+  "description": "Write to AI English Speaking Practice about a result that looks wrong, a missing feature, a billing question or a privacy request.",
   "h1": "Contact",
-  "heroText": "The site is run by its owner, who reads every message and usually replies within a few days. Write in English or your own language — either works.",
+  "heroText": "The message form below reaches the site's owner directly. It is read by a person, and most messages get a reply within a few days.",
   "ctas": [
     {
-      "label": "Back to the practice tool",
-      "href": "/",
-      "primary": false
+      "label": "Write through the form",
+      "href": "/contact/",
+      "primary": true
     }
   ],
   "sections": [
     {
       "id": "what-to-write",
-      "title": "What to write about",
-      "body": "One subject per message, with the details listed here, gets the fastest answer.",
+      "title": "What people write about",
+      "body": "Pick the kind of message closest to yours, and include what it asks for so it can be acted on.",
       "items": [
         {
-          "title": "A result that looked wrong",
-          "body": "Include the sentence you spoke or typed and what you expected the correction or reply to say instead. That is enough to reproduce it."
-        },
-        {
-          "title": "A billing or refund question",
-          "body": "Include the email address you paid with. Refund terms live on the [refund policy page](/refund/); the [pricing page](/pricing/) lists every plan and price."
-        },
-        {
-          "title": "Privacy or deletion",
-          "body": "Say what you want deleted and the email you paid with. The free path keeps nothing about you to delete."
+          "title": "A result that looks wrong",
+          "body": "Tell us what you said or typed, what the tool returned, and what you expected instead. With those three things the correction can be checked and fixed."
         },
         {
           "title": "A missing feature",
-          "body": "Tell what you tried to do and where you got stuck. Feature requests go straight into the owner's list."
+          "body": "Say what you tried to do and where you got stuck. Requests from real practice sessions shape what gets built next."
+        },
+        {
+          "title": "A billing question",
+          "body": "Include the email address you paid with and the date of the charge, plus the plan if you know it. Cancelling and refunds are described on the [refund policy](/refund/) page."
+        },
+        {
+          "title": "A privacy or deletion request",
+          "body": "Say what you want deleted and the account or payment email it belongs to. The [privacy policy](/privacy/) explains what the site stores."
         }
       ]
     },
     {
-      "id": "cannot-help",
+      "id": "limits",
       "title": "What this site cannot help with",
-      "body": "Each of these is outside what the site does, whatever the message asks:",
+      "body": "AI English Speaking Practice is an independent site run by its owner, so the scope is narrow by design.",
       "items": [
         {
-          "title": "Certificates or test scores",
-          "body": "The site gives practice feedback, not a recognised English qualification or an exam score."
+          "title": "No tutoring or lessons",
+          "body": "The tool gives feedback on what you say; it does not provide a teacher, homework help or a certificate. To see what it does give, try the [free practice](/)."
         },
         {
-          "title": "Visa or immigration advice",
-          "body": "No advice on applications, interviews with authorities or legal matters."
-        },
-        {
-          "title": "Phone or video calls",
-          "body": "There is no number to call and no way to meet live; the message form on this page is the way in."
+          "title": "No account recovery for other services",
+          "body": "Questions about a different app or site cannot be answered here."
         }
       ]
     }
-  ],
-  "schema": {
-    "@context": "https://schema.org",
-    "@type": "WebPage",
-    "name": "Contact — AI English Speaking Practice",
-    "url": "https://speakingpractice.site/contact/"
-  }
+  ]
 }

@@ -1,264 +1,230 @@
 {
-  "title": "AI English Speaking Practice | Free, No Sign-Up, In Your Browser",
-  "description": "Free AI English speaking practice right in your browser: talk with an AI partner, get grammar, vocabulary and pronunciation feedback after every turn. No sign-up, no download.",
+  "title": "AI English Speaking Practice – Free, No Sign-Up, In Your Browser",
+  "description": "Practise speaking English with an AI partner, free and with no sign-up required. Speak or type in your browser and get a correction on every sentence you say.",
   "h1": "AI English Speaking Practice",
-  "heroText": "Speak with an AI conversation partner right on this page. It listens to your spoken English, replies out loud, and points out your grammar, vocabulary and pronunciation mistakes after each turn. It is free to start, needs no sign up and no download required — your browser transcribes your voice and this site never receives your audio, so you can begin your first conversation practice session right now.",
+  "heroText": "Speak English with an AI conversation partner right on this page. Pick a scenario, talk through it at your own pace, and get a grammar, vocabulary or pronunciation note on every sentence. The free practice runs in your browser, so you can repeat a scene as many times as you like — no sign up required.",
   "ctas": [
     {
-      "label": "Start speaking now",
+      "label": "Start practising free",
       "href": "/",
       "primary": true
     },
     {
-      "label": "See what the paid plan adds",
+      "label": "See what Plus adds",
       "href": "/pricing/",
       "primary": false
     }
   ],
   "sections": [
     {
-      "id": "sentence-feedback",
-      "title": "Sentence-level feedback after every turn",
-      "body": "Most tools answer you and move on. This one stops after each of your turns and tells you what to fix before the conversation continues.",
-      "items": [
-        {
-          "title": "Grammar corrections",
-          "body": "Each sentence you say is checked, and a clearer way to say it is shown next to your original words, so you see the fix in your own context."
-        },
-        {
-          "title": "Vocabulary upgrades",
-          "body": "Repeated or flat word choices get a more natural replacement you can try in your very next turn."
-        },
-        {
-          "title": "Pronunciation notes",
-          "body": "Words the transcription struggled to recognise are flagged, which usually means your pronunciation of them was unclear."
-        },
-        {
-          "title": "A feedback report at the end",
-          "body": "When you finish a session you get a short feedback report of the mistakes worth working on, not a wall of everything you said."
-        },
-        {
-          "title": "Retry or switch freely",
-          "body": "Keep the conversation practice going as long as you like: retry the same turn, restart the scene, or move to a different one."
-        },
-        {
-          "title": "Nobody watching",
-          "body": "No one is listening and no one is judging, which is exactly what makes daily speaking practice stick."
-        }
-      ],
-      "table": {
-        "caption": "A corrected turn, produced by the tool on this page",
-        "columns": [
-          "Turn",
-          "What appeared"
-        ],
-        "rows": [
-          {
-            "cells": [
-              "You said",
-              "Yesterday I go to the interview and they ask me why I leave my old job."
-            ],
-            "status": "working",
-            "recordKey": "home-example-turn-1",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://speakingpractice.site/"
-          },
-          {
-            "cells": [
-              "Correction",
-              "\"I go to the\" → \"I went to the\" — \"Yesterday\" puts the action in the past; \"they ask me why\" → \"they asked me why\"; \"I leave my old\" → \"I left my old\"."
-            ],
-            "status": "working",
-            "recordKey": "home-example-turn-2",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://speakingpractice.site/"
-          },
-          {
-            "cells": [
-              "Partner",
-              "That's a solid answer. Can you describe a challenge you solved at work?"
-            ],
-            "status": "working",
-            "recordKey": "home-example-turn-3",
-            "evidenceRefs": [
-              "ev_043"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://speakingpractice.site/"
-          }
-        ],
-        "lastCheckedAt": "2026-12-29"
-      }
-    },
-    {
       "id": "how-it-works",
-      "title": "How a session works",
-      "body": "Four steps, no setup, and your first conversation can start in under a minute.",
+      "title": "How it works",
+      "body": "Three steps stand between landing here and your first corrected conversation. Each turn of the dialogue gets its own note, so you always know what to fix before you try the sentence again.",
       "steps": [
         {
-          "title": "Choose a scene",
-          "body": "Pick the situation you want to rehearse: a job interview, ordering food, a doctor's visit, small talk with a colleague, or an exam-style question. The AI partner plays the other person and asks realistic follow-up questions instead of waiting for prompts."
+          "title": "Pick a scenario",
+          "body": "Choose one of the role play scenarios — ordering coffee, a small-talk chat, a job interview warm-up. Each one sets the situation and who the AI partner is playing."
         },
         {
-          "title": "Speak into your microphone",
-          "body": "Press talk and answer out loud, in full sentences. Your browser's speech recognition turns what you say into text on the page. You can also type instead when speaking is not an option, so a noisy room never blocks your practice."
+          "title": "Speak or type",
+          "body": "Answer out loud through your microphone, or type if you are somewhere you cannot talk. Your spoken words are transcribed on your own device, and nothing is uploaded."
         },
         {
-          "title": "Read the correction",
-          "body": "Before the partner replies, your sentence appears with its grammar corrections and vocabulary upgrades side by side. Fix it in your head, then hear the partner's answer read aloud."
-        },
-        {
-          "title": "Get your end-of-session report",
-          "body": "Finish whenever you like and receive a short feedback report: the few mistakes that came back more than once, and what to work on in your next session."
+          "title": "Get a correction every sentence",
+          "body": "The partner replies in character and adds a short note on your sentence: a grammar fix, a better word choice, or a pronunciation tip. Try the line again, or move the conversation on."
         }
       ]
     },
     {
-      "id": "scenes",
-      "title": "Rehearse the situations you actually face",
-      "body": "Each scene plays the other person in that situation, so the questions you hear are the ones you will get in real life.",
+      "id": "what-feedback-covers",
+      "title": "Feedback on every sentence",
+      "body": "Each sentence you say gets one focused note rather than a wall of corrections. The note picks the thing that matters most in that sentence:",
       "items": [
         {
-          "title": "Job interviews",
-          "body": "Answer why-you-left and tell-me-about-a-challenge questions, and hear how your answers sound before the real panel asks them."
+          "title": "Grammar",
+          "body": "The wrong tense, a missing article, a word order that a native speaker would not use — shown with the corrected version next to yours."
         },
         {
-          "title": "Exam-style questions",
-          "body": "Practise giving structured, longer spoken answers to opinion and describe-style prompts under exam conditions."
+          "title": "Vocabulary",
+          "body": "A more natural or more precise word for what you were trying to say, in the context of the sentence you actually said."
         },
         {
-          "title": "Everyday conversation",
-          "body": "Ordering food, a doctor's visit, small talk with a colleague: short, useful exchanges where hesitation costs you the most."
-        },
-        {
-          "title": "Work communication",
-          "body": "Status updates, disagreements and meetings, rehearsed in English so the real meeting is not your first attempt."
+          "title": "Pronunciation",
+          "body": "A hint on the sound or stress that made a word hard to understand, so you can rehearse the word before the next turn."
         }
       ]
     },
     {
-      "id": "private",
-      "title": "Your voice stays on your device",
-      "body": "The free practice runs entirely in your browser: the page transcribes your speech with your browser's own speech recognition, so your audio is never sent to or stored on this site. When you use the paid plan, the text of what you said is sent to the site's server so a stronger cloud model can write the reply and the feedback — audio still never leaves your device.",
-      "image": {
-        "src": "/images/learner-speaking-laptop.png",
-        "alt": "A learner speaking English aloud while practising on a laptop",
-        "credit": "RDNE Stock project via Pexels",
-        "sourceUrl": "https://www.pexels.com/photo/female-vlogger-recording-herself-4910946/"
-      }
-    },
-    {
-      "id": "free-tier",
-      "title": "How this compares with the apps you may have tried",
-      "body": "Most [AI language learning apps](https://talkpal.ai/pricing/) gate the first session behind an account, a daily minute limit, or an installation. Here is what the free tiers of the best-known ones give you, checked on 25 December 2026, against what this page gives you before anything at all.",
+      "id": "scenarios",
+      "title": "Scenarios you can repeat all day",
+      "body": "The daily conversation topics cover the situations an English learner actually walks into, and each works as many runs as you want. Practising the same scene five times is normal here — nobody is listening except you.",
       "items": [
         {
-          "title": "Speak or type, your choice",
-          "body": "Voice is the point, but life happens. When you cannot speak aloud, type the sentence and the same turn-by-turn feedback follows the written words."
+          "title": "Role play scenarios",
+          "body": "Play the customer, the interviewee or the new colleague while the AI partner plays the other side, and change your answers each round."
         },
         {
-          "title": "English only, on purpose",
-          "body": "This site does one language, for adult learners, and does not split its practice across twenty languages — which is why the corrections can stay specific to the mistakes English learners actually make."
+          "title": "Everyday exchanges",
+          "body": "Small talk, directions, shopping, appointments — the short conversations that make up most real spoken English."
+        },
+        {
+          "title": "Interview preparation",
+          "body": "Rehearse introducing yourself and answering common questions until the answers come out smoothly."
+        }
+      ]
+    },
+    {
+      "id": "who-it-is-for",
+      "title": "Who this is for",
+      "body": "Built for adults who are learning English on their own and want speaking practice that costs nothing and never judges.",
+      "items": [
+        {
+          "title": "Self-taught learners",
+          "body": "You have done the courses and read the grammar books; this is where the speaking happens."
+        },
+        {
+          "title": "Pre-decision rehearsers",
+          "body": "You have an interview, a move or a trip coming up, and you want the words ready before the real conversation."
+        },
+        {
+          "title": "Repeat-until-confident practisers",
+          "body": "You want to say the same sentence ten times until it feels easy. The free tier has no daily count and no account."
+        }
+      ]
+    },
+    {
+      "id": "compare-free-tools",
+      "title": "Free AI English speaking practice compared",
+      "body": "Other tools give you a taste of AI conversation practice and then stop you at a daily limit or a sign-up wall. Here is how their free tiers stood when we checked them, on 30 December 2026:",
+      "items": [
+        {
+          "title": "What that means for you",
+          "body": "On this site the whole scenario loop is the free tier: pick a scene, speak, get corrected, repeat. The competitors' stronger AI replies sit behind subscriptions, and so does the optional cloud upgrade here — on [the pricing page](/pricing/), never in front of your first practice."
         }
       ],
       "table": {
-        "caption": "Free tiers of AI English speaking tools, as shown on each provider's own pricing page (checked 25 December 2026)",
+        "caption": "Free tiers of AI English speaking tools, checked 30 December 2026",
         "columns": [
           "Tool",
-          "What the free tier gives you"
+          "Free tier",
+          "What starts the practice"
         ],
         "rows": [
           {
             "cells": [
-              "SmallTalk2Me",
-              "Free tier starts at a sign-up page; its paid plan costs $21 a month, with a 7-day money-back guarantee."
+              "AI English Speaking Practice",
+              "Full practice in your browser, no daily limit, no account",
+              "Opens directly on this page"
             ],
             "status": "working",
-            "recordKey": "cmp-smalltalk2me",
-            "evidenceRefs": [
-              "ev_044"
-            ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://smalltalk2.me/pricing"
+            "recordKey": "home-free-tier",
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://speakingpractice.site/"
           },
           {
             "cells": [
               "Talkpal",
-              "Basic is free with 10 minutes a day; Premium is $19.99 a month with a 14-day trial of the paid tier."
+              "Basic chat with a 10 minute daily limit",
+              "Sign-up on their site"
             ],
             "status": "working",
-            "recordKey": "cmp-talkpal",
-            "observedAt": "2026-12-25",
+            "recordKey": "talkpal-free-tier",
+            "evidenceRefs": [
+              "ev_043"
+            ],
+            "observedAt": "2026-12-30",
             "sourceUrl": "https://talkpal.ai/pricing/"
           },
           {
             "cells": [
-              "Gliglish",
-              "Free plan limited to 10 minutes a day; Plus is $29 a month."
+              "Pronounce",
+              "5 free activities, 10 practice words a day",
+              "Sign-up on their site"
             ],
             "status": "working",
-            "recordKey": "cmp-gliglish",
-            "observedAt": "2026-12-25",
-            "sourceUrl": "https://gliglish.com/pricing"
+            "recordKey": "pronounce-free-tier",
+            "evidenceRefs": [
+              "ev_045"
+            ],
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://www.getpronounce.com/pricing"
           },
           {
             "cells": [
-              "AI English Speaking Practice",
-              "Every free session runs on your device: no sign-up, no daily minute count, nothing to install."
+              "FluentPal",
+              "Free to download, courses and AI tutors in the paid app",
+              "Installing an app or opening their web version"
             ],
             "status": "working",
-            "recordKey": "cmp-this-site",
+            "recordKey": "fluentpal-entry",
             "evidenceRefs": [
-              "ev_043"
+              "ev_041"
             ],
-            "observedAt": "2026-12-29",
-            "sourceUrl": "https://speakingpractice.site/"
+            "observedAt": "2026-12-30",
+            "sourceUrl": "https://fluentpal.app/en"
           }
-        ],
-        "lastCheckedAt": "2026-12-29"
+        ]
       }
     },
     {
-      "id": "paid",
-      "title": "What the paid plan adds",
-      "body": "The free tier runs on your device, and on many phones that model is the slower one. Pro replaces it with a stronger cloud model for both the partner's replies and the per-turn feedback, so corrections come back sharper and the conversation moves at speaking pace. Prices, allowances and the first-month offer are on the [pricing page](/pricing/), and every paid reply keeps the same transcript-and-correction shape you see free here."
+      "id": "why-browser",
+      "title": "Why it runs in your browser",
+      "body": "The free practice runs entirely on your own device, which is why it costs nothing and starts instantly.",
+      "items": [
+        {
+          "title": "Nothing to install",
+          "body": "No app download, no store, no update prompts. Open the page and the tool is already there."
+        },
+        {
+          "title": "Your speech stays with you",
+          "body": "Your voice is transcribed locally on your device and is never uploaded. Only the paid cloud turns send anything anywhere."
+        },
+        {
+          "title": "Practice that never blocks",
+          "body": "No waiting on a server, no queue, no allowance counter between you and your next sentence."
+        }
+      ]
     },
     {
-      "id": "closing",
-      "title": "Start your first session",
-      "body": "Pick a scene above, say one sentence out loud, and read what the tool returns. That first corrected turn is the whole product — everything after it is more of the same, on your schedule."
+      "id": "free-vs-cloud",
+      "title": "Free practice and the cloud upgrade",
+      "body": "Everything on this page is the free tier. A Plus plan adds replies and feedback from a stronger cloud model for learners who want deeper corrections, and its prices and allowances live on [the pricing page](/pricing/)."
+    },
+    {
+      "id": "start-practising",
+      "title": "Start practising now",
+      "body": "Pick a scenario at the top of the page and say your first sentence."
+    },
+    {
+      "id": "faq",
+      "title": "Questions learners ask",
+      "body": "Quick answers to the things people check before they start speaking. The practice itself is right at the top of the page."
     }
   ],
   "faq": [
     {
-      "question": "Do I need to create an account to practise?",
-      "answer": "No. The tool starts on the first screen with no sign-up, no email and no download. Choose a scene and speak your first sentence; nothing is asked of you before that. An account only becomes relevant if you buy the paid plan, because buying is how sign-in happens."
+      "question": "Do I need a microphone to use it?",
+      "answer": "No. Speaking is what the tool is for, but every scenario also accepts typed sentences, and typed sentences get the same per-sentence grammar and vocabulary corrections as spoken ones."
     },
     {
-      "question": "Is my voice recording uploaded anywhere?",
-      "answer": "No. Your browser does the transcription of your speech on your device, and the audio is never received by this site. On the paid plan, only the text of what you said is sent to the site's server so the stronger cloud model can reply — the audio itself still stays on your device. Questions about data go through the [contact page](/contact/)."
+      "question": "Is my voice or conversation stored?",
+      "answer": "No. The free practice runs in your browser: your speech is transcribed locally on your device and is never uploaded. If you buy a cloud turn later, only that turn's input is sent to the server to produce the reply."
     },
     {
-      "question": "Can I practise by typing instead of speaking?",
-      "answer": "Yes. Every scene accepts typed sentences, and a typed turn gets the same correction — grammar, vocabulary and phrasing — as a spoken one. Speaking adds the pronunciation notes and the reading-aloud of the partner's reply, so most learners mix the two."
+      "question": "Does it work on a phone?",
+      "answer": "Yes. Open the site in your phone's browser, pick a scenario and speak as usual. Nothing needs to be installed, and the practice works the same on a small screen."
     },
     {
-      "question": "Does the free tier have a time limit?",
-      "answer": "The free practice has no daily minute count and no session limit, because it runs on your own device and costs the site nothing to serve. What is not free is the stronger cloud model used for replies and feedback on the paid plan; there is no free trial of it."
+      "question": "What level of English is it for?",
+      "answer": "It fits learners from lower intermediate upward: comfortable reading a short sentence and willing to say it out loud. Beginners can start with the simplest everyday scenarios and type when speaking feels too hard."
     },
     {
-      "question": "What is in the feedback report at the end of a session?",
-      "answer": "A short list, not a transcript: the mistakes that appeared more than once during your conversation, the vocabulary that could be upgraded, and one or two things to practise next time. It is meant to be read in under a minute and acted on in the next session."
+      "question": "How do I get the stronger AI replies?",
+      "answer": "They are part of the paid Plus plan, an optional upgrade for deeper corrections. You buy it from the pricing page, and the free device-based practice stays free either way."
     },
     {
       "question": "Who runs this site?",
-      "answer": "An independent site run by its owner, with no company behind it and no affiliation with the apps named in the comparison above. Feature requests, a result that looks wrong, or a billing question can be sent through the message form on the contact page."
+      "answer": "An independent site run by its owner. Questions about a result that looks wrong, a missing scenario or anything else go through the message form on [the contact page](/contact/)."
     }
   ],
   "schema": {
@@ -271,31 +237,39 @@
         "name": "AI English Speaking Practice"
       },
       {
+        "@type": "Organization",
+        "@id": "https://speakingpractice.site/#organization",
+        "name": "AI English Speaking Practice",
+        "url": "https://speakingpractice.site/"
+      },
+      {
         "@type": "SoftwareApplication",
-        "@id": "https://speakingpractice.site/#app",
+        "@id": "https://speakingpractice.site/#tool",
         "name": "AI English Speaking Practice",
         "applicationCategory": "EducationalApplication",
-        "operatingSystem": "Web browser",
+        "operatingSystem": "Web",
         "url": "https://speakingpractice.site/",
-        "description": "Free browser-based English speaking practice with an AI conversation partner that gives grammar, vocabulary and pronunciation feedback after every turn.",
-        "browserRequirements": "Requires a modern browser with microphone access",
+        "description": "Free browser tool to practise spoken English with an AI partner, with a grammar, vocabulary or pronunciation note on every sentence.",
         "offers": [
           {
             "@type": "Offer",
+            "name": "Free",
             "price": "0",
-            "priceCurrency": "USD",
-            "description": "Free practice on your own device, no sign-up"
+            "priceCurrency": "USD"
           },
           {
             "@type": "Offer",
-            "price": "12",
-            "priceCurrency": "USD",
-            "description": "Pro, 1000 cloud generations a month, billed monthly"
+            "name": "Plus",
+            "price": "9.00",
+            "priceCurrency": "USD"
+          },
+          {
+            "@type": "Offer",
+            "name": "Pro",
+            "price": "19.00",
+            "priceCurrency": "USD"
           }
-        ],
-        "publisher": {
-          "@id": "https://speakingpractice.site/#website"
-        }
+        ]
       },
       {
         "@type": "FAQPage",
@@ -303,53 +277,53 @@
         "mainEntity": [
           {
             "@type": "Question",
-            "name": "Do I need to create an account to practise?",
+            "name": "Do I need a microphone to use it?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. The tool starts on the first screen with no sign-up, no email and no download. Choose a scene and speak your first sentence; nothing is asked of you before that. An account only becomes relevant if you buy the paid plan, because buying is how sign-in happens."
+              "text": "No. Speaking is what the tool is for, but every scenario also accepts typed sentences, and typed sentences get the same per-sentence grammar and vocabulary corrections as spoken ones."
             }
           },
           {
             "@type": "Question",
-            "name": "Is my voice recording uploaded anywhere?",
+            "name": "Is my voice or conversation stored?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "No. Your browser does the transcription of your speech on your device, and the audio is never received by this site. On the paid plan, only the text of what you said is sent to the site's server so the stronger cloud model can reply — the audio itself still stays on your device."
+              "text": "No. The free practice runs in your browser: your speech is transcribed locally on your device and is never uploaded."
             }
           },
           {
             "@type": "Question",
-            "name": "Can I practise by typing instead of speaking?",
+            "name": "Does it work on a phone?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes. Every scene accepts typed sentences, and a typed turn gets the same correction — grammar, vocabulary and phrasing — as a spoken one. Speaking adds the pronunciation notes and the reading-aloud of the partner's reply, so most learners mix the two."
+              "text": "Yes. Open the site in your phone's browser, pick a scenario and speak as usual. Nothing needs to be installed."
             }
           },
           {
             "@type": "Question",
-            "name": "Does the free tier have a time limit?",
+            "name": "What level of English is it for?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "The free practice has no daily minute count and no session limit, because it runs on your own device and costs the site nothing to serve. What is not free is the stronger cloud model used for replies and feedback on the paid plan; there is no free trial of it."
+              "text": "It fits learners from lower intermediate upward: comfortable reading a short sentence and willing to say it out loud."
             }
           },
           {
             "@type": "Question",
-            "name": "What is in the feedback report at the end of a session?",
+            "name": "How do I get the stronger AI replies?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "A short list, not a transcript: the mistakes that appeared more than once during your conversation, the vocabulary that could be upgraded, and one or two things to practise next time. It is meant to be read in under a minute and acted on in the next session."
-            }
-          },
-          {
-            "@type": "Question",
-            "name": "Who runs this site?",
-            "acceptedAnswer": {
-              "@type": "Answer",
-              "text": "An independent site run by its owner, with no company behind it and no affiliation with the apps named in the comparison above. Feature requests, a result that looks wrong, or a billing question can be sent through the message form on the contact page."
+              "text": "They are part of the paid Plus plan, an optional upgrade for deeper corrections, bought from the pricing page."
             }
           }
         ]
+      }
+    ],
+    "assetCredits": [
+      {
+        "src": "/images/learner-speaking-laptop.png",
+        "credit": "RDNE Stock project via Pexels",
+        "sourceUrl": "https://www.pexels.com/photo/female-vlogger-recording-herself-4910946/",
+        "license": "pexels-license"
       }
     ]
   }

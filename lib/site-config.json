@@ -1,321 +1,428 @@
 {
-  "title": "AI English Speaking Practice | Free, No Sign-Up, In Your Browser",
-  "description": "Practice English speaking free in your browser. Pick a scenario, talk with an AI partner, and get a correction for every sentence. No sign-up, no download.",
+  "title": "AI English Speaking Practice — Free, No Sign-Up, In Your Browser",
+  "description": "Practice English speaking in your browser with an AI partner. Pick a scene, speak or type, get per-sentence corrections. Free, no sign-up, no cap.",
   "brandName": "AI English Speaking Practice",
   "domain": "speakingpractice.site",
   "language": "en",
   "locales": [],
   "routes": [
-    {
-      "path": "/",
-      "contentKey": "home",
-      "title": "AI English Speaking Practice | Free, No Sign-Up, In Your Browser",
-      "description": "Free AI English speaking practice right in your browser: talk with an AI partner, get grammar, vocabulary and pronunciation feedback after every turn. No sign-up, no download.",
-      "index": true,
-      "canonical": "/",
-      "navLabel": "AI English Speaking Practice",
-      "role": "home",
-      "routeArchetype": "home_tool",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "d27817e787527f6ea86fc65667af197c15919961156d2453c46dbee06e6be787",
-      "requiredStates": [
-        "empty",
-        "selected_or_uploaded",
-        "processing",
-        "success",
-        "validation_error",
-        "runtime_error",
-        "reset"
-      ],
-      "requiredActions": [
-        "select_or_upload",
-        "preview_source",
-        "start_or_confirm_processing",
-        "preview_result",
-        "download",
-        "replace_or_reset"
-      ],
-      "copyContractRef": "copy:be725c682e170e374a89988db58262cd3141cf67bb6616f5be47abfb279d1501",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/pricing/",
-      "contentKey": "pricing",
-      "title": "Pricing — AI English Speaking Practice",
-      "description": "Free to start in your browser. Pro adds a stronger cloud model: 1,000 cloud generations a month, $12/mo, $4.99 first month. Cancel anytime.",
-      "index": true,
-      "canonical": "/pricing/",
-      "navLabel": "Pricing",
-      "role": "pricing",
-      "routeArchetype": "pricing",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/pricing/",
-      "coverageMode": "direct_screen",
-      "representativeScreenId": null,
-      "designIrHash": "fe0f00deec0fd396eb335595fd2a483c0bef3a01fd967483892310f758613ea7",
-      "requiredStates": [
-        "plans_ready",
-        "checkout_unavailable_or_removed"
-      ],
-      "requiredActions": [
-        "inspect_plan_limits",
-        "select_plan_or_contact"
-      ],
-      "copyContractRef": "copy:9e973ef7149f506090e949480d049df07f7c82ddb2953e6cbae529ca55bb3314",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/contact/",
-      "contentKey": "contact",
-      "title": "Contact — AI English Speaking Practice",
-      "description": "Write to the site's owner about a wrong result, a billing question, a privacy request or a missing feature. A real person reads every message.",
-      "index": true,
-      "canonical": "/contact/",
-      "navLabel": "Contact",
-      "role": "contact",
-      "routeArchetype": "article_guide",
-      "indexPolicy": "index",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": "route:/contact/",
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": "f8fccefbf3e5562a0f4a41b84f832f675788377617fa5d52a0e4e91e2f96ec40",
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_context",
-        "follow_contextual_cta"
-      ],
-      "copyContractRef": "copy:6fed00bd2ed3e298e01c20738e0b50651e761c2903ec9aa227aef426337ce7db",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/privacy/",
-      "contentKey": "privacy",
-      "title": "Privacy Policy — AI English Speaking Practice",
-      "description": "What this site receives: nothing from the free device path; your sentence text on paid cloud turns; your payment email via Stripe.",
-      "index": false,
-      "canonical": "/privacy/",
-      "navLabel": "Privacy",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:71bcd0f738764a47c8ba566f8b99abe808d8d60f1ea465793affea38f28d76c4",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/terms/",
-      "contentKey": "terms",
-      "title": "Terms of Service — AI English Speaking Practice",
-      "description": "The terms that govern your use of speakingpractice.site and its paid plan, in plain language.",
-      "index": false,
-      "canonical": "/terms/",
-      "navLabel": "Terms",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:090281560dc765bde251f6d0d776bd3f5ab7abc6eb9507ae9c414d0716c218bf",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/cookies/",
-      "contentKey": "cookies",
-      "title": "Cookie Policy — AI English Speaking Practice",
-      "description": "This site sets only the cookies it needs to work. Stripe sets checkout cookies when you buy. No advertising cookies.",
-      "index": false,
-      "canonical": "/cookies/",
-      "navLabel": "Cookies",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:e583a8c3adfebe27dfa8d9efd54f092442b83067f093781deb01acbac2d0b0fc",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    },
-    {
-      "path": "/refund/",
-      "contentKey": "refund",
-      "title": "Refund Policy — AI English Speaking Practice",
-      "description": "Full refund within 14 days of your first payment, for new customers. Cancel anytime; the plan runs to the end of the paid period.",
-      "index": false,
-      "canonical": "/refund/",
-      "navLabel": "Refunds",
-      "role": "legal",
-      "routeArchetype": "legal",
-      "indexPolicy": "noindex",
-      "publicExposure": true,
-      "routeCompositionRequired": true,
-      "compositionIdOrTemplateFamily": null,
-      "coverageMode": "inherited_template",
-      "representativeScreenId": null,
-      "designIrHash": null,
-      "requiredStates": [
-        "ready"
-      ],
-      "requiredActions": [
-        "navigate_document",
-        "return_to_product"
-      ],
-      "copyContractRef": "copy:51991d309085876f0ba7ab9e8f2692dbc5fd16f3948cec141fe1676fdbc7faff",
-      "verdict": "not_applicable",
-      "lastModified": "2026-12-29"
-    }
-  ],
+  {
+    "path": "/",
+    "contentKey": "home",
+    "title": "AI English Speaking Practice – Free, No Sign-Up, In Your Browser",
+    "description": "Practise speaking English with an AI partner, free and with no sign-up required. Speak or type in your browser and get a correction on every sentence you say.",
+    "index": true,
+    "canonical": "/",
+    "navLabel": "Practice",
+    "role": "tool",
+    "routeArchetype": "home_tool",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "65df4c94275b732837d33c965abeef39603b2f3217fadcec194be9c6b35b2552",
+    "requiredStates": [
+      "empty",
+      "selected_or_uploaded",
+      "processing",
+      "success",
+      "validation_error",
+      "runtime_error",
+      "reset"
+    ],
+    "requiredActions": [
+      "select_or_upload",
+      "preview_source",
+      "start_or_confirm_processing",
+      "preview_result",
+      "download",
+      "replace_or_reset"
+    ],
+    "copyContractRef": "copy:525797fec05da9db269bf874626aab48b083c2e22b3ae552e22c81b904a46b1d",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/pricing/",
+    "contentKey": "pricing",
+    "title": "Pricing — AI English Speaking Practice",
+    "description": "Plans for AI English speaking practice: free practice on your own device, cloud plans from $9 a month with 900 AI partner turns. Cancel anytime.",
+    "index": true,
+    "canonical": "/pricing/",
+    "navLabel": "Pricing",
+    "role": "pricing",
+    "routeArchetype": "pricing",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/pricing/",
+    "coverageMode": "direct_screen",
+    "representativeScreenId": null,
+    "designIrHash": "dd2bf76c05ea4b992d5f84831d2609e3ccfe5f94744695c4e4ad79dc7076b757",
+    "requiredStates": [
+      "plans_ready",
+      "checkout_unavailable_or_removed"
+    ],
+    "requiredActions": [
+      "inspect_plan_limits",
+      "select_plan_or_contact"
+    ],
+    "copyContractRef": "copy:4024b5fa02ec357ea8e092cc0a2dfe9c7855969086c912c5223302edbf09bd79",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/contact/",
+    "contentKey": "contact",
+    "title": "Contact — AI English Speaking Practice",
+    "description": "Write to AI English Speaking Practice about a result that looks wrong, a missing feature, a billing question or a privacy request.",
+    "index": true,
+    "canonical": "/contact/",
+    "navLabel": "Contact",
+    "role": "contact",
+    "routeArchetype": "article_guide",
+    "indexPolicy": "index",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": "route:/contact/",
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": "3827328958f8c516ee136825a879194ada6c98563fe156f0a9fc3cdb3878219d",
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_context",
+      "follow_contextual_cta"
+    ],
+    "copyContractRef": "copy:03a49839feae1d753e4491d24db6f052f6c9d837034738a7a246401326a0cdb7",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/privacy/",
+    "contentKey": "privacy",
+    "title": "Privacy Policy — AI English Speaking Practice",
+    "description": "How AI English Speaking Practice handles speech, text and payment data.",
+    "index": false,
+    "canonical": "/privacy/",
+    "navLabel": "Privacy",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:40c535a5ee72d658bfca7a65a6026bd5fcc8a321cfb59b342c32269402147be3",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/terms/",
+    "contentKey": "terms",
+    "title": "Terms of Service — AI English Speaking Practice",
+    "description": "The terms that govern use of AI English Speaking Practice and its paid plans.",
+    "index": false,
+    "canonical": "/terms/",
+    "navLabel": "Terms",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:3ed7a1cbb1fc6ea49d59d8b97d7953f22ce9a3f3ab8df67031e74fc18f281a1f",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/cookies/",
+    "contentKey": "cookies",
+    "title": "Cookie Policy — AI English Speaking Practice",
+    "description": "Which cookies AI English Speaking Practice sets and why.",
+    "index": false,
+    "canonical": "/cookies/",
+    "navLabel": "Cookies",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:b674ca6ede6d179336fdddf9d360a2d14798ac8cf4dbc2583e5a59fb27d1ee09",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  },
+  {
+    "path": "/refund/",
+    "contentKey": "refund",
+    "title": "Refund Policy — AI English Speaking Practice",
+    "description": "When AI English Speaking Practice refunds a charge and how to cancel a plan.",
+    "index": false,
+    "canonical": "/refund/",
+    "navLabel": "Refunds",
+    "role": "legal",
+    "routeArchetype": "legal",
+    "indexPolicy": "noindex",
+    "publicExposure": true,
+    "routeCompositionRequired": true,
+    "compositionIdOrTemplateFamily": null,
+    "coverageMode": "inherited_template",
+    "representativeScreenId": null,
+    "designIrHash": null,
+    "requiredStates": [
+      "ready"
+    ],
+    "requiredActions": [
+      "navigate_document",
+      "return_to_product"
+    ],
+    "copyContractRef": "copy:a429342cfb0616affccc8804926ef57c311f714e716ab752053b3d0efc1a0ab1",
+    "verdict": "not_applicable",
+    "lastModified": "2026-12-30"
+  }
+],
   "nav": [
-    {
-      "label": "Practice",
-      "href": "/"
-    },
-    {
-      "label": "Pricing",
-      "href": "/pricing/"
-    }
-  ],
+  {
+    "label": "Practice",
+    "href": "/"
+  },
+  {
+    "label": "Pricing",
+    "href": "/pricing/"
+  }
+],
   "navGroups": [],
   "navMore": [],
   "design": {
-    "background": "#f3efe7",
-    "surface": "#ffffff",
-    "text": "#22302b",
-    "accent": "#1e5a4c",
-    "font": "system-ui, sans-serif"
-  },
+  "background": "#e9edef",
+  "surface": "#ffffff",
+  "text": "#1c2b29",
+  "accent": "#17694b",
+  "font": "system-ui, sans-serif"
+},
   "visual": {
-    "layoutArchetype": "Tool lectern: a single wide tool card fills the first screen",
-    "navigationModel": "Three header jobs: Practice (the tool), Pricing, Contact; th",
-    "heroComposition": "One compact evergreen-on-ink title line, then the white tool",
-    "radiusFamily": "One family: 16px panels, 10px controls; nested corners take",
-    "buttonGeometry": "Solid flat fills, 48px tall, 10px radius; primary evergreen",
-    "surfaceTreatment": "Panels are one tone step from the ground; the tool card is t",
-    "backgroundTexture": "None — flat warm paper; the corrected-turn script supplies a",
-    "dataDisplay": "Tables for comparisons (free tiers, plans); the corrected tu",
-    "iconLanguage": "Almost none: one microphone glyph in the mic button, drawn a",
-    "sectionSequence": [
-      "tool-first-screen",
-      "what-the-feedback-looks-like-corrected-turn",
-      "how-a-session-works",
-      "scenes",
-      "privacy-of-the-voice",
-      "free-tier-comparison",
-      "what-paying-adds",
-      "back-to-the-tool"
-    ],
-    "density": "comfortable",
-    "motion": "subtle",
-    "motionMotifs": [
-      "recording: four waveform bars rise inside the mic button and",
-      "the corrected turn's amber highlights fade in as the turn la",
-      "new turns enter with a 4px rise; all motion ends in its fina"
-    ],
-    "typeScale": 1.4,
-    "headingWeight": 700,
-    "headingCase": "none",
-    "contentMeasure": 72,
-    "maxWidth": 1120,
-    "colors": {
-      "background": "#f3efe7",
-      "surface": "#ffffff",
-      "text": "#22302b",
-      "accent": "#1e5a4c",
-      "secondary": "#e8a13b",
-      "gradient": {
-        "angle": 195,
-        "from": "#d9ddd4",
-        "to": "#b3c2b9"
-      },
-      "font": "'Public Sans',system-ui,sans-serif",
-      "headingFont": "'Epilogue','Public Sans',system-ui,sans-serif"
+  "layoutArchetype": "",
+  "navigationModel": "",
+  "heroComposition": "",
+  "radiusFamily": "",
+  "buttonGeometry": "",
+  "surfaceTreatment": "",
+  "backgroundTexture": "",
+  "dataDisplay": "script lines with pinned annotation notes for conversation;",
+  "iconLanguage": "",
+  "sectionSequence": [
+    "tool",
+    "how-it-works",
+    "what-feedback-covers",
+    "scenarios",
+    "who-it-is-for",
+    "compare-free-tools",
+    "why-browser",
+    "free-vs-cloud",
+    "start-practising",
+    "faq"
+  ],
+  "density": "comfortable",
+  "motion": "subtle",
+  "motionMotifs": [
+    "",
+    "",
+    ""
+  ],
+  "typeScale": 1.35,
+  "headingWeight": 600,
+  "headingCase": "none",
+  "contentMeasure": 70,
+  "maxWidth": 1200,
+  "colors": {
+    "background": "#e9edef",
+    "surface": "#ffffff",
+    "text": "#1c2b29",
+    "accent": "#17694b",
+    "secondary": "#784936",
+    "gradient": {
+      "angle": 195,
+      "from": "#d0dddb",
+      "to": "#aac5be"
     },
-    "variantDefaults": {
-      "hero": "one compact white title line on the evergreen field, nothing",
-      "tool": "one bounded white card, no shadow at rest (the evergreen fie",
-      "cards": "flat one-tone-step panels, no outline, no icon, equal gaps",
-      "faq": "native details, 44px question rows, no icons",
-      "table": "full-width comparison tables, this site's row washed in the",
-      "header": "one row: brand left, links grouped close, at 390px the nav f",
-      "primaryButton": "48px tall, 10px radius, solid #1E5A4C; hover #144237, active",
-      "disabledPaidButton": "honest disabled: 45% opacity, grey border, soft ink, a 'Comi",
-      "textInput": "white fill, 1.5px #8A9A91 edge, 10px radius, min 44px; hover",
-      "select": "same family, appearance:none, evergreen chevron drawn right,",
-      "quietLink": "underlined text with a visible hover deepen and 24px+ tap ar"
-    },
-    "aestheticDirection": "warm-paper lectern with an amber correction marker",
-    "customDialect": {
-      "space": {
-        "related": 1,
-        "group": 1.2,
-        "section": 1.2
-      },
-      "displayFloorBoost": 1,
-      "textureOpacity": 0,
-      "motion": {
-        "duration": 0.9,
-        "distance": 0.8,
-        "ease": "cubic-bezier(0.3,0,0.2,1)"
-      }
-    },
-    "firstScreenBrief": "",
-    "brandVoice": {
-      "headline": "One corrected turn is the whole product.",
-      "lede": "Pick a scene, speak or type one sentence, and read the correction before your partner replies."
-    },
-    "signatureObject": "",
-    "subjectInventory": []
+    "font": "'Public Sans', sans-serif",
+    "headingFont": "'Epilogue', sans-serif"
   },
+  "variantDefaults": {
+    "hero": "",
+    "cards": "flat white panels, equal gaps, pencil-underline titles",
+    "faq": "",
+    "notReadyButton": "",
+    "primaryButton": "",
+    "secondaryButton": "",
+    "select": "",
+    "slider": "",
+    "textInput": "",
+    "uploadArea": "",
+    "footer": ""
+  },
+  "aestheticDirection": "rehearsal sides — daylight script paper, pencil annotations,",
+  "customDialect": {
+    "space": {
+      "related": 1,
+      "group": 1.1,
+      "section": 1.2
+    },
+    "headingTracking": "-0.01em",
+    "displayFloorBoost": 1.05,
+    "textureOpacity": 0,
+    "motion": {
+      "duration": 1,
+      "distance": 0.9,
+      "ease": "cubic-bezier(0.3,0,0.2,1)"
+    }
+  },
+  "firstScreenBrief": "",
+  "brandVoice": {
+    "headline": "Practice a scene ten times, and nobody minds.",
+    "lede": "Free, no sign-up speaking practice with a correction on every sentence."
+  },
+  "signatureObject": "",
+  "subjectInventory": []
+},
   "composition": {
+  "root": {
+    "type": "shell",
+    "children": [
+      {
+        "type": "nav"
+      },
+      {
+        "type": "hero",
+        "variant": "one compact title line reading as the tool's name, nothing b"
+      },
+      {
+        "type": "tool",
+        "variant": "script card: scenario row, speak/type input, primary action,",
+        "capability": "speaking-practice"
+      },
+      {
+        "type": "row",
+        "children": [
+          {
+            "type": "group",
+            "span": 7,
+            "children": [
+              {
+                "type": "steps",
+                "variant": "plain numbered steps at text size",
+                "source": "how-it-works"
+              },
+              {
+                "type": "cards",
+                "variant": "three flat annotation cards, pencil-underline titles",
+                "source": "what-feedback-covers"
+              }
+            ]
+          },
+          {
+            "type": "aside",
+            "span": 4,
+            "sticky": true,
+            "children": [
+              {
+                "type": "media",
+                "variant": "one column figure of the learner photo with caption",
+                "source": "who-it-is-for"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "cards",
+            "variant": "scenario tiles echoing the tool's picker groups",
+            "source": "scenarios"
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "table",
+            "variant": "script-sheet comparison table with dated caption",
+            "source": "compare-free-tools",
+            "mobilePresentation": "cards"
+          },
+          {
+            "type": "group",
+            "children": [
+              {
+                "type": "prose",
+                "source": "why-browser"
+              },
+              {
+                "type": "prose",
+                "source": "free-vs-cloud"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "type": "group",
+        "children": [
+          {
+            "type": "faq",
+            "source": "faq"
+          },
+          {
+            "type": "actions",
+            "variant": "one green button with the tool's own verb, linking to the to",
+            "source": "start-practising"
+          }
+        ]
+      },
+      {
+        "type": "footer"
+      }
+    ]
+  }
+},
+  "routeCompositions": {
+  "/pricing/": {
     "root": {
       "type": "shell",
       "children": [
@@ -324,93 +431,30 @@
         },
         {
           "type": "hero",
-          "variant": "one compact title line only, nothing between it and the tool",
-          "emphasis": "lead"
-        },
-        {
-          "type": "tool",
-          "variant": "one large white card on an evergreen field; scene select and",
-          "capability": "speaking-practice",
-          "motion": "turns enter with a short fade; amber marker highlights fade"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "sentence-feedback",
-                  "emphasis": "lead"
-                },
-                {
-                  "type": "table",
-                  "variant": "corrected-turn card rows: You said / Correction / Partner, a",
-                  "source": "sentence-feedback"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "steps",
-                  "variant": "plain numbered steps at text size",
-                  "source": "how-it-works"
-                }
-              ]
-            }
-          ]
-        },
-        {
-          "type": "cards",
-          "variant": "four flat scene cards, equal width, no icons",
-          "source": "scenes"
-        },
-        {
-          "type": "row",
-          "children": [
-            {
-              "type": "group",
-              "span": 7,
-              "children": [
-                {
-                  "type": "prose",
-                  "source": "private",
-                  "emphasis": "lead"
-                }
-              ]
-            },
-            {
-              "type": "group",
-              "span": 5,
-              "children": [
-                {
-                  "type": "media",
-                  "variant": "column-width figure of the learner speaking aloud at home, s",
-                  "source": "private"
-                }
-              ]
-            }
-          ]
+          "variant": "one compact title line 'Pricing' plus the one-line outcome"
         },
         {
           "type": "table",
-          "variant": "comparison table: free tier per provider, checked date in th",
-          "source": "free-tier"
+          "variant": "grouped plan comparison rows, recommended column tinted",
+          "source": "compare",
+          "mobilePresentation": "cards"
         },
         {
-          "type": "prose",
-          "variant": "one quiet paragraph, one link to pricing; no counter, no ban",
-          "source": "paid"
+          "type": "group",
+          "children": [
+            {
+              "type": "prose",
+              "source": "trust"
+            },
+            {
+              "type": "faq",
+              "source": "plans"
+            }
+          ]
         },
         {
           "type": "actions",
-          "variant": "one solid evergreen button saying the tool's own verb, linki",
-          "source": "closing"
+          "variant": "one link back to free practice"
         },
         {
           "type": "footer"
@@ -418,578 +462,490 @@
       ]
     }
   },
-  "routeCompositions": {
-    "/pricing/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line and the billing toggle with its savin"
-          },
-          {
-            "type": "cards",
-            "variant": "three plan cards side by side on one desktop screen: Free, P",
-            "source": "plans"
-          },
-          {
-            "type": "table",
-            "variant": "feature comparison, recommended column tinted",
-            "source": "comparison"
-          },
-          {
-            "type": "prose",
-            "variant": "one short verified trust note below the cards",
-            "source": "trust"
-          },
-          {
-            "type": "faq",
-            "variant": "collapsed details, billing / cancelling / refunds",
-            "source": "faq"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/contact/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 6,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "what-to-write",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "prose",
-                    "source": "cannot-help"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
-    },
-    "/": {
-      "root": {
-        "type": "shell",
-        "children": [
-          {
-            "type": "nav"
-          },
-          {
-            "type": "hero",
-            "variant": "one compact title line only, nothing between it and the tool",
-            "emphasis": "lead"
-          },
-          {
-            "type": "tool",
-            "variant": "one large white card on an evergreen field; scene select and",
-            "capability": "speaking-practice",
-            "motion": "turns enter with a short fade; amber marker highlights fade"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "sentence-feedback",
-                    "emphasis": "lead"
-                  },
-                  {
-                    "type": "table",
-                    "variant": "corrected-turn card rows: You said / Correction / Partner, a",
-                    "source": "sentence-feedback"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "steps",
-                    "variant": "plain numbered steps at text size",
-                    "source": "how-it-works"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "cards",
-            "variant": "four flat scene cards, equal width, no icons",
-            "source": "scenes"
-          },
-          {
-            "type": "row",
-            "children": [
-              {
-                "type": "group",
-                "span": 7,
-                "children": [
-                  {
-                    "type": "prose",
-                    "source": "private",
-                    "emphasis": "lead"
-                  }
-                ]
-              },
-              {
-                "type": "group",
-                "span": 5,
-                "children": [
-                  {
-                    "type": "media",
-                    "variant": "column-width figure of the learner speaking aloud at home, s",
-                    "source": "private"
-                  }
-                ]
-              }
-            ]
-          },
-          {
-            "type": "table",
-            "variant": "comparison table: free tier per provider, checked date in th",
-            "source": "free-tier"
-          },
-          {
-            "type": "prose",
-            "variant": "one quiet paragraph, one link to pricing; no counter, no ban",
-            "source": "paid"
-          },
-          {
-            "type": "actions",
-            "variant": "one solid evergreen button saying the tool's own verb, linki",
-            "source": "closing"
-          },
-          {
-            "type": "footer"
-          }
-        ]
-      }
+  "/contact/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line 'Contact'"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "aside",
+              "span": 4,
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "what-to-write"
+                },
+                {
+                  "type": "prose",
+                  "source": "limits"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
     }
   },
+  "/": {
+    "root": {
+      "type": "shell",
+      "children": [
+        {
+          "type": "nav"
+        },
+        {
+          "type": "hero",
+          "variant": "one compact title line reading as the tool's name, nothing b"
+        },
+        {
+          "type": "tool",
+          "variant": "script card: scenario row, speak/type input, primary action,",
+          "capability": "speaking-practice"
+        },
+        {
+          "type": "row",
+          "children": [
+            {
+              "type": "group",
+              "span": 7,
+              "children": [
+                {
+                  "type": "steps",
+                  "variant": "plain numbered steps at text size",
+                  "source": "how-it-works"
+                },
+                {
+                  "type": "cards",
+                  "variant": "three flat annotation cards, pencil-underline titles",
+                  "source": "what-feedback-covers"
+                }
+              ]
+            },
+            {
+              "type": "aside",
+              "span": 4,
+              "sticky": true,
+              "children": [
+                {
+                  "type": "media",
+                  "variant": "one column figure of the learner photo with caption",
+                  "source": "who-it-is-for"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "cards",
+              "variant": "scenario tiles echoing the tool's picker groups",
+              "source": "scenarios"
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "table",
+              "variant": "script-sheet comparison table with dated caption",
+              "source": "compare-free-tools",
+              "mobilePresentation": "cards"
+            },
+            {
+              "type": "group",
+              "children": [
+                {
+                  "type": "prose",
+                  "source": "why-browser"
+                },
+                {
+                  "type": "prose",
+                  "source": "free-vs-cloud"
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "type": "group",
+          "children": [
+            {
+              "type": "faq",
+              "source": "faq"
+            },
+            {
+              "type": "actions",
+              "variant": "one green button with the tool's own verb, linking to the to",
+              "source": "start-practising"
+            }
+          ]
+        },
+        {
+          "type": "footer"
+        }
+      ]
+    }
+  }
+},
   "capabilities": [],
   "toolSpecs": [
-    {
-      "id": "speaking-practice",
-      "title": "AI English Speaking Practice",
-      "jtbd": "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback.",
-      "inputs": [
-        {
-          "id": "spoken-turn",
-          "kind": "text",
-          "label": "Speak your turn"
-        },
-        {
-          "id": "typed-turn",
-          "kind": "text",
-          "label": "Your turn"
-        }
-      ],
-      "output": {
-        "label": "Your corrected turn"
+  {
+    "id": "speaking-practice",
+    "title": "AI English Speaking Practice",
+    "jtbd": "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback.",
+    "inputs": [
+      {
+        "id": "scenario",
+        "kind": "select",
+        "label": "Scenario",
+        "required": true,
+        "options": [
+          {
+            "value": "coffee",
+            "label": "Ordering coffee"
+          },
+          {
+            "value": "smalltalk",
+            "label": "Small talk"
+          },
+          {
+            "value": "interview",
+            "label": "Job interview warm-up"
+          },
+          {
+            "value": "directions",
+            "label": "Directions"
+          },
+          {
+            "value": "doctor",
+            "label": "At the doctor"
+          }
+        ]
       },
-      "acceptance": [
-        {
-          "id": "typed-turn-corrected",
-          "given": {
-            "typed-turn": "Yesterday I go to the interview and they ask me why I leave my old job."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "went"
-            },
-            {
-              "kind": "contains",
-              "value": "asked"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        },
-        {
-          "id": "spoken-turn",
-          "given": {
-            "spoken-turn": "I would like a coffee, please."
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "I would like a coffee"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        },
-        {
-          "id": "pronunciation-flag",
-          "given": {
-            "spoken-turn": "I work in the [unclear] department"
-          },
-          "expect": [
-            {
-              "kind": "contains",
-              "value": "pronunciation"
-            },
-            {
-              "kind": "non-empty"
-            }
-          ]
-        }
-      ],
-      "execution": "client",
-      "privacy": "in-browser",
-      "privacyNote": "Free turns never leave the device: the browser's own speech recognition transcribes, the audio is never received or stored by the site. Paid cloud turns send only the sentence text. No sign-up, no sta"
-    }
-  ],
-  "runtimeRequirements": {
-    "requiresCapability": true,
-    "requiredCapabilityOperations": [],
-    "toolPromises": [
-      "Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback."
+      {
+        "id": "utterance",
+        "kind": "text",
+        "label": "Type what you would say..."
+      }
     ],
-    "requiresAuth": true,
-    "requiresBilling": false
-  },
+    "output": {
+      "label": "Script transcript",
+      "description": "The partner's spoken reply as a script line, plus one grammar, vocabulary or pronunciation note pinned beside the visitor's sentence."
+    },
+    "acceptance": [
+      {
+        "id": "typed-turn",
+        "given": {
+          "scenario": "coffee",
+          "utterance": "I have went to the store yesterday"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "went"
+          },
+          {
+            "kind": "non-empty"
+          }
+        ]
+      },
+      {
+        "id": "fallback-turn",
+        "given": {
+          "scenario": "doctor",
+          "utterance": "Could I get a flat white, please"
+        },
+        "expect": [
+          {
+            "kind": "non-empty"
+          },
+          {
+            "kind": "not-contains",
+            "value": "sign up"
+          }
+        ]
+      },
+      {
+        "id": "interview-turn",
+        "given": {
+          "scenario": "interview",
+          "utterance": "I am responsible for the whole project"
+        },
+        "expect": [
+          {
+            "kind": "contains",
+            "value": "interview"
+          }
+        ]
+      }
+    ],
+    "execution": "client",
+    "privacy": "in-browser",
+    "privacyNote": "Closing the tab ends the session; the free lane never sends the microphone audio anywhere."
+  }
+],
+  "runtimeRequirements": {"requiresCapability":true,"requiredCapabilityOperations":[],"toolPromises":["Catches the visitor's spoken English through the microphone, transcribes it locally, generates a spoken AI partner reply with per-turn grammar, vocabulary and pronunciation feedback; paid tier: cloud model reply and feedback."],"requiresAuth":true,"requiresBilling":false},
   "publicSalesAllowed": false,
-  "runtimePrivacy": {
-    "analytics": "aggregate",
-    "requiresConsent": false
-  },
-  "demandSelectionHash": "1d71591e4c5ced4736192f83efd12edde4e7f05d2b655c1e628a04b2ca18bb30",
+  "freeFirstLaunch": {"reason":"accounts_missing","deferred":["google_sign_in"]},
+  "runtimePrivacy": {"analytics":"aggregate","requiresConsent":false},
+  "demandSelectionHash": "8049c521d4308782a734f4e003aff221088f2394ffc80be32627d2c6439bbee6",
   "assetPlan": [
-    {
-      "path": "/images/learner-speaking-laptop.png",
-      "subject": "A learner wearing headphones sits cross-legged on a couch, speaking English aloud into her laptop microphone",
-      "purpose": "",
-      "alt": "A learner speaking English aloud into a laptop microphone while practising at home",
-      "source": "https://images.pexels.com/photos/4910946/pexels-photo-4910946.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
-      "sourcePage": "https://www.pexels.com/photo/female-vlogger-recording-herself-4910946/",
-      "license": "pexels-license",
-      "attribution": "RDNE Stock project via Pexels",
-      "kind": "decorative",
-      "role": "section-media",
-      "route": "/",
-      "sectionId": "private",
-      "recordKey": null,
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null,
-      "treatment": "Set at column width beside the privacy paragraph with soft 16px corners, no frame; the muted warm photograph sits inside the warm-paper palette as the page's on",
-      "shape": "soft-cornered rectangle, no crop mask"
-    },
-    {
-      "path": "/images/entities/home-example-turn-1.svg",
-      "subject": "You said",
-      "purpose": "",
-      "alt": "You said",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "home-example-turn-1",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/home-example-turn-2.svg",
-      "subject": "Correction",
-      "purpose": "",
-      "alt": "Correction",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "home-example-turn-2",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/home-example-turn-3.svg",
-      "subject": "Partner",
-      "purpose": "",
-      "alt": "Partner",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "home-example-turn-3",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-smalltalk2me.svg",
-      "subject": "SmallTalk2Me",
-      "purpose": "",
-      "alt": "SmallTalk2Me",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-smalltalk2me",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-talkpal.svg",
-      "subject": "Talkpal",
-      "purpose": "",
-      "alt": "Talkpal",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-talkpal",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-gliglish.svg",
-      "subject": "Gliglish",
-      "purpose": "",
-      "alt": "Gliglish",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-gliglish",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/cmp-this-site.svg",
-      "subject": "AI English Speaking Practice",
-      "purpose": "",
-      "alt": "AI English Speaking Practice",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "cmp-this-site",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/where-replies-and-feedback-are-written.svg",
-      "subject": "Where replies and feedback are written",
-      "purpose": "",
-      "alt": "Where replies and feedback are written",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Where replies and feedback are written",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/sign-up-before-first-use.svg",
-      "subject": "Sign-up before first use",
-      "purpose": "",
-      "alt": "Sign-up before first use",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Sign-up before first use",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/your-voice-audio.svg",
-      "subject": "Your voice audio",
-      "purpose": "",
-      "alt": "Your voice audio",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Your voice audio",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    },
-    {
-      "path": "/images/entities/best-for.svg",
-      "subject": "Best for",
-      "purpose": "",
-      "alt": "Best for",
-      "source": "ai-generated-original",
-      "sourcePage": null,
-      "license": "ai-generated-original",
-      "attribution": "",
-      "kind": "decorative",
-      "role": "entity-icon",
-      "route": null,
-      "sectionId": null,
-      "recordKey": "Best for",
-      "generatedSvg": null,
-      "generationPrompt": null,
-      "fallbackQuery": null
-    }
-  ],
-  "recipeCss": ":root{\n  --background:#F3EFE7;\n  --surface:#FFFFFF;\n  --surface-alt:#EAE4D6;\n  --text:#22302B;\n  --text-soft:#4B5A53;\n  --accent:#1E5A4C;\n  --accent-deep:#144237;\n  --secondary:#E8A13B;\n  --on-accent:#FFFFFF;\n  --line:#C9C2B2;\n  --radius-panel:16px;\n  --radius:10px;\n  --marker-wash:rgba(232,161,59,.30);\n}\nhtml{background:var(--background);color:var(--text);font-family:'Public Sans',system-ui,sans-serif;line-height:1.6}\nh1,h2,h3{font-family:'Epilogue','Public Sans',sans-serif;font-weight:700;letter-spacing:-.015em;margin:0}\n \n \n.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:48px;font-weight:600;transition:background .2s ease-out}\n.ss-primary:hover{background:var(--accent-deep)}\n.ss-primary:active{background:#0E2F27}\n.ss-primary:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.ss-primary[aria-disabled=\"true\"]{opacity:.5;cursor:not-allowed}\n \n.ss-secondary{background:transparent;color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius);min-height:48px;font-weight:600}\n.ss-secondary:hover{background:var(--accent);color:var(--on-accent)}\n.ss-secondary[disabled],.ss-secondary[aria-disabled=\"true\"]{opacity:.45;border-color:var(--line);color:var(--text-soft);cursor:not-allowed}\n \n.mic{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius);min-height:96px;min-width:200px;font-weight:600;font-size:17px;transition:background .2s ease-out}\n.mic:hover{background:var(--accent-deep)}\n.mic:active{background:#0E2F27}\n.mic:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}\n.mic[aria-pressed=\"true\"]{background:var(--secondary);color:#2A2117}\n \n.ss-field select,.ss-field textarea,.ss-field input{appearance:none;width:100%;background:var(--surface);border:1.5px solid #8A9A91;border-radius:var(--radius);min-height:44px;padding:10px 12px;font:inherit;color:var(--text)}\n.ss-field select:hover,.ss-field textarea:hover,.ss-field input:hover{border-color:var(--accent)}\n.ss-field :is(select,textarea,input):focus{border:2px solid var(--accent);outline:none}\n \ninput[type=\"range\"]{appearance:none;height:24px;background:transparent}\ninput[type=\"range\"]::-webkit-slider-runnable-track{height:6px;border:2px solid var(--line);border-radius:3px;background:var(--surface-alt)}\ninput[type=\"range\"]::-webkit-slider-thumb{appearance:none;width:20px;height:20px;margin-top:-9px;border-radius:50%;background:var(--accent);border:2px solid var(--surface)}\n \n \n.ss-tool{background:var(--surface);border-radius:var(--radius-panel);box-shadow:0 10px 28px rgba(20,66,55,.25)}\n \n.marker-hl{background:var(--marker-wash);padding:0 .15em;border-radius:3px}\n.ss-turn{border-left:3px solid var(--accent);padding-left:16px}\n.ss-turn.you{border-left-color:var(--secondary)}\n \n@keyframes wv{0%,100%{transform:scaleY(.5)}50%{transform:scaleY(1.6)}}\n.wave span{width:4px;background:currentColor;border-radius:2px;animation:wv .9s ease-in-out infinite}\n@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;transition-duration:.01ms!important}}\n \ntable{border-collapse:collapse;width:100%}\nth{text-align:left;font-family:'Epilogue',sans-serif;border-bottom:2px solid var(--line)}\ntd,th{padding:10px 12px;vertical-align:top}\ntr.this-site td{background:var(--marker-wash)}\na{color:var(--accent)}\na:hover{color:var(--accent-deep)}\n:focus-visible{outline:3px solid var(--secondary);outline-offset:2px}",
-  "qualityData": {
-    "cloudUploads": true,
-    "retentionDays": 0,
-    "donation": false,
-    "uploadNotice": {
-      "notice": "Uploaded files are used for this job only and deleted when it finishes.",
-      "optOut": ""
-    }
+  {
+    "path": "/images/learner-speaking-laptop.png",
+    "subject": "A learner wearing headphones speaks into a laptop microphone while sitting on a couch",
+    "purpose": "",
+    "alt": "A learner wearing headphones speaks into a laptop microphone while sitting on a couch",
+    "source": "https://images.pexels.com/photos/4910946/pexels-photo-4910946.jpeg?auto=compress&cs=tinysrgb&dpr=2&h=650&w=940",
+    "sourcePage": "https://www.pexels.com/photo/female-vlogger-recording-herself-4910946/",
+    "license": "pexels-license",
+    "attribution": "RDNE Stock project via Pexels",
+    "kind": "decorative",
+    "role": "section-media",
+    "route": "/",
+    "sectionId": "who-it-is-for",
+    "recordKey": null,
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null,
+    "treatment": "Set as a column figure in the who-it-is-for aside, slightly rounded corners matching the panel family, caption in text-soft below",
+    "caption": "A learner practising aloud at home with a laptop microphone."
   },
+  {
+    "path": "/images/entities/home-free-tier.svg",
+    "subject": "AI English Speaking Practice",
+    "purpose": "",
+    "alt": "AI English Speaking Practice",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "home-free-tier",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/talkpal-free-tier.svg",
+    "subject": "Talkpal",
+    "purpose": "",
+    "alt": "Talkpal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "talkpal-free-tier",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/pronounce-free-tier.svg",
+    "subject": "Pronounce",
+    "purpose": "",
+    "alt": "Pronounce",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "pronounce-free-tier",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/fluentpal-entry.svg",
+    "subject": "FluentPal",
+    "purpose": "",
+    "alt": "FluentPal",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "fluentpal-entry",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-device-practice.svg",
+    "subject": "Practice on your own device",
+    "purpose": "",
+    "alt": "Practice on your own device",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-device-practice",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-cloud-turns.svg",
+    "subject": "Cloud turns a month",
+    "purpose": "",
+    "alt": "Cloud turns a month",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-cloud-turns",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-reply-model.svg",
+    "subject": "Reply generation",
+    "purpose": "",
+    "alt": "Reply generation",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-reply-model",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-feedback.svg",
+    "subject": "Grammar, vocabulary and pronunciation feedback",
+    "purpose": "",
+    "alt": "Grammar, vocabulary and pronunciation feedback",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-feedback",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  },
+  {
+    "path": "/images/entities/cmp-yearly.svg",
+    "subject": "Yearly billing available",
+    "purpose": "",
+    "alt": "Yearly billing available",
+    "source": "ai-generated-original",
+    "sourcePage": null,
+    "license": "ai-generated-original",
+    "attribution": "",
+    "kind": "decorative",
+    "role": "entity-icon",
+    "route": null,
+    "sectionId": null,
+    "recordKey": "cmp-yearly",
+    "generatedSvg": null,
+    "generationPrompt": null,
+    "fallbackQuery": null
+  }
+],
+  "recipeCss": ":root{\n  --background:#E9EDEF;\n  --surface:#FFFFFF;\n  --text:#1C2B29;\n  --text-soft:#4A5D5A;\n  --accent:#17694B;\n  --accent-deep:#0F5139;\n  --on-accent:#FFFFFF;\n  --annotation:#784936;\n  --line:#D3DADE;\n  --radius:14px;\n  --radius-control:9px;\n  --font-heading:'Epilogue',sans-serif;\n  --font-body:'Public Sans',sans-serif;\n}\nhtml{background:var(--background);color:var(--text);font-family:var(--font-body);}\nh1,h2,h3{font-family:var(--font-heading);letter-spacing:-0.01em;font-weight:600;}\na{color:var(--accent);}\na.quiet{text-decoration:underline;text-underline-offset:3px;}\n \n.ss-footer{border:0;background:var(--surface);}\ndetails.ss-faq{border:0;}\n \nbutton.ss-primary,.ss-primary{background:var(--accent);color:var(--on-accent);border:0;border-radius:var(--radius-control);height:48px;padding:0 1.2em;font-size:17px;font-weight:700;}\n.ss-primary:hover{background:var(--accent-deep);}\n.ss-primary:active{background:var(--accent-deep);box-shadow:inset 0 0 0 100px rgba(0,0,0,.08);}\n.ss-primary[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed;}\n.ss-primary:focus-visible{outline:3px solid var(--annotation);outline-offset:2px;}\n \nbutton.ss-mic{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);height:48px;padding:0 1.1em;font-size:16px;font-weight:600;}\n.ss-mic:hover{background:#F3F8F6;}\n.ss-mic:active,.ss-mic.listening{background:var(--accent);color:var(--on-accent);}\n.ss-mic[aria-disabled=\"true\"]{opacity:.55;cursor:not-allowed;}\n.ss-mic:focus-visible{outline:3px solid var(--annotation);outline-offset:2px;}\n \n.ss-secondary{background:var(--surface);color:var(--accent);border:2px solid var(--accent);border-radius:var(--radius-control);height:48px;padding:0 1.1em;font-size:16px;font-weight:600;}\n.ss-secondary:hover{background:var(--accent);color:var(--on-accent);}\n.ss-secondary:focus-visible{outline:3px solid var(--annotation);outline-offset:2px;}\n \ninput[type=text],input[type=email],input[type=search],textarea{background:var(--surface);color:var(--text);border:1.5px solid var(--text-soft);border-radius:var(--radius-control);padding:.6em .8em;font-size:16px;font-family:var(--font-body);min-height:44px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;}\ninput:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--annotation);outline-offset:1px;}\n \nselect{appearance:none;background:var(--surface);color:var(--accent-deep);border:1.5px solid var(--text-soft);border-radius:var(--radius-control);min-height:44px;width:100%;max-width:100%;min-width:0;box-sizing:border-box;padding:.5em 2.2em .5em .8em;font-size:16px;background-image:linear-gradient(45deg,transparent 50%,var(--accent) 50%),linear-gradient(135deg,var(--accent) 50%,transparent 50%);background-position:calc(100% - 18px) 55%,calc(100% - 13px) 55%;background-size:5px 5px;background-repeat:no-repeat;}\n \ninput[type=range]{accent-color:var(--accent);min-height:44px;width:100%;}\ninput[type=range]::-webkit-slider-thumb{background:var(--accent);border:2px solid var(--surface);}\n \n.ss-drop{background:var(--surface);border:2px solid var(--text-soft);border-radius:var(--radius-control);padding:1.2em;display:flex;flex-direction:column;gap:.8em;align-items:flex-start;max-width:100%;}\n.ss-drop>*{max-width:100%;min-width:0;}\n.ss-drop:hover{border-color:var(--accent);}\n.ss-drop.dragover{border-color:var(--accent);background:#F3F8F6;}\n.ss-drop.listening{border-color:var(--accent);}\n \ninput[type=checkbox]{accent-color:var(--accent);width:20px;height:20px;}\n \n.annotation-note{border-left:3px solid var(--annotation);color:var(--annotation);font-size:.95em;padding-left:.8em;}\n.script-line{padding-block:.4em;}\ntable{border-collapse:collapse;width:100%;}\nth,td{border:1px solid var(--line);padding:.6em .8em;text-align:left;}\n@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important;}}",
+  "qualityData": {"cloudUploads":false,"retentionDays":0,"donation":false},
   "qualityContractVersion": "site-factory-v2.1@2.1.0",
   "runtimeCapabilityTruth": {
-    "executableCapabilityIds": [
-      "speaking-practice"
-    ],
-    "authE2E": false,
-    "billingE2E": false,
-    "backendMode": "WORKER_REQUIRED"
-  },
-  "fontLinks": [
-    "https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap",
-    "https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"
+  "executableCapabilityIds": [
+    "speaking-practice"
   ],
+  "authE2E": false,
+  "billingE2E": false,
+  "backendMode": "WORKER_REQUIRED"
+},
+  "fontLinks": ["https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;700&display=swap","https://fonts.googleapis.com/css2?family=Epilogue:wght@400;700&display=swap"],
   "ogImage": "/images/learner-speaking-laptop.png",
   "brandLogo": "/brand/logo.svg",
   "footerGroups": [
-    {
-      "title": "Practice",
-      "links": [
-        {
-          "label": "AI English Speaking Practice",
-          "href": "/"
-        },
-        {
-          "label": "Pricing",
-          "href": "/pricing/"
-        },
-        {
-          "label": "Contact",
-          "href": "/contact/"
-        }
-      ]
-    },
-    {
-      "title": "Trust",
-      "links": [
-        {
-          "label": "Refund policy",
-          "href": "/refund/"
-        },
-        {
-          "label": "Privacy policy",
-          "href": "/privacy/"
-        },
-        {
-          "label": "Terms of service",
-          "href": "/terms/"
-        },
-        {
-          "label": "Cookie policy",
-          "href": "/cookies/"
-        }
-      ]
-    }
-  ],
-  "footerNote": "An independent site run by its owner, with no affiliation with the apps named above. Feedback is practice guidance, not an exam score.",
-  "attribution": false,
-  "freeFirstLaunch": {
-    "reason": "accounts_missing",
-    "deferred": [
-      "google_sign_in"
+  {
+    "title": "Practice",
+    "links": [
+      {
+        "label": "Free practice",
+        "href": "/"
+      },
+      {
+        "label": "Pricing",
+        "href": "/pricing/"
+      }
     ]
   },
-  "analyticsTags": {
-    "ga4": "G-CZG0B27YT2",
-    "clarity": "zz1asgynyt",
-    "gtm": "GTM-KHQVKSRC",
-    "plausible": {
-      "src": "https://plausible.shipsolo.io/js/script.js",
-      "domain": "speakingpractice.site"
-    }
+  {
+    "title": "Support",
+    "links": [
+      {
+        "label": "Contact",
+        "href": "/contact/"
+      },
+      {
+        "label": "Refund policy",
+        "href": "/refund/"
+      }
+    ]
   },
-  "googleSiteVerification": "9Q1ELzhPHMzhbDbFJiHqigjooATg8QhZFQ-yc3I5BMs"
+  {
+    "title": "Legal",
+    "links": [
+      {
+        "label": "Privacy policy",
+        "href": "/privacy/"
+      },
+      {
+        "label": "Terms of service",
+        "href": "/terms/"
+      },
+      {
+        "label": "Cookie policy",
+        "href": "/cookies/"
+      }
+    ]
+  }
+],
+  "footerNote": "AI English Speaking Practice is an independent site run by its owner, and is not affiliated with any language-learning app named on it. Free practice runs on your own device; paid plans add cloud replies and feedback."
 }

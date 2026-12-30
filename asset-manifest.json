@@ -2,17 +2,15 @@
   "available": [
     "/images/learner-speaking-laptop.png",
     "/images/vision-manifest.json",
-    "/images/entities/home-example-turn-1.svg",
-    "/images/entities/home-example-turn-2.svg",
-    "/images/entities/home-example-turn-3.svg",
-    "/images/entities/cmp-smalltalk2me.svg",
-    "/images/entities/cmp-talkpal.svg",
-    "/images/entities/cmp-gliglish.svg",
-    "/images/entities/cmp-this-site.svg",
-    "/images/entities/where-replies-and-feedback-are-written.svg",
-    "/images/entities/sign-up-before-first-use.svg",
-    "/images/entities/your-voice-audio.svg",
-    "/images/entities/best-for.svg"
+    "/images/entities/home-free-tier.svg",
+    "/images/entities/talkpal-free-tier.svg",
+    "/images/entities/pronounce-free-tier.svg",
+    "/images/entities/fluentpal-entry.svg",
+    "/images/entities/cmp-device-practice.svg",
+    "/images/entities/cmp-cloud-turns.svg",
+    "/images/entities/cmp-reply-model.svg",
+    "/images/entities/cmp-feedback.svg",
+    "/images/entities/cmp-yearly.svg"
   ],
   "missing": []
 }

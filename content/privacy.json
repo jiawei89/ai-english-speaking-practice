@@ -1,54 +1,47 @@
 {
   "title": "Privacy Policy — AI English Speaking Practice",
-  "description": "What this site receives: nothing from the free device path; your sentence text on paid cloud turns; your payment email via Stripe.",
+  "description": "How AI English Speaking Practice handles speech, text and payment data.",
   "h1": "Privacy Policy",
-  "heroText": "This policy covers speakingpractice.site. Last updated: December 2026.",
+  "heroText": "This policy explains what happens to what you say and type on AI English Speaking Practice.",
   "ctas": [],
   "sections": [
     {
-      "id": "what-we-receive",
-      "title": "What we receive",
-      "body": "It depends on which path you use.",
+      "id": "free-lane",
+      "title": "Free practice",
+      "body": "When you practise free, your speech is transcribed and answered on your own device. Your voice and your practice text are never uploaded.",
       "items": [
         {
-          "title": "The free path",
-          "body": "Speech recognition runs in your browser and the AI reply is written on your device. Your audio never leaves it, and this site never receives it."
-        },
-        {
-          "title": "Paid cloud turns",
-          "body": "Each cloud generation sends your sentence text to this site's server to write the reply and feedback. The text is used to answer you and for abuse prevention, and is not sold or used for advertising."
-        },
-        {
-          "title": "Payment details",
-          "body": "Payments run through Stripe. We receive your email address and a payment record; we never see your card number."
+          "title": "Nothing leaves your browser",
+          "body": "The microphone input, the transcription and the replies all stay on your device. Closing the tab ends the session."
         }
       ]
     },
     {
-      "id": "sharing-and-retention",
-      "title": "Sharing and retention",
-      "body": "We do not sell or rent your data. Payment records are kept for as long as your subscription is active, plus what accounting rules require. Ask us to delete your account data any time through the [contact page](/contact/)."
+      "id": "cloud-lane",
+      "title": "Cloud turns on paid plans",
+      "body": "A cloud turn sends your input to this site's server so a stronger cloud model can write the reply and the feedback.",
+      "items": [
+        {
+          "title": "What is sent",
+          "body": "Only the text of the turn being processed. Your microphone audio is not uploaded."
+        }
+      ]
     },
     {
-      "id": "related",
-      "title": "Related policies",
-      "body": "Cookie use is described on the [cookie policy](/cookies/) page, refunds on the [refund policy](/refund/) page, and the [terms of service](/terms/) govern use of the site."
+      "id": "payments",
+      "title": "Payments",
+      "body": "Payments are handled by Stripe. The site never sees or stores your card details."
     },
     {
-      "id": "children",
-      "title": "Children",
-      "body": "The site is not directed at children under 13, and we do not knowingly collect their data."
-    },
-    {
-      "id": "your-files",
-      "title": "Your Files",
-      "body": "Files processed in the cloud are used for that job only and deleted as soon as it finishes. Processing that runs on your device uploads no file. The site records only an anonymous summary of each job (such as its length, format and whether it succeeded), never a file's content or name."
+      "id": "contact-privacy",
+      "title": "Questions or deletion requests",
+      "body": "Write through the [contact form](/contact/) and say what you want removed and the email you paid with. See also the [terms of service](/terms/) and the [cookie policy](/cookies/)."
     }
   ],
   "schema": {
     "@context": "https://schema.org",
     "@type": "WebPage",
-    "name": "Privacy Policy",
+    "name": "Privacy Policy — AI English Speaking Practice",
     "url": "https://speakingpractice.site/privacy/"
   }
 }
