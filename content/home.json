@@ -2,6 +2,7 @@
   "title": "AI English Speaking Practice – Free, No Sign-Up, In Your Browser",
   "description": "Practise speaking English with an AI partner, free and with no sign-up required. Speak or type in your browser and get a correction on every sentence you say.",
   "h1": "AI English Speaking Practice",
+  "toolHint": "Read the answer below, then practise free on this page — say or type one sentence and get a per-sentence correction.",
   "heroText": "Speak English with an AI conversation partner right on this page. Pick a scenario, talk through it at your own pace, and get a grammar, vocabulary or pronunciation note on every sentence. The free practice runs in your browser, so you can repeat a scene as many times as you like — no sign up required.",
   "ctas": [
     {
@@ -199,6 +200,58 @@
       "id": "faq",
       "title": "Questions learners ask",
       "body": "Quick answers to the things people check before they start speaking. The practice itself is right at the top of the page."
+    },
+    {
+      "id": "direct-answer",
+      "title": "What is AI English speaking practice?",
+      "body": "Open this page and you can practise English speaking for free right away — no sign-up, no install. You pick a scene, say or type one sentence, and the page answers with a correction for that exact sentence. The whole tool lives on this page in your browser, so a first corrected exchange takes seconds, not a download."
+    },
+    {
+      "id": "three-steps-verifiable",
+      "title": "How to do it in three steps (verifiable)",
+      "body": "Every step below is something you can check on this live page right now, without creating an account:",
+      "items": [
+        {
+          "title": "Pick a scene chip on this page",
+          "body": "In the tool above, choose one of the scene chips — ordering coffee, small talk, an interview warm-up. The chip just loads the scenario; there is nothing to sign up for."
+        },
+        {
+          "title": "Say or type one sentence first",
+          "body": "Say your sentence through the microphone or type it into the box. Typing works anywhere, and your voice is transcribed on your own device."
+        },
+        {
+          "title": "Read the correction line by line on the page",
+          "body": "The correction for your sentence appears on the page, line by line, next to what you said. Retry the sentence or carry the conversation on — still on this page."
+        }
+      ]
+    },
+    {
+      "id": "worked-example-coffee",
+      "title": "A real round: ordering coffee, with its correction",
+      "body": "This round is a labelled sample, not a screenshot: it runs on the same engine as the live tool above, and you can edit the sentence to watch the correction change."
+    },
+    {
+      "id": "vs-app",
+      "title": "How this differs from downloading an app",
+      "body": "The usual route into speaking practice is an app store. This page skips it:",
+      "items": [
+        {
+          "title": "Nothing to install",
+          "body": "No store listing, no download, no update prompts — the practice lives at this web address."
+        },
+        {
+          "title": "It opens and starts",
+          "body": "Open the page and the tool is already on it; your first corrected sentence can happen in the first minute."
+        },
+        {
+          "title": "It runs in the browser on your device",
+          "body": "The conversation and the transcription run in your browser, on your device, and your voice is never uploaded."
+        },
+        {
+          "title": "The free tier is unlimited",
+          "body": "No daily sentence count and no account: repeat a scene as many times as you like."
+        }
+      ]
     }
   ],
   "faq": [

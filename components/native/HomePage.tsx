@@ -32,6 +32,7 @@ type FaqT = { question: string; answer: string };
 type HomeContent = {
   title: string;
   h1: string;
+  toolHint?: string;
   heroText: string;
   ctas: { label: string; href: string; primary?: boolean }[];
   sections: SectionT[];
@@ -40,6 +41,10 @@ type HomeContent = {
 
 const SAMPLE_SENTENCE = "Yesterday I go to the interview and they ask me why I leave my old job.";
 const SAMPLE_TOPIC = "interview";
+// The coffee worked example: the cafe scenario's own preset turn, quoted with
+// one real beginner slip so the engine's correction has something to mark.
+const COFFEE_SENTENCE = "Can I have a espresso and a slice of cake, please.";
+const COFFEE_TOPIC = "cafe";
 
 type AssetEntry = {
   path: string;
@@ -51,6 +56,7 @@ type AssetEntry = {
 };
 
 const SAMPLE_RESULT = analyzeTurn(SAMPLE_TOPIC as Parameters<typeof analyzeTurn>[0], SAMPLE_SENTENCE, 0);
+const COFFEE_RESULT = analyzeTurn(COFFEE_TOPIC as Parameters<typeof analyzeTurn>[0], COFFEE_SENTENCE, 0);
 
 const cellText = (cell: CellT): { text: string; href?: string } =>
   typeof cell === "string" ? { text: cell } : cell;
@@ -234,6 +240,33 @@ export default function HomePage({ content, config }: NativeRouteProps) {
             </a>
           </div>
         );
+      case "worked-example-coffee":
+        return (
+          <SampleTry
+            caption={strings.tool.sample.caption}
+            tryLabel={strings.tool.sample.try}
+            topic={COFFEE_TOPIC}
+            sentence={COFFEE_SENTENCE}
+            credit={strings.tool.sample.credit}
+          >
+            <div className="ss-sample-io">
+              <p className="ss-sample-line">
+                <strong>{strings.tool.you}:</strong>{" "}
+                {COFFEE_RESULT.sentences.map((sentence, index) => (
+                  <MarkedSentence key={`coffee-sentence-${index}`} sentence={sentence.sentence} marks={sentence.marks} />
+                ))}
+              </p>
+              {COFFEE_RESULT.sentences.map((note, index) => (
+                <p key={`coffee-note-${index}`} className="ss-sample-note annotation-note">
+                  {note.note}
+                </p>
+              ))}
+              <p className="ss-sample-line">
+                <strong>{strings.tool.partner}:</strong> {COFFEE_RESULT.reply}
+              </p>
+            </div>
+          </SampleTry>
+        );
       case "faq":
         return <Faq items={(c.faq ?? []).map((entry) => ({ question: entry.question, answer: renderCopy(entry.answer) }))} />;
       default:
@@ -247,6 +280,9 @@ export default function HomePage({ content, config }: NativeRouteProps) {
       <div className="ss-hero">
         <div className="ss-wrap">
           <h1 className="ss-display">{c.h1}</h1>
+          {c.toolHint ? (
+            <p className="ss-tool-hint ss-hint">{c.toolHint}</p>
+          ) : null}
           <div className="ss-tool-host">
             <SpeakingPractice strings={strings} exampleTopic={SAMPLE_TOPIC} exampleSentence={SAMPLE_SENTENCE} />
           </div>

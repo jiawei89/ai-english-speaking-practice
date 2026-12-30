@@ -5,6 +5,7 @@
    palette tokens). Everything here is composed from those tokens. */
 
 :root {
+  color-scheme: only light;
   --on-accent: #ffffff;
   --text-muted: color-mix(in srgb, var(--text) 76%, var(--background));
   --radius-control: var(--radius);
