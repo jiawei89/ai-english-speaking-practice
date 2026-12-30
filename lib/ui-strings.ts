@@ -73,6 +73,8 @@ const en = {
     partnerTurnAria: "the partner's reply turn",
     examplePartnerTurnAria: "Worked example — the partner's sample reply",
     retry: "Retry this turn",
+    micRetry: "Try the microphone again",
+    micCheck: "No sound reached the microphone. Check that it is allowed for this page in the address bar and the right input is selected, then try again — or type your sentence below.",
     restart: "Restart the scene",
     report: "Finish session and get report",
     reportTitle: "Feedback report",

@@ -104,6 +104,10 @@ export default function SpeakingPractice({
   const [phase, setPhase] = useState<Phase>("arrival");
   const [interim, setInterim] = useState("");
   const [notice, setNotice] = useState<MicNotice | null>(null);
+  const [micMissed, setMicMissed] = useState(false);
+  const [micDenied, setMicDenied] = useState(false);
+  const caughtRef = useRef(false);
+  const errorRef = useRef(false);
   const [audioStarted, setAudioStarted] = useState(false);
   const [reportOpen, setReportOpen] = useState(false);
   const [errorFlash, setErrorFlash] = useState(false);
@@ -220,6 +224,8 @@ export default function SpeakingPractice({
       setInterim("");
       setNotice(null);
       setErrorFlash(false);
+      setMicMissed(false);
+      setMicDenied(false);
       setReportOpen(false);
       const index = userTurnsRef.current;
       userTurnsRef.current += 1;
@@ -249,6 +255,25 @@ export default function SpeakingPractice({
 
   submitRef.current = submitTurn;
 
+  // When the mic catches nothing, the retry panel names the two checks the
+  // visitor can make; a denied permission is named exactly.
+  const checkMic = useCallback(() => {
+    const perms = (
+      navigator as Navigator & {
+        permissions?: { query: (d: { name: "microphone" }) => Promise<{ state: string }> };
+      }
+    ).permissions;
+    if (!perms?.query) return;
+    perms
+      .query({ name: "microphone" })
+      .then((status) => {
+        if (status.state === "denied") setMicDenied(true);
+      })
+      .catch(() => {
+        /* permission queries unsupported in this browser */
+      });
+  }, []);
+
   const makeRecognition = useCallback((): RecognitionLike | null => {
     const w = window as unknown as { SpeechRecognition?: RecognitionCtor; webkitSpeechRecognition?: RecognitionCtor };
     const Ctor = w.SpeechRecognition ?? w.webkitSpeechRecognition;
@@ -267,8 +292,13 @@ export default function SpeakingPractice({
         if (result.isFinal) finalText += transcript;
         else interimText += transcript;
       }
-      if (interimText) setInterim(interimText);
+      if (interimText) {
+        caughtRef.current = true;
+        setInterim(interimText);
+        setMicMissed(false);
+      }
       if (finalText.trim()) {
+        caughtRef.current = true;
         // The final words land in the utterance field, not auto-sent: the
         // visitor checks what the mic heard, edits if needed, then sends.
         setInterim("");
@@ -276,15 +306,24 @@ export default function SpeakingPractice({
       }
     };
     rec.onerror = (event) => {
+      errorRef.current = true;
       setNotice(event.error === "not-allowed" || event.error === "service-not-allowed" ? "denied" : "unavailable");
       setPhase("ready");
       document.getElementById("utter")?.focus();
     };
     rec.onend = () => {
-      if (phaseRef.current === "listening") setPhase("ready");
+      if (phaseRef.current !== "listening") return;
+      setPhase("ready");
+      if (caughtRef.current || errorRef.current) return;
+      // The mic session ended without hearing anything: answer with the
+      // prominent retry panel and put the typed input in focus as the
+      // fallback, so the visitor never faces a dead button.
+      checkMic();
+      setMicMissed(true);
+      document.getElementById("utter")?.focus();
     };
     return rec;
-  }, []);
+  }, [checkMic]);
 
   const stopListening = useCallback(() => {
     try {
@@ -298,6 +337,10 @@ export default function SpeakingPractice({
   const startSpeaking = useCallback(() => {
     setErrorFlash(false);
     setNotice(null);
+    setMicMissed(false);
+    setMicDenied(false);
+    caughtRef.current = false;
+    errorRef.current = false;
     audioContext();
     if (phaseRef.current === "listening") {
       stopListening();
@@ -335,6 +378,8 @@ export default function SpeakingPractice({
     setInterim("");
     setUtter("");
     setNotice(null);
+    setMicMissed(false);
+    setMicDenied(false);
     setReportOpen(false);
     setAudioStarted(false);
     try {
@@ -547,10 +592,18 @@ export default function SpeakingPractice({
             </p>
           ) : null}
           <div className="turns" role="log" aria-live="polite" data-tool-output aria-label={strings.tool.turnsAria}>
-            {errorFlash ? (
-              <p className="tool-error" role="status">
-                {strings.tool.errors.noCatch}
-              </p>
+            {errorFlash || micMissed ? (
+              <div className="retry-panel" role="status">
+                <p className="tool-error">{strings.tool.errors.noCatch}</p>
+                {micMissed ? (
+                  <p className="ss-hint">
+                    {micDenied ? strings.tool.errors.denied : strings.tool.micCheck}
+                  </p>
+                ) : null}
+                <button type="button" className="retry-mic" onClick={startSpeaking}>
+                  {strings.tool.micRetry}
+                </button>
+              </div>
             ) : turns.length === 0 && !reportOpen ? (
               <p className="instruction">{strings.tool.instruction}</p>
             ) : null}

@@ -89,7 +89,7 @@
         },
         {
           "title": "Repeat-until-confident practisers",
-          "body": "You want to say the same sentence ten times until it feels easy. The free tier has no daily count and no account."
+          "body": "You want to say the same sentence ten times until it feels easy. The free practice needs no account."
         }
       ]
     },
@@ -114,7 +114,7 @@
           {
             "cells": [
               "AI English Speaking Practice",
-              "Full practice in your browser, no daily limit, no account",
+              "Full practice in your browser, no account, nothing to install",
               "Opens directly on this page"
             ],
             "status": "working",
@@ -248,8 +248,8 @@
           "body": "The conversation and the transcription run in your browser, on your device, and your voice is never uploaded."
         },
         {
-          "title": "The free tier is unlimited",
-          "body": "No daily sentence count and no account: repeat a scene as many times as you like."
+          "title": "Free practice with no sign-up",
+          "body": "No account needed: repeat a scene as often as you like; the optional cloud plans on the pricing page add AI-powered replies (from $9 a month)."
         }
       ]
     }
